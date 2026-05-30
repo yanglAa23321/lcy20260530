@@ -34,32 +34,34 @@
 #define    Max         15000000     // translated_text ( translated_text Speed = Max / Pwm)
 #define    PWM_CAP_TICK_US         50U    // TC2 tick (fixed 20kHz PWM carrier)
 #define    PWM_CAPTURE_MIN_EDGES     4U    // minimum capture edges
-#define    PWM_CAPTURE_MAX_EDGES   240U    // maximum capture edges (fit 8-bit counter)
-#define    PWM_CAPTURE_TARGET_TICKS 120U   // capture window target (~6ms@20kHz, ~7.5ms@16kHz)
+#define    PWM_CAPTURE_MAX_EDGES  6000U    // edge limit for up to 30kHz@100ms
+#define    PWM_CAPTURE_TARGET_TICKS 2000U   // 100ms target at 50us/tick
+#define    PWM_CAPTURE_MAX_TICKS  2000U   // hard limit: 100ms at 50us/tick
 
 //=================================== translated_text flagvariable ===================================//
 bit8    flag_mode, flag_mode1, flag_mode2;  // translated_text flagvariable
 
 //=================================== translated_text variable ===================================//
-volatile unsigned int     Buffer0, Buffer1;  // PWMduty cycle translated_text
+volatile unsigned int     Buffer0;  // PWMduty cycle translated_text
 volatile unsigned char    T1, T2, T3, T5;     // translated_text counter
 volatile unsigned int     T4;                 // translated_text detectcounter( translated_text )
-volatile unsigned int     Q2, Val2, Tpwm;     // advance phase angle¡¢ translated_text ¡¢PWM translated_text
+volatile unsigned int     Q2, Val2;     // advance phase angle and control values
 volatile unsigned int     Pwm, Duty, Speed;
 volatile unsigned int     Baffer_Up_duty, Baffer_Down_duty;   // PWMinput translated_text
                                             // Pwm: translated_text duty cycle Duty: translated_text duty cycle Speed: translated_text
 volatile unsigned char    P1, P2, Speed_Dir;  // P1/P2:Hall translated_text Speed_Dir: translated_text
-volatile unsigned char    Num_Pwm_In;         // PWM edge counter for capture window
+volatile unsigned int     Num_Pwm_In;         // PWM edge counter for capture window
 volatile unsigned char    x1, x2;            // translated_text counter
-volatile unsigned char    n, n1, n2, n3, n4, R0, Sp;
-                                            // n: translated_text n2: translated_text R0: translated_text
+volatile unsigned char    n, n2, n4;
+                                            // n: translated_text n2: translated_text
 extern volatile unsigned int  Time_Hall, Read_data;  // Time_Hall:Hallperiod Read_data:ADCsampling translated_text
 
 //=================================== translated_text variable ===================================//
 volatile signed char    pi_integral = 0;       // PI translated_text ( translated_text -10~10)
 volatile unsigned int   Hall_Period = 0;       // Hallperiod(us), translated_text
 volatile unsigned int   pwm_cap_ticks = 0;      // PWMcapture software tick (one TC2 period)
-volatile unsigned char  pwm_capture_edges = 0;  // captured edge count for one PWM sample
+volatile unsigned int   pwm_capture_edges = 0;  // captured edge count for one PWM sample
+volatile unsigned char  pwm_read_10ms_cnt = 0; // call Read_pwm once per 100ms
 
 //===== UART translated_text =====//
 #define FRAME_HEAD  0xAA    // translated_text
@@ -95,7 +97,7 @@ volatile unsigned int My_flag[20];  // EEPROMConfigurationparametersarray (20 tr
 
 //===================================================================================
 // us translated_text delay translated_text
-// Function: translated_text delay
+                                            // n: translated_text n2: translated_text
 // parameters: Time - delay translated_text ( translated_text 10 translated_text NOP translated_text )
 // translated_text : translated_text
 // Description: 16MMain frequency translated_text , translated_text NOP translated_text 0.25us, 10 translated_text 2.5us
@@ -112,10 +114,10 @@ void Delay_us(unsigned char Time)
 
 //===================================================================================
 // ms translated_text delay translated_text
-// Function: translated_text 1ms translated_text flag translated_text delay
+                                            // n: translated_text n2: translated_text
 // parameters: Time - delayms translated_text
 // translated_text : translated_text
-// Description: translated_text TC0interrupt translated_text bit_time_10msflag
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void Delay_ms(unsigned char Time)
 {
@@ -132,10 +134,10 @@ void Delay_ms(unsigned char Time)
 
 //===================================================================================
 // EEPROMparameterswrite translated_text
-// Function: translated_text My_flagarraywriteEEPROM translated_text
+                                            // n: translated_text n2: translated_text
 // parameters: x - EEPROM translated_text (0:Configuration translated_text , 1-5:customcurve translated_text )
 // translated_text : translated_text
-// Description: translated_text 20 translated_text 16 translated_text data, translated_text 20 translated_text Configurationparameters, translated_text 100 translated_text curve
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void Write_parameter(unsigned char x)
 {
@@ -149,10 +151,10 @@ void Write_parameter(unsigned char x)
 
 //===================================================================================
 // EEPROMparametersread translated_text
-// Function: translated_text EEPROMreadConfigurationparameters translated_text My_flagarray
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
-// Description: translated_text EEPROM translated_text addressread20 translated_text 16 translated_text parameters
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void Read_parameter()
 {
@@ -232,7 +234,7 @@ void UART_SendByte(unsigned char dat)
 
 //===================================================================================
 // translated_text
-// Function: translated_text Configurationparameters translated_text
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
 // translated_text Description( translated_text ):
@@ -402,7 +404,7 @@ void ADC_Select(unsigned char adch, unsigned char adldo)
 
 //===================================================================================
 // PWMduty cycle translated_text
-// Function: translated_text duty cycle translated_text PWM translated_text Configuration
+                                            // n: translated_text n2: translated_text
 // parameters: x - duty cycle translated_text (0-800, translated_text 0-100%)
 // translated_text : translated_text
 // Description:
@@ -469,10 +471,10 @@ void Read_pwm(void)
 
 //===================================================================================
 // translated_text disable translated_text
-// Function: translated_text disable translated_text , translated_text
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
-// Description: translated_text interrupt translated_text , translated_text consistent translated_text
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void Close(void)
 {
@@ -485,7 +487,7 @@ void Close(void)
 
 //===================================================================================
 // translated_text
-// Function: translated_text Hall translated_text motor translated_text
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
 // Description:
@@ -538,10 +540,10 @@ void Adv_Change(void)
 
 //===================================================================================
 // translated_text
-// Function: translated_text Hall translated_text
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
-// Description: translated_text interrupt translated_text , translated_text consistent
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void Normal_Change(void)
 {
@@ -599,7 +601,7 @@ void Astart(void)
 
 //===================================================================================
 // duty cycle translated_text
-// Function: translated_text duty cycle translated_text , translated_text soft start
+                                            // n: translated_text n2: translated_text
 // parameters: translated_text
 // translated_text : translated_text
 // Description:
@@ -622,7 +624,7 @@ void Adjust(void)
 
 //===================================================================================
 // Interrupt service routine
-// Function: translated_text interrupt translated_text
+                                            // n: translated_text n2: translated_text
 // interrupt translated_text address: 0x08
 //===================================================================================
 void int_isr(void) __interrupt
@@ -717,7 +719,7 @@ void int_isr(void) __interrupt
         ++Num_Pwm_In;
         total_ticks = Baffer_Up_duty + Baffer_Down_duty;
         if((Num_Pwm_In >= PWM_CAPTURE_MIN_EDGES) &&
-           ((total_ticks >= PWM_CAPTURE_TARGET_TICKS) || (Num_Pwm_In >= PWM_CAPTURE_MAX_EDGES)) &&
+           ((total_ticks >= PWM_CAPTURE_TARGET_TICKS) || (Num_Pwm_In >= PWM_CAPTURE_MAX_EDGES) || (total_ticks >= PWM_CAPTURE_MAX_TICKS)) &&
            ((Num_Pwm_In & 0x01) == 0))
         {
             bit_cap1_OK = 1;
@@ -794,7 +796,7 @@ void file_init(void)
 
 //===================================================================================
 // MAINMain program
-// Function: translated_text , translated_text Initialize translated_text
+                                            // n: translated_text n2: translated_text
 //===================================================================================
 void main()
 {
@@ -904,6 +906,7 @@ Labe1:
     Baffer_Down_duty = 0;
     pwm_cap_ticks = 0;
     pwm_capture_edges = 0;
+    pwm_read_10ms_cnt = 0;
     bit_cap1_OK = 0;
 
     // translated_text PWMinput translated_text
@@ -957,7 +960,7 @@ Labe1:
     }
 
     //--------------------- translated_text variableInitialize ---------------------//
-    T2 = T3 = Sp = P3 = P4 = n = n2 = R0 = x1 = 0;
+    T2 = T3 = P3 = P4 = n = n2 = x1 = 0;
 
     //--------------------- translated_text ---------------------//
     while(1)
@@ -982,7 +985,6 @@ Labe1:
 
             P3 = (P3 == 0) ? 1 : 0;  // translated_text flag translated_text
             P5 = 1;                  // translated_text
-            n3++;                    // translated_text
             n4++;                    // frequency division translated_text
         }
 
@@ -1006,18 +1008,22 @@ Labe1:
         if(bit_time_10ms)
         {
             bit_time_10ms = 0;
-            if(My_flag[Pwm_adj] > 0)
-                ADC_Select(9, 0);  // translated_text
-            else
-                P6ICIE = 1;        // PWM translated_text
-            Read_pwm();
-            bit_Adc_lock = 1;      // ADC translated_text
-            x1++;
-            if((x1 > 20) && !bit_Read_pwm_OK)
+            if(++pwm_read_10ms_cnt >= 10)  // 100ms cadence
             {
-                x1 = 0;
-                Pwm = Pwm_In ? 800 : 0;
-                bit_Read_pwm_OK = 1;
+                pwm_read_10ms_cnt = 0;
+                if(My_flag[Pwm_adj] > 0)
+                    ADC_Select(9, 0);  // translated_text
+                else
+                    P6ICIE = 1;        // PWM translated_text
+                Read_pwm();
+                bit_Adc_lock = 1;      // ADC translated_text
+                x1++;
+                if((x1 > 1) && !bit_Read_pwm_OK)  // 200ms fallback
+                {
+                    x1 = 0;
+                    Pwm = Pwm_In ? 800 : 0;
+                    bit_Read_pwm_OK = 1;
+                }
             }
         }
 
@@ -1034,9 +1040,9 @@ Labe1:
                         // translated_text curve translated_text
             if(My_flag[Curve_table])
             {
-                Tpwm = Pwm / 8;
-                if(Tpwm > 99) Tpwm = 99;   // translated_text 1%-100% translated_text
-                EEPROM_READ_INT(Tpwm + 20);
+                unsigned char curve_idx = (unsigned char)(Pwm / 8);
+                if(curve_idx > 99) curve_idx = 99;   // translated_text 1%-100% translated_text
+                EEPROM_READ_INT((unsigned char)(curve_idx + 20));
 
                 if(My_flag[Open_close])
                 {

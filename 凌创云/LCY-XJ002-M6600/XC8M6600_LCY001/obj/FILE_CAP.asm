@@ -240,9 +240,7 @@
 	global	_reg_DatBuff_L1
 	global	_reg_DatBuff_H1
 	global	_Time_Hall
-	global	_reg_Time_set1
 	global	_reg_count1
-	global	_reg_DatBuff_temp1
 	global	_reg_DatBuff_sum1
 
 ;--------------------------------------------------------
@@ -258,16 +256,10 @@ UD_FILE_CAP_2	udata
 _Time_Hall	res	2
 
 UD_FILE_CAP_3	udata
-_reg_Time_set1	res	2
-
-UD_FILE_CAP_4	udata
 _reg_count1	res	1
 
-UD_FILE_CAP_5	udata
-_reg_DatBuff_temp1	res	2
-
-UD_FILE_CAP_6	udata
-_reg_DatBuff_sum1	res	4
+UD_FILE_CAP_4	udata
+_reg_DatBuff_sum1	res	2
 
 ;--------------------------------------------------------
 ; absolute symbol definitions
@@ -276,10 +268,11 @@ _reg_DatBuff_sum1	res	4
 ; compiler-defined variables
 ;--------------------------------------------------------
 UDL_FILE_CAP_0	udata
-r0x1036	res	1
+r0x1032	res	1
+r0x1033	res	1
+r0x1035	res	1
+r0x1034	res	1
 r0x1037	res	1
-r0x1038	res	1
-r0x1039	res	1
 ;--------------------------------------------------------
 ; initialized data
 ;--------------------------------------------------------
@@ -418,10 +411,9 @@ r0x1039	res	1
 ;@file_CAP_lvbo reg_DatBuff_L1            Allocated to registers ;size:1
 ;@file_CAP_lvbo reg_DatBuff_H1            Allocated to registers ;size:1
 ;@file_CAP_lvbo Time_Hall                 Allocated to registers ;size:2
-;@file_CAP_lvbo reg_Time_set1             Allocated to registers ;size:2
 ;@file_CAP_lvbo reg_count1                Allocated to registers ;size:1
-;@file_CAP_lvbo reg_DatBuff_temp1         Allocated to registers ;size:2
-;@file_CAP_lvbo reg_DatBuff_sum1          Allocated to registers ;size:4
+;@file_CAP_lvbo reg_DatBuff_sum1          Allocated to registers ;size:2
+;@file_CAP_lvbo reg_DatBuff_temp1         Allocated to registers r0x1035 r0x1034 ;size:2
 ;@file_CAP_lvbo RSR                       Allocated to registers ;size:1
 ;@file_CAP_lvbo PCH                       Allocated to registers ;size:1
 ;@file_CAP_lvbo PCL                       Allocated to registers ;size:1
@@ -520,11 +512,13 @@ code_FILE_CAP	code
 ;  pBlock Stats: dbName = C
 ;***
 ;has an exit
-;4 compiler assigned registers:
+;6 compiler assigned registers:
+;   r0x1032
+;   r0x1033
+;   r0x1034
+;   r0x1035
 ;   r0x1036
 ;   r0x1037
-;   r0x1038
-;   r0x1039
 ;; Starting pCode block
 S_FILE_CAP__file_CAP_lvbo	code
 _file_CAP_lvbo:	;Function start
@@ -536,50 +530,43 @@ _file_CAP_lvbo:	;Function start
 	BTC	_flag_mode1,0
 ;	.line	21; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_DatBuff_temp1 = reg_DatBuff_H1 << 8;
 	MOV	A,_reg_DatBuff_H1
-	MOV	(_reg_DatBuff_temp1 + 1),A
-	MOV	r0x1036,A
-	CLR	r0x1037
-;;100	MOV	A,r0x1036
-	CLR	_reg_DatBuff_temp1
+	MOV	r0x1034,A
+	MOV	r0x1032,A
+	CLR	r0x1033
+;;102	MOV	A,r0x1032
+	CLR	r0x1035
 ;	.line	22; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_DatBuff_temp1 += reg_DatBuff_L1;
 	MOV	A,_reg_DatBuff_L1
-	MOV	r0x1038,A
-	MOV	r0x1036,A
-	CLR	r0x1037
-;;99	MOV	A,r0x1036
+	MOV	r0x1032,A
+	CLR	r0x1033
+;;101	MOV	A,r0x1032
+;;99	MOV	r0x1036,A
 	MOV	A,@0x00
-	MOV	r0x1039,A
-	MOV	A,r0x1038
-	ADD	_reg_DatBuff_temp1,A
-	MOV	A,r0x1039
-	MOV	A,r0x1039
-	JBTC	STATUS,0
-	IJA	r0x1039
-	ADD	(_reg_DatBuff_temp1 + 1),A
-;	.line	23; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_DatBuff_sum1 += reg_DatBuff_temp1;
-	MOV	A,_reg_DatBuff_temp1
-	MOV	r0x1036,A
-	MOV	A,(_reg_DatBuff_temp1 + 1)
 	MOV	r0x1037,A
-	CLR	r0x1038
-	CLR	r0x1039
-	MOV	A,r0x1036
-	ADD	_reg_DatBuff_sum1,A
+;;100	MOV	A,r0x1036
+	MOV	A,r0x1032
+	ADD	r0x1035,A
 	MOV	A,r0x1037
 	MOV	A,r0x1037
 	JBTC	STATUS,0
 	IJA	r0x1037
+	ADD	r0x1034,A
+;	.line	23; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_DatBuff_sum1 += (reg_DatBuff_temp1 >> 2);
+	BTC	STATUS,0
+	RCA	r0x1034
+	MOV	r0x1033,A
+	RCA	r0x1035
+	MOV	r0x1032,A
+	BTC	STATUS,0
+	RCR	r0x1033
+	RCR	r0x1032
+	MOV	A,r0x1032
+	ADD	_reg_DatBuff_sum1,A
+	MOV	A,r0x1033
+	MOV	A,r0x1033
+	JBTC	STATUS,0
+	IJA	r0x1033
 	ADD	(_reg_DatBuff_sum1 + 1),A
-	MOV	A,r0x1038
-	MOV	A,r0x1038
-	JBTC	STATUS,0
-	IJA	r0x1038
-	ADD	(_reg_DatBuff_sum1 + 2),A
-	MOV	A,r0x1039
-	MOV	A,r0x1039
-	JBTC	STATUS,0
-	IJA	r0x1039
-	ADD	(_reg_DatBuff_sum1 + 3),A
 ;	.line	24; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_count1++;
 	INC	_reg_count1
 ;	.line	25; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	if(reg_count1 >= 4)
@@ -591,41 +578,25 @@ _file_CAP_lvbo:	;Function start
 	CLR	_reg_count1
 ;	.line	28; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	bit_cap_OK = 1;
 	BTS	_flag_mode1,1
-;	.line	29; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	Time_Hall = reg_DatBuff_sum1 / 4;	//4 translated_text captured value translated_text
-	BTC	STATUS,0
-	RCA	(_reg_DatBuff_sum1 + 3)
-	MOV	r0x1039,A
-	RCA	(_reg_DatBuff_sum1 + 2)
-	MOV	r0x1038,A
-	RCA	(_reg_DatBuff_sum1 + 1)
-	MOV	r0x1037,A
-	RCA	_reg_DatBuff_sum1
-	MOV	r0x1036,A
-	BTC	STATUS,0
-	RCR	r0x1039
-	RCR	r0x1038
-	RCR	r0x1037
-	RCR	r0x1036
-	MOV	A,r0x1036
+;	.line	29; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	Time_Hall = reg_DatBuff_sum1;    //4 translated_text captured value translated_text
+	MOV	A,_reg_DatBuff_sum1
 	MOV	_Time_Hall,A
-	MOV	A,r0x1037
+	MOV	A,(_reg_DatBuff_sum1 + 1)
 	MOV	(_Time_Hall + 1),A
 ;	.line	30; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	reg_DatBuff_sum1 = 0;
 	CLR	_reg_DatBuff_sum1
 	CLR	(_reg_DatBuff_sum1 + 1)
-	CLR	(_reg_DatBuff_sum1 + 2)
-	CLR	(_reg_DatBuff_sum1 + 3)
 ;	.line	31; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	Q2 = Time_Hall-My_flag[Adva_phase];
 	MOV	A,(_My_flag + 14)
-	MOV	r0x1036,A
+	MOV	r0x1032,A
 	MOV	A,(_My_flag + 15)
-	MOV	r0x1037,A
-	MOV	A,r0x1036
+	MOV	r0x1033,A
+	MOV	A,r0x1032
 	SUB	A,_Time_Hall
 	MOV	_Q2,A
-	MOV	A,r0x1037
+	MOV	A,r0x1033
 	JBTS	STATUS,0
-	INCA	r0x1037
+	INCA	r0x1033
 	SUB	A,(_Time_Hall + 1)
 	MOV	(_Q2 + 1),A
 ;	.line	35; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C	}
@@ -635,6 +606,6 @@ _00109_DS_:
 
 
 ;	code size estimation:
-;	   86+    0 =    86 instructions (  172 byte)
+;	   61+    0 =    61 instructions (  122 byte)
 
 	end

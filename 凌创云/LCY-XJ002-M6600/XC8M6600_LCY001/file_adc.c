@@ -2,7 +2,6 @@
 #include "XJ_Define.h"
 //---------Register definitions-------------------
 unsigned char reg_adCont;			//sampling translated_text
-unsigned int  adcData_buff;			//sampling translated_text temporary buffer
 unsigned int  adcData_sum;			//finalsampling translated_text , average
 volatile unsigned int  Read_data;
 
@@ -72,6 +71,7 @@ void file_adcSet()
 //===================================
 void file_adc_start()
 {
+    unsigned int adcData_buff;
 	if(bit_adrun_EN)
 	{
 		bit_adrun_EN = 0;	//

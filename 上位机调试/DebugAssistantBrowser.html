@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>深圳凌创云电子调试专用</title>
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --card: #fff;
+      --line: #d8deea;
+      --text: #1d2a3a;
+      --muted: #607089;
+      --accent: #136dd0;
+      --ok: #178d4e;
+      --warn: #af6a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg,#eef3ff 0,#f8fbff 30%, var(--bg) 100%);
+      color: var(--text);
+    }
+    .wrap { max-width: 1480px; margin: 14px auto; padding: 0 12px 16px; }
+    .top, .main-left, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(25,45,80,.05);
+    }
+    .top { padding: 10px 12px; margin-bottom: 10px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .main { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .main-left { padding: 10px; min-height: 760px; }
+    .title { font-weight: 700; font-size: 16px; margin-right: 6px; }
+    .status { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eef3fa; color: #5b6d85; }
+    .status.ok { background: #e8f8ee; color: var(--ok); }
+    .status.warn { background: #fff4df; color: var(--warn); }
+    input, select, button, textarea {
+      font-family: inherit; font-size: 13px;
+      border: 1px solid var(--line); border-radius: 8px;
+    }
+    input, select { padding: 6px 8px; background: #fff; color: var(--text); }
+    button {
+      padding: 6px 10px; background: #fff; cursor: pointer;
+      color: var(--text);
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hint { color: var(--muted); font-size: 12px; }
+    .tab-btns { display: flex; gap: 8px; margin-bottom: 8px; }
+    .tab-btns button.active { background: #eaf3ff; border-color: #98bdf1; color: #1e5fae; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      border: 1px solid #e5ebf5;
+      padding: 5px 6px;
+      font-size: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #f6f9ff; font-weight: 700; }
+    td.center, th.center { text-align: center; }
+    .num { width: 100%; padding: 4px 6px; border: 1px solid #d7deea; border-radius: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 300px; gap: 10px; }
+    .card { padding: 10px; }
+    #curveCanvas {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: crosshair;
+      display: block;
+      background: #fff;
+    }
+    .anchors { max-height: 250px; overflow: auto; }
+    .curve-points { max-height: 300px; overflow: auto; }
+    .log { width: 100%; height: 220px; padding: 8px; resize: vertical; }
+    .mono { font-family: Consolas, "Courier New", monospace; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="row" style="margin-bottom:8px;">
+        <span class="title">深圳凌创云电子调试专用</span>
+        <span id="serialStatus" class="status">串口未连接</span>
+        <span id="apiStatus" class="status warn">检测 Web Serial...</span>
+      </div>
+      <div class="row">
+        <label>串口选择
+          <select id="serialPortSelect" style="min-width:220px;"></select>
+        </label>
+        <button id="btnRefreshPorts">刷新端口</button>
+        <label>波特率 <input id="baud" type="number" value="9600" min="1200" max="2000000" style="width:100px;"></label>
+        <label>重试窗口(ms) <input id="retryMs" type="number" value="1200" min="50" max="10000" style="width:100px;"></label>
+        <label>地址(0-5)
+          <select id="addr">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <button id="btnConnect" class="primary">连接串口</button>
+        <button id="btnDisconnect">断开</button>
+        <button id="btnRead">读取当前地址</button>
+        <button id="btnWrite">写入当前地址</button>
+        <button id="btnReadAll">读取 0..5</button>
+      </div>
+      <div class="hint" style="margin-top:8px;">
+        协议：请求 <span class="mono">AA CMD ADDR [写入40字节] 55</span>，响应 <span class="mono">BB CMD ADDR [读取40字节] 55</span>。地址0=常规参数；1~5=曲线100点。
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="main-left">
+        <div class="tab-btns">
+          <button id="tabBtnParam" class="active">常规参数(20项)</button>
+          <button id="tabBtnCurve">曲线表(100点)</button>
+        </div>
+
+        <div id="tabParam" class="tab active">
+          <table id="paramTable">
+            <thead>
+              <tr><th class="center" style="width:56px;">序号</th><th>参数说明</th><th style="width:150px;">数值(uint16)</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="tabCurve" class="tab">
+          <div class="row" style="margin-bottom:8px;">
+            <label>曲线模式
+              <select id="curveMode">
+                <option value="open">开环(PWM占空比)</option>
+                <option value="closed">闭环(目标转速)</option>
+              </select>
+            </label>
+            <label>Y上限 <input id="curveMax" type="number" value="1000" min="1" max="65535" style="width:100px;"></label>
+            <button id="btnCurveRead">读取芯片曲线(1~5)</button>
+            <button id="btnCurveWrite">写入芯片曲线(1~5)</button>
+            <button id="btnCurveClear">清零当前曲线</button>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <canvas id="curveCanvas"></canvas>
+              <div class="hint" style="margin-top:8px;">按住鼠标左键拖动，曲线实时跟随；松开后进行局部平滑。</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card">
+                <div style="font-weight:700; margin-bottom:6px;">每10%锚点输入</div>
+                <div class="anchors">
+                  <table id="anchorTable">
+                    <thead><tr><th style="width:90px;">百分比</th><th>数值</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="row" style="margin-top:8px;">
+                  <button id="btnAnchorToCurve">锚点生成100点</button>
+                  <button id="btnCurveToAnchor">100点回填锚点</button>
+                </div>
+              </div>
+              <div class="card">
+                <div style="font-weight:700; margin-bottom:6px;">100点曲线数据</div>
+                <div class="curve-points">
+                  <table id="curveTable">
+                    <thead><tr><th style="width:90px;">点位(1-100)</th><th>数值</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="card" style="padding-bottom:6px; margin-top:10px;">
+      <div style="font-weight:700; margin-bottom:6px;">日志</div>
+      <textarea id="log" class="log mono" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    const paramSpecs = [
+      "Start_duty 启动占空比(默认 240 = 30%)",
+      "Stop_duty 停转占空比(默认 48 = 6%)",
+      "Low_speed 低速阈值(默认 160 = 20%)",
+      "Slow_start 软启动系数(默认 171, 约 0.85)",
+      "Re_speed 再启动速度阈值(默认 0)",
+      "Retime 延时参数(默认 200, 约 5 秒)",
+      "Lim_current 过流保护阈值(默认 481)",
+      "Adva_phase 相位提前角(默认 15)",
+      "Single_frequency FG 分频系数(默认 1)",
+      "Single 停转模式(0 = 停转)",
+      "Dir 方向控制(默认 1)",
+      "Restr 限速使能(0 = 不限速)",
+      "Open_close 开环/闭环(0 = 开环)",
+      "FR_single FG/RD 输出模式(0 = RD)",
+      "Over_current 过流保护使能(0 = 关闭)",
+      "Cw_ccw 正反转使能(0 = 关闭)",
+      "Pwm_adj PWM 调速选择(0 = PWM)",
+      "Curve_table 自定义曲线使能(0 = 关闭)",
+      "Check 参数校验和(默认 0x0B81 = 2945)",
+      "Y_date 出厂日期(保留)"
+    ];
+
+    function getFactoryDateCode() {
+      const d = new Date();
+      const yy = d.getFullYear() % 100;
+      const mm = d.getMonth() + 1;
+      return Number(String(yy).padStart(2, "0") + String(mm).padStart(2, "0"));
+    }
+
+    // Default parameter values loaded at startup (20 words for addr=0)
+    const defaultParamValues = [
+      240,   // Start_duty
+      48,    // Stop_duty
+      160,   // Low_speed
+      171,   // Slow_start
+      0,     // Re_speed
+      200,   // Retime
+      481,   // Lim_current
+      15,    // Adva_phase
+      1,     // Single_frequency
+      0,     // Single
+      1,     // Dir
+      0,     // Restr
+      0,     // Open_close
+      0,     // FR_single
+      0,     // Over_current
+      0,     // Cw_ccw
+      0,     // Pwm_adj
+      0,     // Curve_table
+      2945,  // Check (0x0B81)
+      getFactoryDateCode() // Y_date (YYMM)
+    ];
+
+    const state = {
+      ports: [],
+      port: null,
+      reader: null,
+      writer: null,
+      readLoopRunning: false,
+      rx: [],
+      params: defaultParamValues.slice(),
+      factoryDateCode: defaultParamValues[19],
+      openCurve: Array(100).fill(0),
+      closedCurve: Array(100).fill(0),
+      dragging: false,
+      lastDragIdx: -1,
+      lastDragVal: 0,
+      strokeMin: 100,
+      strokeMax: -1
+    };
+
+    const defaultAnchorPercents = [0, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+    const el = {
+      apiStatus: document.getElementById("apiStatus"),
+      serialStatus: document.getElementById("serialStatus"),
+      serialPortSelect: document.getElementById("serialPortSelect"),
+      btnRefreshPorts: document.getElementById("btnRefreshPorts"),
+      baud: document.getElementById("baud"),
+      retryMs: document.getElementById("retryMs"),
+      addr: document.getElementById("addr"),
+      btnConnect: document.getElementById("btnConnect"),
+      btnDisconnect: document.getElementById("btnDisconnect"),
+      btnRead: document.getElementById("btnRead"),
+      btnWrite: document.getElementById("btnWrite"),
+      btnReadAll: document.getElementById("btnReadAll"),
+      tabBtnParam: document.getElementById("tabBtnParam"),
+      tabBtnCurve: document.getElementById("tabBtnCurve"),
+      tabParam: document.getElementById("tabParam"),
+      tabCurve: document.getElementById("tabCurve"),
+      paramTableBody: document.querySelector("#paramTable tbody"),
+      curveMode: document.getElementById("curveMode"),
+      curveMax: document.getElementById("curveMax"),
+      btnCurveRead: document.getElementById("btnCurveRead"),
+      btnCurveWrite: document.getElementById("btnCurveWrite"),
+      btnCurveClear: document.getElementById("btnCurveClear"),
+      anchorBody: document.querySelector("#anchorTable tbody"),
+      curveBody: document.querySelector("#curveTable tbody"),
+      btnAnchorToCurve: document.getElementById("btnAnchorToCurve"),
+      btnCurveToAnchor: document.getElementById("btnCurveToAnchor"),
+      canvas: document.getElementById("curveCanvas"),
+      log: document.getElementById("log")
+    };
+
+    function log(msg) {
+      const ts = new Date().toLocaleTimeString("zh-CN", { hour12:false }) + "." + String(new Date().getMilliseconds()).padStart(3, "0");
+      el.log.value += `[${ts}] ${msg}\n`;
+      el.log.scrollTop = el.log.scrollHeight;
+    }
+
+    function setApiStatus() {
+      if ("serial" in navigator) {
+        el.apiStatus.textContent = "Web Serial 可用";
+        el.apiStatus.className = "status ok";
+      } else {
+        el.apiStatus.textContent = "Web Serial 不可用";
+        el.apiStatus.className = "status warn";
+        log("当前浏览器环境不支持 Web Serial，无法直接串口通信。");
+      }
+    }
+
+    function setSerialConnected(ok) {
+      if (ok) {
+        el.serialStatus.textContent = "串口已连接";
+        el.serialStatus.className = "status ok";
+      } else {
+        el.serialStatus.textContent = "串口未连接";
+        el.serialStatus.className = "status";
+      }
+    }
+
+    function portToLabel(port, i) {
+      const info = (typeof port.getInfo === "function") ? port.getInfo() : {};
+      const vid = info.usbVendorId != null ? info.usbVendorId.toString(16).toUpperCase().padStart(4, "0") : "----";
+      const pid = info.usbProductId != null ? info.usbProductId.toString(16).toUpperCase().padStart(4, "0") : "----";
+      return `端口${i + 1} (VID:${vid} PID:${pid})`;
+    }
+
+    function renderPortList() {
+      const sel = el.serialPortSelect;
+      const prev = sel.value;
+      sel.innerHTML = "";
+      if (!state.ports.length) {
+        const op = document.createElement("option");
+        op.value = "-1";
+        op.textContent = "未发现可用端口（点连接串口可选择）";
+        sel.appendChild(op);
+        sel.value = "-1";
+        return;
+      }
+      state.ports.forEach((p, i) => {
+        const op = document.createElement("option");
+        op.value = String(i);
+        op.textContent = portToLabel(p, i);
+        sel.appendChild(op);
+      });
+      if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+      else sel.value = "0";
+    }
+
+    async function refreshAuthorizedPorts() {
+      if (!("serial" in navigator)) return;
+      state.ports = await navigator.serial.getPorts();
+      renderPortList();
+      log(`已刷新端口，当前可直接连接 ${state.ports.length} 个。`);
+    }
+
+    function getRetryMs() {
+      const v = Number(el.retryMs.value);
+      if (!Number.isFinite(v) || v < 50) throw new Error("重试窗口建议 >= 50ms");
+      return v;
+    }
+
+    function getCurve() {
+      return el.curveMode.value === "closed" ? state.closedCurve : state.openCurve;
+    }
+
+    function setCurve(arr) {
+      if (el.curveMode.value === "closed") state.closedCurve = arr.slice();
+      else state.openCurve = arr.slice();
+    }
+
+    function getCurveMax() {
+      const m = Number(el.curveMax.value);
+      if (!Number.isFinite(m) || m <= 0) return 1000;
+      return Math.min(65535, Math.round(m));
+    }
+
+    function clamp16(v) {
+      let n = Number(v);
+      if (!Number.isFinite(n)) n = 0;
+      if (n < 0) n = 0;
+      if (n > 65535) n = 65535;
+      return Math.round(n);
+    }
+
+    function buildParamTable() {
+      el.paramTableBody.innerHTML = "";
+      for (let i = 0; i < 20; i++) {
+        const ro = i === 19 ? "readonly" : "";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center">${i + 1}</td>
+          <td>${paramSpecs[i]}</td>
+          <td><input class="num param-input" data-idx="${i}" type="number" min="0" max="65535" value="${state.params[i]}" ${ro}></td>
+        `;
+        el.paramTableBody.appendChild(tr);
+      }
+      el.paramTableBody.addEventListener("input", (ev) => {
+        const t = ev.target;
+        if (!t.classList.contains("param-input")) return;
+        const i = Number(t.dataset.idx);
+        if (i === 19) {
+          t.value = state.factoryDateCode;
+          state.params[19] = state.factoryDateCode;
+          return;
+        }
+        state.params[i] = clamp16(t.value);
+      });
+    }
+
+    function refreshParamTable() {
+      state.params[19] = state.factoryDateCode;
+      [...document.querySelectorAll(".param-input")].forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        if (i === 19) inp.value = state.factoryDateCode;
+        else inp.value = state.params[i];
+      });
+    }
+
+    function buildCurveTable() {
+      el.curveBody.innerHTML = "";
+      for (let i = 0; i < 100; i++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="center">${i + 1}</td><td><input class="num curve-input" data-idx="${i}" type="number" min="0" max="65535" value="0"></td>`;
+        el.curveBody.appendChild(tr);
+      }
+      el.curveBody.addEventListener("input", (ev) => {
+        const t = ev.target;
+        if (!t.classList.contains("curve-input")) return;
+        const i = Number(t.dataset.idx);
+        const c = getCurve();
+        c[i] = clamp16(t.value);
+        drawCurve();
+      });
+    }
+
+    function refreshCurveTable() {
+      const c = getCurve();
+      [...document.querySelectorAll(".curve-input")].forEach(inp => {
+        const i = Number(inp.dataset.idx);
+        inp.value = c[i];
+      });
+    }
+
+    function buildAnchorTable() {
+      el.anchorBody.innerHTML = "";
+      for (let i = 0; i < defaultAnchorPercents.length; i++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><input class="num anchor-pct" data-idx="${i}" type="number" min="0" max="100" value="${defaultAnchorPercents[i]}"></td><td><input class="num anchor-input" data-idx="${i}" type="number" min="0" max="65535" value="0"></td>`;
+        el.anchorBody.appendChild(tr);
+      }
+      el.anchorBody.addEventListener("input", (ev) => {
+        const t = ev.target;
+        if (t.classList.contains("anchor-pct")) {
+          let p = Number(t.value);
+          if (!Number.isFinite(p)) p = 0;
+          if (p < 0) p = 0;
+          if (p > 100) p = 100;
+          t.value = Math.round(p);
+          drawCurve();
+          return;
+        }
+        if (t.classList.contains("anchor-input")) {
+          t.value = clamp16(t.value);
+          drawCurve();
+        }
+      });
+    }
+
+    function readAnchorPoints() {
+      const rows = [...el.anchorBody.querySelectorAll("tr")];
+      const map = new Map();
+      rows.forEach((row) => {
+        const pctEl = row.querySelector(".anchor-pct");
+        const valEl = row.querySelector(".anchor-input");
+        const p = Math.max(0, Math.min(100, Math.round(Number(pctEl?.value ?? 0))));
+        const v = clamp16(valEl?.value ?? 0);
+        map.set(p, v); // same pct keep last row value
+      });
+
+      const pts = [...map.entries()].sort((a, b) => a[0] - b[0]).map(([pct, value]) => ({ pct, value }));
+      if (pts.length === 0) return [{ pct: 0, value: 0 }, { pct: 100, value: 0 }];
+      if (pts.length === 1) return [{ pct: 0, value: pts[0].value }, { pct: 100, value: pts[0].value }];
+      return pts;
+    }
+
+    function fillAnchorsFromCurve() {
+      const c = getCurve();
+      [...el.anchorBody.querySelectorAll("tr")].forEach(row => {
+        const pctEl = row.querySelector(".anchor-pct");
+        const valEl = row.querySelector(".anchor-input");
+        const p = Math.max(0, Math.min(100, Math.round(Number(pctEl?.value ?? 0))));
+        const idx = p <= 0 ? 0 : Math.min(99, p - 1);
+        valEl.value = c[idx];
+      });
+    }
+
+    function buildCurveFromAnchors() {
+      const pts = readAnchorPoints();
+      const out = Array(100).fill(0);
+      for (let x = 1; x <= 100; x++) {
+        if (x <= pts[0].pct) {
+          out[x - 1] = clamp16(pts[0].value);
+          continue;
+        }
+        if (x >= pts[pts.length - 1].pct) {
+          out[x - 1] = clamp16(pts[pts.length - 1].value);
+          continue;
+        }
+        let k = 0;
+        while (k + 1 < pts.length && !(x >= pts[k].pct && x <= pts[k + 1].pct)) k++;
+        const p0 = pts[k];
+        const p1 = pts[Math.min(k + 1, pts.length - 1)];
+        const den = (p1.pct - p0.pct);
+        const t = den === 0 ? 0 : ((x - p0.pct) / den);
+        out[x - 1] = clamp16(Math.round(p0.value + (p1.value - p0.value) * t));
+      }
+      return out;
+    }
+
+    function applyLocalSmoothing(arr, startIdx, endIdx, radius = 5, alpha = 0.45) {
+      const src = arr.slice();
+      startIdx = Math.max(0, startIdx);
+      endIdx = Math.min(99, endIdx);
+      for (let i = startIdx; i <= endIdx; i++) {
+        let sum = 0, wsum = 0;
+        for (let k = -radius; k <= radius; k++) {
+          let j = i + k;
+          if (j < 0) j = 0;
+          if (j > 99) j = 99;
+          const w = Math.max(1, (radius + 1) - Math.abs(k));
+          sum += w * src[j];
+          wsum += w;
+        }
+        const avg = sum / wsum;
+        arr[i] = clamp16(Math.round(src[i] * (1 - alpha) + avg * alpha));
+      }
+    }
+
+    function setupCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = el.canvas.getBoundingClientRect();
+      el.canvas.width = Math.floor(rect.width * dpr);
+      el.canvas.height = Math.floor(rect.height * dpr);
+      const g = el.canvas.getContext("2d");
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawCurve();
+    }
+
+    function drawCurve() {
+      const g = el.canvas.getContext("2d");
+      const rect = el.canvas.getBoundingClientRect();
+      const w = rect.width, h = rect.height;
+      const ml = 45, mt = 18, mr = 15, mb = 28;
+      const pw = w - ml - mr, ph = h - mt - mb;
+      const yMax = getCurveMax();
+      const c = getCurve();
+
+      g.clearRect(0,0,w,h);
+      g.fillStyle = "#fff";
+      g.fillRect(0,0,w,h);
+      g.strokeStyle = "#e1e8f4";
+      g.lineWidth = 1;
+
+      for (let i = 0; i <= 10; i++) {
+        const x = ml + (i * pw / 10);
+        g.beginPath(); g.moveTo(x, mt); g.lineTo(x, mt + ph); g.stroke();
+      }
+      for (let i = 0; i <= 5; i++) {
+        const y = mt + (i * ph / 5);
+        g.beginPath(); g.moveTo(ml, y); g.lineTo(ml + pw, y); g.stroke();
+      }
+      g.strokeStyle = "#4a5e79";
+      g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(ml, mt); g.lineTo(ml, mt + ph); g.lineTo(ml + pw, mt + ph); g.stroke();
+
+      g.strokeStyle = "#1273d4";
+      g.lineWidth = 2;
+      g.beginPath();
+      for (let i = 0; i < 100; i++) {
+        const x = ml + (i * pw / 99);
+        const vy = Math.max(0, Math.min(yMax, c[i]));
+        const y = mt + ph - (vy * ph / yMax);
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+
+      g.fillStyle = "#d54444";
+      readAnchorPoints().forEach(({ pct }) => {
+        let idx = pct <= 0 ? 0 : Math.min(99, pct - 1);
+        const x = ml + (idx * pw / 99);
+        const vy = Math.max(0, Math.min(yMax, c[idx]));
+        const y = mt + ph - (vy * ph / yMax);
+        g.beginPath(); g.arc(x, y, 3, 0, Math.PI * 2); g.fill();
+      });
+
+      g.fillStyle = "#324a67";
+      g.font = "12px Microsoft YaHei";
+      g.fillText(`模式: ${el.curveMode.value === "open" ? "开环" : "闭环"}   Y上限: ${yMax}`, ml + 8, 13);
+    }
+
+    function canvasToPoint(mx, my) {
+      const rect = el.canvas.getBoundingClientRect();
+      const x = mx - rect.left, y = my - rect.top;
+      const ml = 45, mt = 18, mr = 15, mb = 28;
+      const pw = rect.width - ml - mr, ph = rect.height - mt - mb;
+      let idx = Math.round(((x - ml) * 99) / pw);
+      if (idx < 0) idx = 0; if (idx > 99) idx = 99;
+      let yn = ((mt + ph - y) / ph);
+      if (yn < 0) yn = 0; if (yn > 1) yn = 1;
+      const val = clamp16(Math.round(yn * getCurveMax()));
+      return { idx, val };
+    }
+
+    function updateCurveByDrag(mx, my) {
+      const { idx, val } = canvasToPoint(mx, my);
+      const c = getCurve();
+      if (state.lastDragIdx >= 0 && state.lastDragIdx !== idx) {
+        const a = state.lastDragIdx, b = idx;
+        const av = state.lastDragVal, bv = val;
+        const step = Math.abs(b - a);
+        for (let k = 0; k <= step; k++) {
+          const j = a < b ? a + k : a - k;
+          const t = step === 0 ? 1 : k / step;
+          c[j] = clamp16(Math.round(av + (bv - av) * t));
+        }
+      } else {
+        c[idx] = val;
+      }
+      state.lastDragIdx = idx;
+      state.lastDragVal = val;
+      state.strokeMin = Math.min(state.strokeMin, idx);
+      state.strokeMax = Math.max(state.strokeMax, idx);
+      refreshCurveTable();
+      fillAnchorsFromCurve();
+      drawCurve();
+    }
+
+    function bindCanvas() {
+      el.canvas.addEventListener("mousedown", (ev) => {
+        if (ev.button !== 0) return;
+        state.dragging = true;
+        state.lastDragIdx = -1;
+        state.lastDragVal = 0;
+        state.strokeMin = 100;
+        state.strokeMax = -1;
+        updateCurveByDrag(ev.clientX, ev.clientY);
+      });
+      window.addEventListener("mousemove", (ev) => {
+        if (!state.dragging) return;
+        updateCurveByDrag(ev.clientX, ev.clientY);
+      });
+      window.addEventListener("mouseup", () => {
+        if (!state.dragging) return;
+        state.dragging = false;
+        if (state.strokeMax >= state.strokeMin) {
+          const c = getCurve();
+          const s0 = Math.max(0, state.strokeMin - 10);
+          const s1 = Math.min(99, state.strokeMax + 10);
+          for (let p = 0; p < 3; p++) applyLocalSmoothing(c, s0, s1, 5, 0.45);
+          refreshCurveTable();
+          fillAnchorsFromCurve();
+          drawCurve();
+        }
+      });
+    }
+
+    function setTab(tab) {
+      const isParam = tab === "param";
+      el.tabBtnParam.classList.toggle("active", isParam);
+      el.tabBtnCurve.classList.toggle("active", !isParam);
+      el.tabParam.classList.toggle("active", isParam);
+      el.tabCurve.classList.toggle("active", !isParam);
+      if (!isParam) setTimeout(setupCanvas, 0);
+    }
+
+    async function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function hex(bytes) {
+      return bytes.map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+    }
+
+    function buildReadFrame(addr) { return [0xAA,0x01,addr,0x55]; }
+    function buildWriteFrame(addr, vals) {
+      const out = [0xAA,0x02,addr];
+      for (const v0 of vals) {
+        const v = clamp16(v0);
+        out.push((v >> 8) & 0xFF, v & 0xFF);
+      }
+      out.push(0x55);
+      return out;
+    }
+
+    function parseReadResp(buf, addr) {
+      const n = 44;
+      for (let i = 0; i + n <= buf.length; i++) {
+        if (buf[i] !== 0xBB || buf[i+1] !== 0x01 || buf[i+2] !== addr || buf[i+43] !== 0x55) continue;
+        const vals = [];
+        let p = i + 3;
+        for (let k = 0; k < 20; k++) vals.push((buf[p++] << 8) | buf[p++]);
+        return vals;
+      }
+      return null;
+    }
+
+    function parseWriteAck(buf, addr) {
+      for (let i = 0; i + 4 <= buf.length; i++) {
+        if (buf[i] === 0xBB && buf[i+1] === 0x02 && buf[i+2] === addr && buf[i+3] === 0x55) return true;
+      }
+      return false;
+    }
+
+    async function readLoop() {
+      while (state.readLoopRunning && state.reader) {
+        const { value, done } = await state.reader.read();
+        if (done) break;
+        if (value && value.length) {
+          for (const b of value) state.rx.push(b);
+          if (state.rx.length > 4096) state.rx.splice(0, state.rx.length - 4096);
+        }
+      }
+    }
+
+    async function exchange(frame, parser, retryMs, intervalMs = 60) {
+      const t0 = performance.now();
+      let tries = 0;
+      while ((performance.now() - t0) < retryMs) {
+        tries++;
+        state.rx = [];
+        await state.writer.write(new Uint8Array(frame));
+        const s0 = performance.now();
+        while ((performance.now() - s0) < intervalMs) {
+          const parsed = parser(state.rx.slice());
+          if (parsed !== null && parsed !== false) return { parsed, tries };
+          await sleep(3);
+        }
+      }
+      return null;
+    }
+
+    async function connectSerial() {
+      if (!("serial" in navigator)) throw new Error("当前浏览器不支持 Web Serial");
+      const baud = Number(el.baud.value);
+      if (!Number.isFinite(baud) || baud <= 0) throw new Error("波特率无效");
+
+      let selected = Number(el.serialPortSelect.value);
+      if (Number.isFinite(selected) && selected >= 0 && selected < state.ports.length) {
+        state.port = state.ports[selected];
+      } else {
+        state.port = await navigator.serial.requestPort();
+        if (!state.ports.includes(state.port)) state.ports.push(state.port);
+        renderPortList();
+      }
+
+      await state.port.open({ baudRate: baud, dataBits: 8, stopBits: 1, parity: "none", flowControl: "none" });
+      state.writer = state.port.writable.getWriter();
+      state.reader = state.port.readable.getReader();
+      state.readLoopRunning = true;
+      readLoop().catch(err => log("读线程异常: " + err.message));
+      setSerialConnected(true);
+      log(`串口连接成功，波特率 ${baud}`);
+    }
+
+    async function disconnectSerial() {
+      try { state.readLoopRunning = false; } catch {}
+      try { if (state.reader) await state.reader.cancel(); } catch {}
+      try { if (state.reader) state.reader.releaseLock(); } catch {}
+      try { if (state.writer) state.writer.releaseLock(); } catch {}
+      try { if (state.port) await state.port.close(); } catch {}
+      state.port = null; state.reader = null; state.writer = null; state.rx = [];
+      setSerialConnected(false);
+      log("串口已断开");
+    }
+
+    function requireSerial() {
+      if (!state.port || !state.writer) throw new Error("串口未连接");
+    }
+
+    async function readAddr(addr) {
+      requireSerial();
+      const retryMs = getRetryMs();
+      const frame = buildReadFrame(addr);
+      log(`发送读取帧 addr=${addr}: ${hex(frame)}`);
+      const res = await exchange(frame, b => parseReadResp(b, addr), retryMs, 60);
+      if (!res) throw new Error(`读取 addr=${addr} 超时或响应无效`);
+      log(`读取 addr=${addr} 成功(第 ${res.tries} 次尝试)`);
+      return res.parsed;
+    }
+
+    async function writeAddr(addr, vals) {
+      requireSerial();
+      const retryMs = getRetryMs();
+      const frame = buildWriteFrame(addr, vals);
+      log(`发送写入帧 addr=${addr}: ${hex(frame)}`);
+      const res = await exchange(frame, b => parseWriteAck(b, addr), retryMs, 60);
+      if (!res) throw new Error(`写入 addr=${addr} 超时或确认帧无效`);
+      log(`写入 addr=${addr} 成功(第 ${res.tries} 次尝试)`);
+    }
+
+    function getCurveBlock(addr) {
+      const c = getCurve();
+      const off = (addr - 1) * 20;
+      return c.slice(off, off + 20);
+    }
+    function applyCurveBlock(addr, vals) {
+      const c = getCurve();
+      const off = (addr - 1) * 20;
+      for (let i = 0; i < 20; i++) c[off + i] = clamp16(vals[i]);
+      setCurve(c);
+    }
+
+    function bindEvents() {
+      el.tabBtnParam.addEventListener("click", () => setTab("param"));
+      el.tabBtnCurve.addEventListener("click", () => setTab("curve"));
+
+      el.btnConnect.addEventListener("click", async () => {
+        try { await connectSerial(); } catch (e) { log("连接失败: " + e.message); }
+      });
+      el.btnRefreshPorts.addEventListener("click", async () => {
+        try { await refreshAuthorizedPorts(); } catch (e) { log("刷新端口失败: " + e.message); }
+      });
+      el.btnDisconnect.addEventListener("click", async () => {
+        try { await disconnectSerial(); } catch (e) { log("断开失败: " + e.message); }
+      });
+
+      el.btnRead.addEventListener("click", async () => {
+        try {
+          const addr = Number(el.addr.value);
+          const vals = await readAddr(addr);
+          if (addr === 0) {
+            state.params = vals.slice();
+            state.params[19] = state.factoryDateCode;
+            refreshParamTable();
+            setTab("param");
+          } else {
+            applyCurveBlock(addr, vals);
+            refreshCurveTable(); fillAnchorsFromCurve(); drawCurve();
+            setTab("curve");
+          }
+        } catch (e) { log("读取失败: " + e.message); }
+      });
+
+      el.btnWrite.addEventListener("click", async () => {
+        try {
+          const addr = Number(el.addr.value);
+          if (addr === 0) await writeAddr(0, state.params);
+          else await writeAddr(addr, getCurveBlock(addr));
+        } catch (e) { log("写入失败: " + e.message); }
+      });
+
+      el.btnReadAll.addEventListener("click", async () => {
+        try {
+          state.params = await readAddr(0);
+          state.params[19] = state.factoryDateCode;
+          refreshParamTable();
+          const c = Array(100).fill(0);
+          for (let a = 1; a <= 5; a++) {
+            const vals = await readAddr(a);
+            for (let i = 0; i < 20; i++) c[(a - 1) * 20 + i] = vals[i];
+          }
+          setCurve(c);
+          refreshCurveTable(); fillAnchorsFromCurve(); drawCurve();
+          log("读取 0..5 完成");
+        } catch (e) { log("批量读取失败: " + e.message); }
+      });
+
+      el.btnCurveRead.addEventListener("click", async () => {
+        try {
+          const c = Array(100).fill(0);
+          for (let a = 1; a <= 5; a++) {
+            const vals = await readAddr(a);
+            for (let i = 0; i < 20; i++) c[(a - 1) * 20 + i] = vals[i];
+          }
+          setCurve(c);
+          refreshCurveTable(); fillAnchorsFromCurve(); drawCurve();
+          log("曲线读取完成(1~5)");
+        } catch (e) { log("读取曲线失败: " + e.message); }
+      });
+
+      el.btnCurveWrite.addEventListener("click", async () => {
+        try {
+          for (let a = 1; a <= 5; a++) await writeAddr(a, getCurveBlock(a));
+          log("曲线写入完成(1~5)");
+        } catch (e) { log("写入曲线失败: " + e.message); }
+      });
+
+      el.btnCurveClear.addEventListener("click", () => {
+        setCurve(Array(100).fill(0));
+        refreshCurveTable(); fillAnchorsFromCurve(); drawCurve();
+      });
+
+      el.btnAnchorToCurve.addEventListener("click", () => {
+        setCurve(buildCurveFromAnchors());
+        refreshCurveTable(); drawCurve();
+      });
+
+      el.btnCurveToAnchor.addEventListener("click", () => {
+        fillAnchorsFromCurve();
+      });
+
+      el.curveMode.addEventListener("change", () => {
+        if (el.curveMode.value === "open" && Number(el.curveMax.value) === 6000) el.curveMax.value = 1000;
+        if (el.curveMode.value === "closed" && Number(el.curveMax.value) === 1000) el.curveMax.value = 6000;
+        refreshCurveTable(); fillAnchorsFromCurve(); drawCurve();
+      });
+      el.curveMax.addEventListener("change", drawCurve);
+      window.addEventListener("resize", setupCanvas);
+    }
+
+    async function init() {
+      setApiStatus();
+      setSerialConnected(false);
+      renderPortList();
+      buildParamTable();
+      buildAnchorTable();
+      buildCurveTable();
+      bindCanvas();
+      bindEvents();
+      if ("serial" in navigator) {
+        await refreshAuthorizedPorts();
+        navigator.serial.addEventListener("connect", () => { refreshAuthorizedPorts().catch(() => {}); });
+        navigator.serial.addEventListener("disconnect", () => { refreshAuthorizedPorts().catch(() => {}); });
+      }
+      fillAnchorsFromCurve();
+      setupCanvas();
+      log("浏览器调试工具已就绪。");
+      if (!("serial" in navigator)) {
+        log("提示：若需串口通信，请在支持 Web Serial 的浏览器环境使用本页面。");
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

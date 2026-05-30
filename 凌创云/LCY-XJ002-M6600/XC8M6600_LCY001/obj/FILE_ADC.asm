@@ -240,7 +240,6 @@
 	global	_file_adc_start
 	global	_file_adcSet
 	global	_reg_adCont
-	global	_adcData_buff
 	global	_adcData_sum
 	global	_Read_data
 
@@ -251,12 +250,9 @@ UD_FILE_ADC_0	udata
 _reg_adCont	res	1
 
 UD_FILE_ADC_1	udata
-_adcData_buff	res	2
-
-UD_FILE_ADC_2	udata
 _adcData_sum	res	2
 
-UD_FILE_ADC_3	udata
+UD_FILE_ADC_2	udata
 _Read_data	res	2
 
 ;--------------------------------------------------------
@@ -266,10 +262,10 @@ _Read_data	res	2
 ; compiler-defined variables
 ;--------------------------------------------------------
 UDL_FILE_ADC_0	udata
+r0x1006	res	1
+r0x1007	res	1
 r0x1008	res	1
 r0x1009	res	1
-r0x100A	res	1
-r0x100B	res	1
 ;--------------------------------------------------------
 ; initialized data
 ;--------------------------------------------------------
@@ -408,7 +404,6 @@ r0x100B	res	1
 ;@file_adcSet flag_mode2                Allocated to registers ;size:1
 ;@file_adcSet flag_key                  Allocated to registers ;size:1
 ;@file_adcSet reg_adCont                Allocated to registers ;size:1
-;@file_adcSet adcData_buff              Allocated to registers ;size:2
 ;@file_adcSet adcData_sum               Allocated to registers ;size:2
 ;@file_adcSet Read_data                 Allocated to registers ;size:2
 ;@file_adcSet RSR                       Allocated to registers ;size:1
@@ -496,6 +491,9 @@ r0x100B	res	1
 ;@file_adcSet LEDDT                     Allocated to registers ;size:1
 ;@file_adcSet IAR                       Allocated to registers ;size:1
 ;@end Allocation info for local variables in function 'file_adcSet';
+;@Allocation info for local variables in function 'file_adc_start'
+;@file_adc_start adcData_buff              Allocated to registers r0x1007 r0x1006 ;size:2
+;@end Allocation info for local variables in function 'file_adc_start';
 
 ;--------------------------------------------------------
 ; overlayable items in internal ram 
@@ -510,10 +508,10 @@ code_FILE_ADC	code
 ;***
 ;has an exit
 ;4 compiler assigned registers:
+;   r0x1006
+;   r0x1007
 ;   r0x1008
 ;   r0x1009
-;   r0x100A
-;   r0x100B
 ;; Starting pCode block
 S_FILE_ADC__file_adc_start	code
 _file_adc_start:	;Function start
@@ -526,50 +524,50 @@ _file_adc_start:	;Function start
 ;	.line	78; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	adcData_buff = ((DACON & 0x0F) << 8) + ADATL;	// translated_text ADsample translated_text
 	MOV	A,@0x0f
 	AND	A,_DACON
-	MOV	r0x100B,A
 	MOV	r0x1009,A
-	MOV	r0x1008,A
-;;99	MOV	A,r0x1008
-	CLR	r0x100A
-;;100	MOV	A,r0x1009
+	MOV	r0x1007,A
+	MOV	r0x1006,A
+;;99	MOV	A,r0x1006
 	CLR	r0x1008
+;;100	MOV	A,r0x1007
+	CLR	r0x1006
 	MOV	A,_ADATL
-	MOV	r0x1009,A
-	CLR	r0x100A
+	MOV	r0x1007,A
+	CLR	r0x1008
+	MOV	A,r0x1007
+	ADD	A,r0x1006
+	MOV	r0x1007,A
 	MOV	A,r0x1009
-	ADD	A,r0x1008
-	MOV	_adcData_buff,A
-	MOV	A,r0x100B
-	MOV	(_adcData_buff + 1),A
+	MOV	r0x1006,A
 	MOV	A,@0x00
 	MOV	A,@0x00
 	JBTC	STATUS,0
-	IJA	r0x100A
-	ADD	(_adcData_buff + 1),A
-;;swapping arguments (AOP_TYPEs 1/3)
+	IJA	r0x1008
+	ADD	r0x1006,A
+;;swapping arguments (AOP_TYPEs 1/2)
 ;	.line	79; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	if(adcData_buff>4000)
 	MOV	A,@0x0f
-	SUB	A,(_adcData_buff + 1)
+	SUB	A,r0x1006
 	JBTS	STATUS,2
 	JMP	_00126_DS_
 	MOV	A,@0xa1
-	SUB	A,_adcData_buff
+	SUB	A,r0x1007
 _00126_DS_:
 	JBTS	STATUS,0
 	JMP	_00110_DS_
 ;	.line	80; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	adcData_buff = 4000;
 	MOV	A,@0xa0
-	MOV	_adcData_buff,A
+	MOV	r0x1007,A
 	MOV	A,@0x0f
-	MOV	(_adcData_buff + 1),A
+	MOV	r0x1006,A
 _00110_DS_:
 ;	.line	81; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	adcData_sum += adcData_buff;	
-	MOV	A,_adcData_buff
+	MOV	A,r0x1007
 	ADD	_adcData_sum,A
-	MOV	A,(_adcData_buff + 1)
-	MOV	A,(_adcData_buff + 1)
+	MOV	A,r0x1006
+	MOV	A,r0x1006
 	JBTC	STATUS,0
-	IJA	(_adcData_buff + 1)
+	IJA	r0x1006
 	ADD	(_adcData_sum + 1),A
 ;	.line	82; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	reg_adCont++;
 	INC	_reg_adCont
@@ -610,22 +608,22 @@ _00115_DS_:
 S_FILE_ADC__file_adcSet	code
 _file_adcSet:	;Function start
 ; 2 exit points
-;	.line	18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5CON  = 0x01;			//P50 translated_text input
+;	.line	17; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5CON  = 0x01;			//P50 translated_text input
 	MOV	A,@0x01
 	MOV	_P5CON,A
-;	.line	19; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5AE   = 0x01;			//analog pin bit7~0:71 70 57 56 | 55 52 51 50
+;	.line	18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5AE   = 0x01;			//analog pin bit7~0:71 70 57 56 | 55 52 51 50
 	MOV	A,@0x01
 	MOV	_P5AE,A
-;	.line	20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5IWE = 0x00;           //P5-0 translated_text inputlevel changeinterruptdisable
+;	.line	19; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	P5IWE = 0x00;           //P5-0 translated_text inputlevel changeinterruptdisable
 	CLR	_P5IWE
-;	.line	21; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	VCMPS = 1;              //1- translated_text reference voltageVDD, 0- translated_text 1.2Vreference voltage
+;	.line	20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	VCMPS = 1;              //1- translated_text reference voltageVDD, 0- translated_text 1.2Vreference voltage
 	BTS	_ADCON0bits,2
-;	.line	25; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	ADCON1  = 0x20;			//bit<2:0>:reference voltage-000-VBG(1.25V),001-2V,010-3V
+;	.line	24; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	ADCON1  = 0x20;			//bit<2:0>:reference voltage-000-VBG(1.25V),001-2V,010-3V
 	MOV	A,@0x20
 	MOV	_ADCON1,A
-;	.line	68; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	ADEN = 1;				//ADenable
+;	.line	67; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	ADEN = 1;				//ADenable
 	BTS	_ADCON1bits,6
-;	.line	69; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	}
+;	.line	68; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C	}
 	RET	
 ; exit point of _file_adcSet
 

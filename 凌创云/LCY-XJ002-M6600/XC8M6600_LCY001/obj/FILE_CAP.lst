@@ -1,4 +1,4 @@
-slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\obj\FILE_CAP.asm5-30-2026  06:31:19          PAGE  1
+slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\obj\FILE_CAP.asm5-30-2026  17:47:50          PAGE  1
 
 
                00001 ;--------------------------------------------------------
@@ -246,403 +246,374 @@ slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8
                00240         global  _reg_DatBuff_L1
                00241         global  _reg_DatBuff_H1
                00242         global  _Time_Hall
-               00243         global  _reg_Time_set1
-               00244         global  _reg_count1
-               00245         global  _reg_DatBuff_temp1
-               00246         global  _reg_DatBuff_sum1
-               00247 
+               00243         global  _reg_count1
+               00244         global  _reg_DatBuff_sum1
+               00245 
+               00246 ;--------------------------------------------------------
+               00247 ; global definitions
                00248 ;--------------------------------------------------------
-               00249 ; global definitions
-               00250 ;--------------------------------------------------------
-               00251 UD_FILE_CAP_0   udata
-               00252 _reg_DatBuff_L1 res     1
-               00253 
-               00254 UD_FILE_CAP_1   udata
-               00255 _reg_DatBuff_H1 res     1
-               00256 
-               00257 UD_FILE_CAP_2   udata
-               00258 _Time_Hall      res     2
-               00259 
-               00260 UD_FILE_CAP_3   udata
-               00261 _reg_Time_set1  res     2
-               00262 
-               00263 UD_FILE_CAP_4   udata
-               00264 _reg_count1     res     1
-               00265 
-               00266 UD_FILE_CAP_5   udata
-               00267 _reg_DatBuff_temp1      res     2
-               00268 
-               00269 UD_FILE_CAP_6   udata
-               00270 _reg_DatBuff_sum1       res     4
-               00271 
-               00272 ;--------------------------------------------------------
-               00273 ; absolute symbol definitions
-               00274 ;--------------------------------------------------------
-               00275 ;--------------------------------------------------------
-               00276 ; compiler-defined variables
-               00277 ;--------------------------------------------------------
-               00278 UDL_FILE_CAP_0  udata
-               00279 r0x1036 res     1
-               00280 r0x1037 res     1
-               00281 r0x1038 res     1
-               00282 r0x1039 res     1
-               00283 ;--------------------------------------------------------
-               00284 ; initialized data
-               00285 ;--------------------------------------------------------
-               00286 
-               00287 ;@Allocation info for local variables in function 'file_CAP_lvbo'
-               00288 ;@file_CAP_lvbo file_clrRam               Allocated to registers ;size:2
-               00289 ;@file_CAP_lvbo file_init                 Allocated to registers ;size:2
-               00290 ;@file_CAP_lvbo file_project_init         Allocated to registers ;size:2
-               00291 ;@file_CAP_lvbo file_PWM                  Allocated to registers ;size:2
-               00292 ;@file_CAP_lvbo file_Timer                Allocated to registers ;size:2
-               00293 ;@file_CAP_lvbo file_scanKey              Allocated to registers ;size:2
-               00294 ;@file_CAP_lvbo file_keyDeal              Allocated to registers ;size:2
-               00295 ;@file_CAP_lvbo file_SLEEP                Allocated to registers ;size:2
-               00296 ;@file_CAP_lvbo file_UART                 Allocated to registers ;size:2
-               00297 ;@file_CAP_lvbo file_UART_DATE            Allocated to registers ;size:2
-               00298 ;@file_CAP_lvbo file_adcSet               Allocated to registers ;size:2
-               00299 ;@file_CAP_lvbo file_adc_start            Allocated to registers ;size:2
-               00300 ;@file_CAP_lvbo file_INT                  Allocated to registers ;size:2
-               00301 ;@file_CAP_lvbo file_IDLEWake_slep        Allocated to registers ;size:2
-               00302 ;@file_CAP_lvbo file_CMP                  Allocated to registers ;size:2
-               00303 ;@file_CAP_lvbo file_LED                  Allocated to registers ;size:2
-               00304 ;@file_CAP_lvbo file_RTC                  Allocated to registers ;size:2
-               00305 ;@file_CAP_lvbo file_LCD                  Allocated to registers ;size:2
-               00306 ;@file_CAP_lvbo file_display              Allocated to registers ;size:2
-               00307 ;@file_CAP_lvbo file_led_out              Allocated to registers ;size:2
-               00308 ;@file_CAP_lvbo file_WDTWake_slep         Allocated to registers ;size:2
-               00309 ;@file_CAP_lvbo EEPROM_WRITE_INT          Allocated to registers ;size:2
-               00310 ;@file_CAP_lvbo EEPROM_READ_INT           Allocated to registers ;size:2
-               00311 ;@file_CAP_lvbo file_clr_allseg           Allocated to registers ;size:2
-               00312 ;@file_CAP_lvbo delayMs                   Allocated to registers ;size:2
-               00313 ;@file_CAP_lvbo Memory_Write              Allocated to registers ;size:2
-               00314 ;@file_CAP_lvbo Memory_Read               Allocated to registers ;size:2
-               00315 ;@file_CAP_lvbo Write_parameter           Allocated to registers ;size:2
-               00316 ;@file_CAP_lvbo Read_parameter            Allocated to registers ;size:2
-               00317 ;@file_CAP_lvbo ADC_Select                Allocated to registers ;size:2
-               00318 ;@file_CAP_lvbo AD_Init                   Allocated to registers ;size:2
-               00319 ;@file_CAP_lvbo Cycle                     Allocated to registers ;size:2
-               00320 ;@file_CAP_lvbo Delay_ms                  Allocated to registers ;size:2
-               00321 ;@file_CAP_lvbo Delay_us                  Allocated to registers ;size:2
-               00322 ;@file_CAP_lvbo RSRbits                   Allocated to registers ;size:1
-               00323 ;@file_CAP_lvbo PCHbits                   Allocated to registers ;size:1
-               00324 ;@file_CAP_lvbo PCLbits                   Allocated to registers ;size:1
-               00325 ;@file_CAP_lvbo STATUSbits                Allocated to registers ;size:1
-               00326 ;@file_CAP_lvbo TBRDHbits                 Allocated to registers ;size:1
-               00327 ;@file_CAP_lvbo TBRDLbits                 Allocated to registers ;size:1
-               00328 ;@file_CAP_lvbo CPUCONbits                Allocated to registers ;size:1
-               00329 ;@file_CAP_lvbo IHRCCALbits               Allocated to registers ;size:1
-               00330 ;@file_CAP_lvbo PORT5bits                 Allocated to registers ;size:1
-               00331 ;@file_CAP_lvbo PORT6bits                 Allocated to registers ;size:1
-               00332 ;@file_CAP_lvbo PORT7bits                 Allocated to registers ;size:1
-               00333 ;@file_CAP_lvbo P5CONbits                 Allocated to registers ;size:1
-               00334 ;@file_CAP_lvbo P6CONbits                 Allocated to registers ;size:1
-               00335 ;@file_CAP_lvbo P7CONbits                 Allocated to registers ;size:1
-               00336 ;@file_CAP_lvbo P5PHbits                  Allocated to registers ;size:1
-               00337 ;@file_CAP_lvbo P6PHbits                  Allocated to registers ;size:1
-               00338 ;@file_CAP_lvbo P7PHbits                  Allocated to registers ;size:1
-               00339 ;@file_CAP_lvbo P5PDbits                  Allocated to registers ;size:1
-               00340 ;@file_CAP_lvbo P6PDbits                  Allocated to registers ;size:1
-               00341 ;@file_CAP_lvbo P7PDbits                  Allocated to registers ;size:1
-               00342 ;@file_CAP_lvbo P5IWEbits                 Allocated to registers ;size:1
-               00343 ;@file_CAP_lvbo P6IWEbits                 Allocated to registers ;size:1
-               00344 ;@file_CAP_lvbo P7IWEbits                 Allocated to registers ;size:1
-               00345 ;@file_CAP_lvbo P5AEbits                  Allocated to registers ;size:1
-               00346 ;@file_CAP_lvbo P6AEbits                  Allocated to registers ;size:1
-               00347 ;@file_CAP_lvbo P7AEbits                  Allocated to registers ;size:1
-               00348 ;@file_CAP_lvbo ADATHbits                 Allocated to registers ;size:1
-               00349 ;@file_CAP_lvbo ADATLbits                 Allocated to registers ;size:1
-               00350 ;@file_CAP_lvbo DACONbits                 Allocated to registers ;size:1
-               00351 ;@file_CAP_lvbo ADCON0bits                Allocated to registers ;size:1
-               00352 ;@file_CAP_lvbo ADCON1bits                Allocated to registers ;size:1
-               00353 ;@file_CAP_lvbo VREFCALbits               Allocated to registers ;size:1
-               00354 ;@file_CAP_lvbo TPREbits                  Allocated to registers ;size:1
-               00355 ;@file_CAP_lvbo EXINTCONbits              Allocated to registers ;size:1
-               00356 ;@file_CAP_lvbo WDTCONbits                Allocated to registers ;size:1
-               00357 ;@file_CAP_lvbo TC1CONbits                Allocated to registers ;size:1
-               00358 ;@file_CAP_lvbo TC1PRDLbits               Allocated to registers ;size:1
-               00359 ;@file_CAP_lvbo PWM1DTLbits               Allocated to registers ;size:1
-               00360 ;@file_CAP_lvbo PWM2DTLbits               Allocated to registers ;size:1
-               00361 ;@file_CAP_lvbo PWM3DTLbits               Allocated to registers ;size:1
-               00362 ;@file_CAP_lvbo TC1PRDTHbits              Allocated to registers ;size:1
-               00363 ;@file_CAP_lvbo PWM21DTHbits              Allocated to registers ;size:1
-               00364 ;@file_CAP_lvbo PWMCON1bits               Allocated to registers ;size:1
-               00365 ;@file_CAP_lvbo TC2CONbits                Allocated to registers ;size:1
-               00366 ;@file_CAP_lvbo TC2PRDLbits               Allocated to registers ;size:1
-               00367 ;@file_CAP_lvbo PWM4DTLbits               Allocated to registers ;size:1
-               00368 ;@file_CAP_lvbo PWM5DTLbits               Allocated to registers ;size:1
-               00369 ;@file_CAP_lvbo PWM6DTLbits               Allocated to registers ;size:1
-               00370 ;@file_CAP_lvbo TC2PRDTHbits              Allocated to registers ;size:1
-               00371 ;@file_CAP_lvbo PWM54DTHbits              Allocated to registers ;size:1
-               00372 ;@file_CAP_lvbo PWMCON2bits               Allocated to registers ;size:1
-               00373 ;@file_CAP_lvbo TC0CONbits                Allocated to registers ;size:1
-               00374 ;@file_CAP_lvbo TC0Cbits                  Allocated to registers ;size:1
-               00375 ;@file_CAP_lvbo PWM7DTLbits               Allocated to registers ;size:1
-               00376 ;@file_CAP_lvbo PWM7CONbits               Allocated to registers ;size:1
-               00377 ;@file_CAP_lvbo TC3CONbits                Allocated to registers ;size:1
-               00378 ;@file_CAP_lvbo TC3CLbits                 Allocated to registers ;size:1
-               00379 ;@file_CAP_lvbo TC3CHbits                 Allocated to registers ;size:1
-               00380 ;@file_CAP_lvbo INTE0bits                 Allocated to registers ;size:1
-               00381 ;@file_CAP_lvbo INTE1bits                 Allocated to registers ;size:1
-               00382 ;@file_CAP_lvbo INTF0bits                 Allocated to registers ;size:1
-               00383 ;@file_CAP_lvbo INTF1bits                 Allocated to registers ;size:1
-               00384 ;@file_CAP_lvbo E2PCONbits                Allocated to registers ;size:1
-               00385 ;@file_CAP_lvbo E2PDATLbits               Allocated to registers ;size:1
-               00386 ;@file_CAP_lvbo E2PDATHbits               Allocated to registers ;size:1
-               00387 ;@file_CAP_lvbo SSICON0bits               Allocated to registers ;size:1
-               00388 ;@file_CAP_lvbo SSICON1bits               Allocated to registers ;size:1
-               00389 ;@file_CAP_lvbo I2CADDRbits               Allocated to registers ;size:1
-               00390 ;@file_CAP_lvbo SSIBUFbits                Allocated to registers ;size:1
-               00391 ;@file_CAP_lvbo SSISR0bits                Allocated to registers ;size:1
-               00392 ;@file_CAP_lvbo SSISR1bits                Allocated to registers ;size:1
-               00393 ;@file_CAP_lvbo CMPCON0bits               Allocated to registers ;size:1
-               00394 ;@file_CAP_lvbo CMPCON1bits               Allocated to registers ;size:1
-               00395 ;@file_CAP_lvbo LEDRAM0bits               Allocated to registers ;size:1
-               00396 ;@file_CAP_lvbo LEDRAM1bits               Allocated to registers ;size:1
-               00397 ;@file_CAP_lvbo LEDRAM2bits               Allocated to registers ;size:1
-               00398 ;@file_CAP_lvbo LEDRAM3bits               Allocated to registers ;size:1
-               00399 ;@file_CAP_lvbo LEDRAM4bits               Allocated to registers ;size:1
-               00400 ;@file_CAP_lvbo LEDRAM5bits               Allocated to registers ;size:1
-               00401 ;@file_CAP_lvbo LEDRAM6bits               Allocated to registers ;size:1
-               00402 ;@file_CAP_lvbo LEDRAM7bits               Allocated to registers ;size:1
-               00403 ;@file_CAP_lvbo LEDCONbits                Allocated to registers ;size:1
-               00404 ;@file_CAP_lvbo LEDDTbits                 Allocated to registers ;size:1
-               00405 ;@file_CAP_lvbo IARbits                   Allocated to registers ;size:1
-               00406 ;@file_CAP_lvbo E2PDAT_READH              Allocated to registers ;size:1
-               00407 ;@file_CAP_lvbo E2PDAT_READL              Allocated to registers ;size:1
-               00408 ;@file_CAP_lvbo Pwm                       Allocated to registers ;size:2
-               00409 ;@file_CAP_lvbo Duty                      Allocated to registers ;size:2
-               00410 ;@file_CAP_lvbo Speed                     Allocated to registers ;size:2
-               00411 ;@file_CAP_lvbo Read_data                 Allocated to registers ;size:2
-               00412 ;@file_CAP_lvbo My_flag                   Allocated to registers ;size:40
-               00413 ;@file_CAP_lvbo Q2                        Allocated to registers ;size:2
-               00414 ;@file_CAP_lvbo flag_mode                 Allocated to registers ;size:1
-               00415 ;@file_CAP_lvbo flag_mode1                Allocated to registers ;size:1
-               00416 ;@file_CAP_lvbo flag_mode2                Allocated to registers ;size:1
-               00417 ;@file_CAP_lvbo flag_key                  Allocated to registers ;size:1
-               00418 ;@file_CAP_lvbo reg_DatBuff_L1            Allocated to registers ;size:1
-               00419 ;@file_CAP_lvbo reg_DatBuff_H1            Allocated to registers ;size:1
-               00420 ;@file_CAP_lvbo Time_Hall                 Allocated to registers ;size:2
-               00421 ;@file_CAP_lvbo reg_Time_set1             Allocated to registers ;size:2
-               00422 ;@file_CAP_lvbo reg_count1                Allocated to registers ;size:1
-               00423 ;@file_CAP_lvbo reg_DatBuff_temp1         Allocated to registers ;size:2
-               00424 ;@file_CAP_lvbo reg_DatBuff_sum1          Allocated to registers ;size:4
-               00425 ;@file_CAP_lvbo RSR                       Allocated to registers ;size:1
-               00426 ;@file_CAP_lvbo PCH                       Allocated to registers ;size:1
-               00427 ;@file_CAP_lvbo PCL                       Allocated to registers ;size:1
-               00428 ;@file_CAP_lvbo STATUS                    Allocated to registers ;size:1
-               00429 ;@file_CAP_lvbo TBRDH                     Allocated to registers ;size:1
-               00430 ;@file_CAP_lvbo TBRDL                     Allocated to registers ;size:1
-               00431 ;@file_CAP_lvbo CPUCON                    Allocated to registers ;size:1
-               00432 ;@file_CAP_lvbo IHRCCAL                   Allocated to registers ;size:1
-               00433 ;@file_CAP_lvbo PORT5                     Allocated to registers ;size:1
-               00434 ;@file_CAP_lvbo PORT6                     Allocated to registers ;size:1
-               00435 ;@file_CAP_lvbo PORT7                     Allocated to registers ;size:1
-               00436 ;@file_CAP_lvbo P5CON                     Allocated to registers ;size:1
-               00437 ;@file_CAP_lvbo P6CON                     Allocated to registers ;size:1
-               00438 ;@file_CAP_lvbo P7CON                     Allocated to registers ;size:1
-               00439 ;@file_CAP_lvbo P5PH                      Allocated to registers ;size:1
-               00440 ;@file_CAP_lvbo P6PH                      Allocated to registers ;size:1
-               00441 ;@file_CAP_lvbo P7PH                      Allocated to registers ;size:1
-               00442 ;@file_CAP_lvbo P5PD                      Allocated to registers ;size:1
-               00443 ;@file_CAP_lvbo P6PD                      Allocated to registers ;size:1
-               00444 ;@file_CAP_lvbo P7PD                      Allocated to registers ;size:1
-               00445 ;@file_CAP_lvbo P5IWE                     Allocated to registers ;size:1
-               00446 ;@file_CAP_lvbo P6IWE                     Allocated to registers ;size:1
-               00447 ;@file_CAP_lvbo P7IWE                     Allocated to registers ;size:1
-               00448 ;@file_CAP_lvbo P5AE                      Allocated to registers ;size:1
-               00449 ;@file_CAP_lvbo P6AE                      Allocated to registers ;size:1
-               00450 ;@file_CAP_lvbo P7AE                      Allocated to registers ;size:1
-               00451 ;@file_CAP_lvbo ADATH                     Allocated to registers ;size:1
-               00452 ;@file_CAP_lvbo ADATL                     Allocated to registers ;size:1
-               00453 ;@file_CAP_lvbo DACON                     Allocated to registers ;size:1
-               00454 ;@file_CAP_lvbo ADCON0                    Allocated to registers ;size:1
-               00455 ;@file_CAP_lvbo ADCON1                    Allocated to registers ;size:1
-               00456 ;@file_CAP_lvbo VREFCAL                   Allocated to registers ;size:1
-               00457 ;@file_CAP_lvbo TPRE                      Allocated to registers ;size:1
-               00458 ;@file_CAP_lvbo EXINTCON                  Allocated to registers ;size:1
-               00459 ;@file_CAP_lvbo WDTCON                    Allocated to registers ;size:1
-               00460 ;@file_CAP_lvbo TC1CON                    Allocated to registers ;size:1
-               00461 ;@file_CAP_lvbo TC1PRDL                   Allocated to registers ;size:1
-               00462 ;@file_CAP_lvbo PWM1DTL                   Allocated to registers ;size:1
-               00463 ;@file_CAP_lvbo PWM2DTL                   Allocated to registers ;size:1
-               00464 ;@file_CAP_lvbo PWM3DTL                   Allocated to registers ;size:1
-               00465 ;@file_CAP_lvbo TC1PRDTH                  Allocated to registers ;size:1
-               00466 ;@file_CAP_lvbo PWM21DTH                  Allocated to registers ;size:1
-               00467 ;@file_CAP_lvbo PWMCON1                   Allocated to registers ;size:1
-               00468 ;@file_CAP_lvbo TC2CON                    Allocated to registers ;size:1
-               00469 ;@file_CAP_lvbo TC2PRDL                   Allocated to registers ;size:1
-               00470 ;@file_CAP_lvbo PWM4DTL                   Allocated to registers ;size:1
-               00471 ;@file_CAP_lvbo PWM5DTL                   Allocated to registers ;size:1
-               00472 ;@file_CAP_lvbo PWM6DTL                   Allocated to registers ;size:1
-               00473 ;@file_CAP_lvbo TC2PRDTH                  Allocated to registers ;size:1
-               00474 ;@file_CAP_lvbo PWM54DTH                  Allocated to registers ;size:1
-               00475 ;@file_CAP_lvbo PWMCON2                   Allocated to registers ;size:1
-               00476 ;@file_CAP_lvbo TC0CON                    Allocated to registers ;size:1
-               00477 ;@file_CAP_lvbo TC0C                      Allocated to registers ;size:1
-               00478 ;@file_CAP_lvbo PWM7DTL                   Allocated to registers ;size:1
-               00479 ;@file_CAP_lvbo PWM7CON                   Allocated to registers ;size:1
-               00480 ;@file_CAP_lvbo TC3CON                    Allocated to registers ;size:1
-               00481 ;@file_CAP_lvbo TC3CL                     Allocated to registers ;size:1
-               00482 ;@file_CAP_lvbo TC3CH                     Allocated to registers ;size:1
-               00483 ;@file_CAP_lvbo INTE0                     Allocated to registers ;size:1
-               00484 ;@file_CAP_lvbo INTE1                     Allocated to registers ;size:1
-               00485 ;@file_CAP_lvbo INTF0                     Allocated to registers ;size:1
-               00486 ;@file_CAP_lvbo INTF1                     Allocated to registers ;size:1
-               00487 ;@file_CAP_lvbo E2PCON                    Allocated to registers ;size:1
-               00488 ;@file_CAP_lvbo E2PDATL                   Allocated to registers ;size:1
-               00489 ;@file_CAP_lvbo E2PDATH                   Allocated to registers ;size:1
-               00490 ;@file_CAP_lvbo SSICON0                   Allocated to registers ;size:1
-               00491 ;@file_CAP_lvbo SSICON1                   Allocated to registers ;size:1
-               00492 ;@file_CAP_lvbo I2CADDR                   Allocated to registers ;size:1
-               00493 ;@file_CAP_lvbo SSIBUF                    Allocated to registers ;size:1
-               00494 ;@file_CAP_lvbo SSISR0                    Allocated to registers ;size:1
-               00495 ;@file_CAP_lvbo SSISR1                    Allocated to registers ;size:1
-               00496 ;@file_CAP_lvbo CMPCON0                   Allocated to registers ;size:1
-               00497 ;@file_CAP_lvbo CMPCON1                   Allocated to registers ;size:1
-               00498 ;@file_CAP_lvbo LEDRAM0                   Allocated to registers ;size:1
-               00499 ;@file_CAP_lvbo LEDRAM1                   Allocated to registers ;size:1
-               00500 ;@file_CAP_lvbo LEDRAM2                   Allocated to registers ;size:1
-               00501 ;@file_CAP_lvbo LEDRAM3                   Allocated to registers ;size:1
-               00502 ;@file_CAP_lvbo LEDRAM4                   Allocated to registers ;size:1
-               00503 ;@file_CAP_lvbo LEDRAM5                   Allocated to registers ;size:1
-               00504 ;@file_CAP_lvbo LEDRAM6                   Allocated to registers ;size:1
-               00505 ;@file_CAP_lvbo LEDRAM7                   Allocated to registers ;size:1
-               00506 ;@file_CAP_lvbo LEDCON                    Allocated to registers ;size:1
-               00507 ;@file_CAP_lvbo LEDDT                     Allocated to registers ;size:1
-               00508 ;@file_CAP_lvbo IAR                       Allocated to registers ;size:1
-               00509 ;@end Allocation info for local variables in function 'file_CAP_lvbo';
-               00510 
-               00511 ;--------------------------------------------------------
-               00512 ; overlayable items in internal ram 
-               00513 ;--------------------------------------------------------
-               00514 ;       udata_ovr
-               00515 ;--------------------------------------------------------
-               00516 ; code
-               00517 ;--------------------------------------------------------
-               00518 code_FILE_CAP   code
-               00519 ;***
-               00520 ;  pBlock Stats: dbName = C
-               00521 ;***
-               00522 ;has an exit
-               00523 ;4 compiler assigned registers:
-               00524 ;   r0x1036
-               00525 ;   r0x1037
-               00526 ;   r0x1038
-               00527 ;   r0x1039
-               00528 ;; Starting pCode block
-               00529 S_FILE_CAP__file_CAP_lvbo       code
-0000           00530 _file_CAP_lvbo: ;Function start
-               00531 ; 2 exit points
-               00532 ;       .line   18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     if(bit_capture1)//EX0-P50
-0000 7000      00533         JBTS    _flag_mode1,0
-0001 A000      00534         JMP     _00109_DS_
-               00535 ;       .line   20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     bit_capture1 = 0;
-0002 4000      00536         BTC     _flag_mode1,0
-               00537 ;       .line   21; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_temp1 = reg_DatBuff_H1 << 8;
-0003 2000      00538         MOV     A,_reg_DatBuff_H1
-0004 0200      00539         MOV     (_reg_DatBuff_temp1 + 1),A
-0005 0200      00540         MOV     r0x1036,A
-0006 0600      00541         CLR     r0x1037
-               00542 ;;100   MOV     A,r0x1036
-0007 0600      00543         CLR     _reg_DatBuff_temp1
-               00544 ;       .line   22; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_temp1 += reg_DatBuff_L1;
-0008 2000      00545         MOV     A,_reg_DatBuff_L1
-0009 0200      00546         MOV     r0x1038,A
-000A 0200      00547         MOV     r0x1036,A
-000B 0600      00548         CLR     r0x1037
-               00549 ;;99    MOV     A,r0x1036
-000C C000      00550         MOV     A,@0x00
-000D 0200      00551         MOV     r0x1039,A
-000E 2000      00552         MOV     A,r0x1038
-000F 1E00      00553         ADD     _reg_DatBuff_temp1,A
-0010 2000      00554         MOV     A,r0x1039
-0011 2000      00555         MOV     A,r0x1039
-0012 6183      00556         JBTC    STATUS,0
-0013 3C00      00557         IJA     r0x1039
-0014 1E00      00558         ADD     (_reg_DatBuff_temp1 + 1),A
-               00559 ;       .line   23; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_sum1 += reg_DatBuff_temp1;
-0015 2000      00560         MOV     A,_reg_DatBuff_temp1
-0016 0200      00561         MOV     r0x1036,A
-0017 2000      00562         MOV     A,(_reg_DatBuff_temp1 + 1)
-0018 0200      00563         MOV     r0x1037,A
-0019 0600      00564         CLR     r0x1038
-001A 0600      00565         CLR     r0x1039
-001B 2000      00566         MOV     A,r0x1036
-001C 1E00      00567         ADD     _reg_DatBuff_sum1,A
-001D 2000      00568         MOV     A,r0x1037
-001E 2000      00569         MOV     A,r0x1037
-001F 6183      00570         JBTC    STATUS,0
-0020 3C00      00571         IJA     r0x1037
-0021 1E00      00572         ADD     (_reg_DatBuff_sum1 + 1),A
-0022 2000      00573         MOV     A,r0x1038
-0023 2000      00574         MOV     A,r0x1038
-0024 6183      00575         JBTC    STATUS,0
-0025 3C00      00576         IJA     r0x1038
-0026 1E00      00577         ADD     (_reg_DatBuff_sum1 + 2),A
-0027 2000      00578         MOV     A,r0x1039
-0028 2000      00579         MOV     A,r0x1039
-0029 6183      00580         JBTC    STATUS,0
-002A 3C00      00581         IJA     r0x1039
-002B 1E00      00582         ADD     (_reg_DatBuff_sum1 + 3),A
-               00583 ;       .line   24; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_count1++;
-002C 2A00      00584         INC     _reg_count1
-               00585 ;       .line   25; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     if(reg_count1 >= 4)
-002D C004      00586         MOV     A,@0x04
-002E 0800      00587         SUB     A,_reg_count1
-002F 7183      00588         JBTS    STATUS,0
-0030 A000      00589         JMP     _00109_DS_
-               00590 ;       .line   27; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_count1 = 0;
-0031 0600      00591         CLR     _reg_count1
-               00592 ;       .line   28; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     bit_cap_OK = 1;
-0032 5200      00593         BTS     _flag_mode1,1
-               00594 ;       .line   29; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     Time_Hall = reg_DatBuff_sum1 / 4;       //4 translated_text captured value translated_text
-0033 4183      00595         BTC     STATUS,0
-0034 3000      00596         RCA     (_reg_DatBuff_sum1 + 3)
-0035 0200      00597         MOV     r0x1039,A
-0036 3000      00598         RCA     (_reg_DatBuff_sum1 + 2)
-0037 0200      00599         MOV     r0x1038,A
-0038 3000      00600         RCA     (_reg_DatBuff_sum1 + 1)
-0039 0200      00601         MOV     r0x1037,A
-003A 3000      00602         RCA     _reg_DatBuff_sum1
-003B 0200      00603         MOV     r0x1036,A
-003C 4183      00604         BTC     STATUS,0
-003D 3200      00605         RCR     r0x1039
-003E 3200      00606         RCR     r0x1038
-003F 3200      00607         RCR     r0x1037
-0040 3200      00608         RCR     r0x1036
-0041 2000      00609         MOV     A,r0x1036
-0042 0200      00610         MOV     _Time_Hall,A
-0043 2000      00611         MOV     A,r0x1037
-0044 0200      00612         MOV     (_Time_Hall + 1),A
-               00613 ;       .line   30; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_sum1 = 0;
-0045 0600      00614         CLR     _reg_DatBuff_sum1
-0046 0600      00615         CLR     (_reg_DatBuff_sum1 + 1)
-0047 0600      00616         CLR     (_reg_DatBuff_sum1 + 2)
-0048 0600      00617         CLR     (_reg_DatBuff_sum1 + 3)
-               00618 ;       .line   31; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     Q2 = Time_Hall-My_flag[Adva_phase];
-0049 2000      00619         MOV     A,(_My_flag + 14)
-004A 0200      00620         MOV     r0x1036,A
-004B 2000      00621         MOV     A,(_My_flag + 15)
-004C 0200      00622         MOV     r0x1037,A
-004D 2000      00623         MOV     A,r0x1036
-004E 0800      00624         SUB     A,_Time_Hall
-004F 0200      00625         MOV     _Q2,A
-0050 2000      00626         MOV     A,r0x1037
-0051 7183      00627         JBTS    STATUS,0
-0052 2800      00628         INCA    r0x1037
-0053 0800      00629         SUB     A,(_Time_Hall + 1)
-0054 0200      00630         MOV     (_Q2 + 1),A
-               00631 ;       .line   35; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     }
-0055           00632 _00109_DS_:
-0055 0082      00633         RET     
-               00634 ; exit point of _file_CAP_lvbo
-               00635 
-               00636 
-               00637 ;       code size estimation:
-               00638 ;          86+    0 =    86 instructions (  172 byte)
-               00639 
+               00249 UD_FILE_CAP_0   udata
+               00250 _reg_DatBuff_L1 res     1
+               00251 
+               00252 UD_FILE_CAP_1   udata
+               00253 _reg_DatBuff_H1 res     1
+               00254 
+               00255 UD_FILE_CAP_2   udata
+               00256 _Time_Hall      res     2
+               00257 
+               00258 UD_FILE_CAP_3   udata
+               00259 _reg_count1     res     1
+               00260 
+               00261 UD_FILE_CAP_4   udata
+               00262 _reg_DatBuff_sum1       res     2
+               00263 
+               00264 ;--------------------------------------------------------
+               00265 ; absolute symbol definitions
+               00266 ;--------------------------------------------------------
+               00267 ;--------------------------------------------------------
+               00268 ; compiler-defined variables
+               00269 ;--------------------------------------------------------
+               00270 UDL_FILE_CAP_0  udata
+               00271 r0x1032 res     1
+               00272 r0x1033 res     1
+               00273 r0x1035 res     1
+               00274 r0x1034 res     1
+               00275 r0x1037 res     1
+               00276 ;--------------------------------------------------------
+               00277 ; initialized data
+               00278 ;--------------------------------------------------------
+               00279 
+               00280 ;@Allocation info for local variables in function 'file_CAP_lvbo'
+               00281 ;@file_CAP_lvbo file_clrRam               Allocated to registers ;size:2
+               00282 ;@file_CAP_lvbo file_init                 Allocated to registers ;size:2
+               00283 ;@file_CAP_lvbo file_project_init         Allocated to registers ;size:2
+               00284 ;@file_CAP_lvbo file_PWM                  Allocated to registers ;size:2
+               00285 ;@file_CAP_lvbo file_Timer                Allocated to registers ;size:2
+               00286 ;@file_CAP_lvbo file_scanKey              Allocated to registers ;size:2
+               00287 ;@file_CAP_lvbo file_keyDeal              Allocated to registers ;size:2
+               00288 ;@file_CAP_lvbo file_SLEEP                Allocated to registers ;size:2
+               00289 ;@file_CAP_lvbo file_UART                 Allocated to registers ;size:2
+               00290 ;@file_CAP_lvbo file_UART_DATE            Allocated to registers ;size:2
+               00291 ;@file_CAP_lvbo file_adcSet               Allocated to registers ;size:2
+               00292 ;@file_CAP_lvbo file_adc_start            Allocated to registers ;size:2
+               00293 ;@file_CAP_lvbo file_INT                  Allocated to registers ;size:2
+               00294 ;@file_CAP_lvbo file_IDLEWake_slep        Allocated to registers ;size:2
+               00295 ;@file_CAP_lvbo file_CMP                  Allocated to registers ;size:2
+               00296 ;@file_CAP_lvbo file_LED                  Allocated to registers ;size:2
+               00297 ;@file_CAP_lvbo file_RTC                  Allocated to registers ;size:2
+               00298 ;@file_CAP_lvbo file_LCD                  Allocated to registers ;size:2
+               00299 ;@file_CAP_lvbo file_display              Allocated to registers ;size:2
+               00300 ;@file_CAP_lvbo file_led_out              Allocated to registers ;size:2
+               00301 ;@file_CAP_lvbo file_WDTWake_slep         Allocated to registers ;size:2
+               00302 ;@file_CAP_lvbo EEPROM_WRITE_INT          Allocated to registers ;size:2
+               00303 ;@file_CAP_lvbo EEPROM_READ_INT           Allocated to registers ;size:2
+               00304 ;@file_CAP_lvbo file_clr_allseg           Allocated to registers ;size:2
+               00305 ;@file_CAP_lvbo delayMs                   Allocated to registers ;size:2
+               00306 ;@file_CAP_lvbo Memory_Write              Allocated to registers ;size:2
+               00307 ;@file_CAP_lvbo Memory_Read               Allocated to registers ;size:2
+               00308 ;@file_CAP_lvbo Write_parameter           Allocated to registers ;size:2
+               00309 ;@file_CAP_lvbo Read_parameter            Allocated to registers ;size:2
+               00310 ;@file_CAP_lvbo ADC_Select                Allocated to registers ;size:2
+               00311 ;@file_CAP_lvbo AD_Init                   Allocated to registers ;size:2
+               00312 ;@file_CAP_lvbo Cycle                     Allocated to registers ;size:2
+               00313 ;@file_CAP_lvbo Delay_ms                  Allocated to registers ;size:2
+               00314 ;@file_CAP_lvbo Delay_us                  Allocated to registers ;size:2
+               00315 ;@file_CAP_lvbo RSRbits                   Allocated to registers ;size:1
+               00316 ;@file_CAP_lvbo PCHbits                   Allocated to registers ;size:1
+               00317 ;@file_CAP_lvbo PCLbits                   Allocated to registers ;size:1
+               00318 ;@file_CAP_lvbo STATUSbits                Allocated to registers ;size:1
+               00319 ;@file_CAP_lvbo TBRDHbits                 Allocated to registers ;size:1
+               00320 ;@file_CAP_lvbo TBRDLbits                 Allocated to registers ;size:1
+               00321 ;@file_CAP_lvbo CPUCONbits                Allocated to registers ;size:1
+               00322 ;@file_CAP_lvbo IHRCCALbits               Allocated to registers ;size:1
+               00323 ;@file_CAP_lvbo PORT5bits                 Allocated to registers ;size:1
+               00324 ;@file_CAP_lvbo PORT6bits                 Allocated to registers ;size:1
+               00325 ;@file_CAP_lvbo PORT7bits                 Allocated to registers ;size:1
+               00326 ;@file_CAP_lvbo P5CONbits                 Allocated to registers ;size:1
+               00327 ;@file_CAP_lvbo P6CONbits                 Allocated to registers ;size:1
+               00328 ;@file_CAP_lvbo P7CONbits                 Allocated to registers ;size:1
+               00329 ;@file_CAP_lvbo P5PHbits                  Allocated to registers ;size:1
+               00330 ;@file_CAP_lvbo P6PHbits                  Allocated to registers ;size:1
+               00331 ;@file_CAP_lvbo P7PHbits                  Allocated to registers ;size:1
+               00332 ;@file_CAP_lvbo P5PDbits                  Allocated to registers ;size:1
+               00333 ;@file_CAP_lvbo P6PDbits                  Allocated to registers ;size:1
+               00334 ;@file_CAP_lvbo P7PDbits                  Allocated to registers ;size:1
+               00335 ;@file_CAP_lvbo P5IWEbits                 Allocated to registers ;size:1
+               00336 ;@file_CAP_lvbo P6IWEbits                 Allocated to registers ;size:1
+               00337 ;@file_CAP_lvbo P7IWEbits                 Allocated to registers ;size:1
+               00338 ;@file_CAP_lvbo P5AEbits                  Allocated to registers ;size:1
+               00339 ;@file_CAP_lvbo P6AEbits                  Allocated to registers ;size:1
+               00340 ;@file_CAP_lvbo P7AEbits                  Allocated to registers ;size:1
+               00341 ;@file_CAP_lvbo ADATHbits                 Allocated to registers ;size:1
+               00342 ;@file_CAP_lvbo ADATLbits                 Allocated to registers ;size:1
+               00343 ;@file_CAP_lvbo DACONbits                 Allocated to registers ;size:1
+               00344 ;@file_CAP_lvbo ADCON0bits                Allocated to registers ;size:1
+               00345 ;@file_CAP_lvbo ADCON1bits                Allocated to registers ;size:1
+               00346 ;@file_CAP_lvbo VREFCALbits               Allocated to registers ;size:1
+               00347 ;@file_CAP_lvbo TPREbits                  Allocated to registers ;size:1
+               00348 ;@file_CAP_lvbo EXINTCONbits              Allocated to registers ;size:1
+               00349 ;@file_CAP_lvbo WDTCONbits                Allocated to registers ;size:1
+               00350 ;@file_CAP_lvbo TC1CONbits                Allocated to registers ;size:1
+               00351 ;@file_CAP_lvbo TC1PRDLbits               Allocated to registers ;size:1
+               00352 ;@file_CAP_lvbo PWM1DTLbits               Allocated to registers ;size:1
+               00353 ;@file_CAP_lvbo PWM2DTLbits               Allocated to registers ;size:1
+               00354 ;@file_CAP_lvbo PWM3DTLbits               Allocated to registers ;size:1
+               00355 ;@file_CAP_lvbo TC1PRDTHbits              Allocated to registers ;size:1
+               00356 ;@file_CAP_lvbo PWM21DTHbits              Allocated to registers ;size:1
+               00357 ;@file_CAP_lvbo PWMCON1bits               Allocated to registers ;size:1
+               00358 ;@file_CAP_lvbo TC2CONbits                Allocated to registers ;size:1
+               00359 ;@file_CAP_lvbo TC2PRDLbits               Allocated to registers ;size:1
+               00360 ;@file_CAP_lvbo PWM4DTLbits               Allocated to registers ;size:1
+               00361 ;@file_CAP_lvbo PWM5DTLbits               Allocated to registers ;size:1
+               00362 ;@file_CAP_lvbo PWM6DTLbits               Allocated to registers ;size:1
+               00363 ;@file_CAP_lvbo TC2PRDTHbits              Allocated to registers ;size:1
+               00364 ;@file_CAP_lvbo PWM54DTHbits              Allocated to registers ;size:1
+               00365 ;@file_CAP_lvbo PWMCON2bits               Allocated to registers ;size:1
+               00366 ;@file_CAP_lvbo TC0CONbits                Allocated to registers ;size:1
+               00367 ;@file_CAP_lvbo TC0Cbits                  Allocated to registers ;size:1
+               00368 ;@file_CAP_lvbo PWM7DTLbits               Allocated to registers ;size:1
+               00369 ;@file_CAP_lvbo PWM7CONbits               Allocated to registers ;size:1
+               00370 ;@file_CAP_lvbo TC3CONbits                Allocated to registers ;size:1
+               00371 ;@file_CAP_lvbo TC3CLbits                 Allocated to registers ;size:1
+               00372 ;@file_CAP_lvbo TC3CHbits                 Allocated to registers ;size:1
+               00373 ;@file_CAP_lvbo INTE0bits                 Allocated to registers ;size:1
+               00374 ;@file_CAP_lvbo INTE1bits                 Allocated to registers ;size:1
+               00375 ;@file_CAP_lvbo INTF0bits                 Allocated to registers ;size:1
+               00376 ;@file_CAP_lvbo INTF1bits                 Allocated to registers ;size:1
+               00377 ;@file_CAP_lvbo E2PCONbits                Allocated to registers ;size:1
+               00378 ;@file_CAP_lvbo E2PDATLbits               Allocated to registers ;size:1
+               00379 ;@file_CAP_lvbo E2PDATHbits               Allocated to registers ;size:1
+               00380 ;@file_CAP_lvbo SSICON0bits               Allocated to registers ;size:1
+               00381 ;@file_CAP_lvbo SSICON1bits               Allocated to registers ;size:1
+               00382 ;@file_CAP_lvbo I2CADDRbits               Allocated to registers ;size:1
+               00383 ;@file_CAP_lvbo SSIBUFbits                Allocated to registers ;size:1
+               00384 ;@file_CAP_lvbo SSISR0bits                Allocated to registers ;size:1
+               00385 ;@file_CAP_lvbo SSISR1bits                Allocated to registers ;size:1
+               00386 ;@file_CAP_lvbo CMPCON0bits               Allocated to registers ;size:1
+               00387 ;@file_CAP_lvbo CMPCON1bits               Allocated to registers ;size:1
+               00388 ;@file_CAP_lvbo LEDRAM0bits               Allocated to registers ;size:1
+               00389 ;@file_CAP_lvbo LEDRAM1bits               Allocated to registers ;size:1
+               00390 ;@file_CAP_lvbo LEDRAM2bits               Allocated to registers ;size:1
+               00391 ;@file_CAP_lvbo LEDRAM3bits               Allocated to registers ;size:1
+               00392 ;@file_CAP_lvbo LEDRAM4bits               Allocated to registers ;size:1
+               00393 ;@file_CAP_lvbo LEDRAM5bits               Allocated to registers ;size:1
+               00394 ;@file_CAP_lvbo LEDRAM6bits               Allocated to registers ;size:1
+               00395 ;@file_CAP_lvbo LEDRAM7bits               Allocated to registers ;size:1
+               00396 ;@file_CAP_lvbo LEDCONbits                Allocated to registers ;size:1
+               00397 ;@file_CAP_lvbo LEDDTbits                 Allocated to registers ;size:1
+               00398 ;@file_CAP_lvbo IARbits                   Allocated to registers ;size:1
+               00399 ;@file_CAP_lvbo E2PDAT_READH              Allocated to registers ;size:1
+               00400 ;@file_CAP_lvbo E2PDAT_READL              Allocated to registers ;size:1
+               00401 ;@file_CAP_lvbo Pwm                       Allocated to registers ;size:2
+               00402 ;@file_CAP_lvbo Duty                      Allocated to registers ;size:2
+               00403 ;@file_CAP_lvbo Speed                     Allocated to registers ;size:2
+               00404 ;@file_CAP_lvbo Read_data                 Allocated to registers ;size:2
+               00405 ;@file_CAP_lvbo My_flag                   Allocated to registers ;size:40
+               00406 ;@file_CAP_lvbo Q2                        Allocated to registers ;size:2
+               00407 ;@file_CAP_lvbo flag_mode                 Allocated to registers ;size:1
+               00408 ;@file_CAP_lvbo flag_mode1                Allocated to registers ;size:1
+               00409 ;@file_CAP_lvbo flag_mode2                Allocated to registers ;size:1
+               00410 ;@file_CAP_lvbo flag_key                  Allocated to registers ;size:1
+               00411 ;@file_CAP_lvbo reg_DatBuff_L1            Allocated to registers ;size:1
+               00412 ;@file_CAP_lvbo reg_DatBuff_H1            Allocated to registers ;size:1
+               00413 ;@file_CAP_lvbo Time_Hall                 Allocated to registers ;size:2
+               00414 ;@file_CAP_lvbo reg_count1                Allocated to registers ;size:1
+               00415 ;@file_CAP_lvbo reg_DatBuff_sum1          Allocated to registers ;size:2
+               00416 ;@file_CAP_lvbo reg_DatBuff_temp1         Allocated to registers r0x1035 r0x1034 ;size:2
+               00417 ;@file_CAP_lvbo RSR                       Allocated to registers ;size:1
+               00418 ;@file_CAP_lvbo PCH                       Allocated to registers ;size:1
+               00419 ;@file_CAP_lvbo PCL                       Allocated to registers ;size:1
+               00420 ;@file_CAP_lvbo STATUS                    Allocated to registers ;size:1
+               00421 ;@file_CAP_lvbo TBRDH                     Allocated to registers ;size:1
+               00422 ;@file_CAP_lvbo TBRDL                     Allocated to registers ;size:1
+               00423 ;@file_CAP_lvbo CPUCON                    Allocated to registers ;size:1
+               00424 ;@file_CAP_lvbo IHRCCAL                   Allocated to registers ;size:1
+               00425 ;@file_CAP_lvbo PORT5                     Allocated to registers ;size:1
+               00426 ;@file_CAP_lvbo PORT6                     Allocated to registers ;size:1
+               00427 ;@file_CAP_lvbo PORT7                     Allocated to registers ;size:1
+               00428 ;@file_CAP_lvbo P5CON                     Allocated to registers ;size:1
+               00429 ;@file_CAP_lvbo P6CON                     Allocated to registers ;size:1
+               00430 ;@file_CAP_lvbo P7CON                     Allocated to registers ;size:1
+               00431 ;@file_CAP_lvbo P5PH                      Allocated to registers ;size:1
+               00432 ;@file_CAP_lvbo P6PH                      Allocated to registers ;size:1
+               00433 ;@file_CAP_lvbo P7PH                      Allocated to registers ;size:1
+               00434 ;@file_CAP_lvbo P5PD                      Allocated to registers ;size:1
+               00435 ;@file_CAP_lvbo P6PD                      Allocated to registers ;size:1
+               00436 ;@file_CAP_lvbo P7PD                      Allocated to registers ;size:1
+               00437 ;@file_CAP_lvbo P5IWE                     Allocated to registers ;size:1
+               00438 ;@file_CAP_lvbo P6IWE                     Allocated to registers ;size:1
+               00439 ;@file_CAP_lvbo P7IWE                     Allocated to registers ;size:1
+               00440 ;@file_CAP_lvbo P5AE                      Allocated to registers ;size:1
+               00441 ;@file_CAP_lvbo P6AE                      Allocated to registers ;size:1
+               00442 ;@file_CAP_lvbo P7AE                      Allocated to registers ;size:1
+               00443 ;@file_CAP_lvbo ADATH                     Allocated to registers ;size:1
+               00444 ;@file_CAP_lvbo ADATL                     Allocated to registers ;size:1
+               00445 ;@file_CAP_lvbo DACON                     Allocated to registers ;size:1
+               00446 ;@file_CAP_lvbo ADCON0                    Allocated to registers ;size:1
+               00447 ;@file_CAP_lvbo ADCON1                    Allocated to registers ;size:1
+               00448 ;@file_CAP_lvbo VREFCAL                   Allocated to registers ;size:1
+               00449 ;@file_CAP_lvbo TPRE                      Allocated to registers ;size:1
+               00450 ;@file_CAP_lvbo EXINTCON                  Allocated to registers ;size:1
+               00451 ;@file_CAP_lvbo WDTCON                    Allocated to registers ;size:1
+               00452 ;@file_CAP_lvbo TC1CON                    Allocated to registers ;size:1
+               00453 ;@file_CAP_lvbo TC1PRDL                   Allocated to registers ;size:1
+               00454 ;@file_CAP_lvbo PWM1DTL                   Allocated to registers ;size:1
+               00455 ;@file_CAP_lvbo PWM2DTL                   Allocated to registers ;size:1
+               00456 ;@file_CAP_lvbo PWM3DTL                   Allocated to registers ;size:1
+               00457 ;@file_CAP_lvbo TC1PRDTH                  Allocated to registers ;size:1
+               00458 ;@file_CAP_lvbo PWM21DTH                  Allocated to registers ;size:1
+               00459 ;@file_CAP_lvbo PWMCON1                   Allocated to registers ;size:1
+               00460 ;@file_CAP_lvbo TC2CON                    Allocated to registers ;size:1
+               00461 ;@file_CAP_lvbo TC2PRDL                   Allocated to registers ;size:1
+               00462 ;@file_CAP_lvbo PWM4DTL                   Allocated to registers ;size:1
+               00463 ;@file_CAP_lvbo PWM5DTL                   Allocated to registers ;size:1
+               00464 ;@file_CAP_lvbo PWM6DTL                   Allocated to registers ;size:1
+               00465 ;@file_CAP_lvbo TC2PRDTH                  Allocated to registers ;size:1
+               00466 ;@file_CAP_lvbo PWM54DTH                  Allocated to registers ;size:1
+               00467 ;@file_CAP_lvbo PWMCON2                   Allocated to registers ;size:1
+               00468 ;@file_CAP_lvbo TC0CON                    Allocated to registers ;size:1
+               00469 ;@file_CAP_lvbo TC0C                      Allocated to registers ;size:1
+               00470 ;@file_CAP_lvbo PWM7DTL                   Allocated to registers ;size:1
+               00471 ;@file_CAP_lvbo PWM7CON                   Allocated to registers ;size:1
+               00472 ;@file_CAP_lvbo TC3CON                    Allocated to registers ;size:1
+               00473 ;@file_CAP_lvbo TC3CL                     Allocated to registers ;size:1
+               00474 ;@file_CAP_lvbo TC3CH                     Allocated to registers ;size:1
+               00475 ;@file_CAP_lvbo INTE0                     Allocated to registers ;size:1
+               00476 ;@file_CAP_lvbo INTE1                     Allocated to registers ;size:1
+               00477 ;@file_CAP_lvbo INTF0                     Allocated to registers ;size:1
+               00478 ;@file_CAP_lvbo INTF1                     Allocated to registers ;size:1
+               00479 ;@file_CAP_lvbo E2PCON                    Allocated to registers ;size:1
+               00480 ;@file_CAP_lvbo E2PDATL                   Allocated to registers ;size:1
+               00481 ;@file_CAP_lvbo E2PDATH                   Allocated to registers ;size:1
+               00482 ;@file_CAP_lvbo SSICON0                   Allocated to registers ;size:1
+               00483 ;@file_CAP_lvbo SSICON1                   Allocated to registers ;size:1
+               00484 ;@file_CAP_lvbo I2CADDR                   Allocated to registers ;size:1
+               00485 ;@file_CAP_lvbo SSIBUF                    Allocated to registers ;size:1
+               00486 ;@file_CAP_lvbo SSISR0                    Allocated to registers ;size:1
+               00487 ;@file_CAP_lvbo SSISR1                    Allocated to registers ;size:1
+               00488 ;@file_CAP_lvbo CMPCON0                   Allocated to registers ;size:1
+               00489 ;@file_CAP_lvbo CMPCON1                   Allocated to registers ;size:1
+               00490 ;@file_CAP_lvbo LEDRAM0                   Allocated to registers ;size:1
+               00491 ;@file_CAP_lvbo LEDRAM1                   Allocated to registers ;size:1
+               00492 ;@file_CAP_lvbo LEDRAM2                   Allocated to registers ;size:1
+               00493 ;@file_CAP_lvbo LEDRAM3                   Allocated to registers ;size:1
+               00494 ;@file_CAP_lvbo LEDRAM4                   Allocated to registers ;size:1
+               00495 ;@file_CAP_lvbo LEDRAM5                   Allocated to registers ;size:1
+               00496 ;@file_CAP_lvbo LEDRAM6                   Allocated to registers ;size:1
+               00497 ;@file_CAP_lvbo LEDRAM7                   Allocated to registers ;size:1
+               00498 ;@file_CAP_lvbo LEDCON                    Allocated to registers ;size:1
+               00499 ;@file_CAP_lvbo LEDDT                     Allocated to registers ;size:1
+               00500 ;@file_CAP_lvbo IAR                       Allocated to registers ;size:1
+               00501 ;@end Allocation info for local variables in function 'file_CAP_lvbo';
+               00502 
+               00503 ;--------------------------------------------------------
+               00504 ; overlayable items in internal ram 
+               00505 ;--------------------------------------------------------
+               00506 ;       udata_ovr
+               00507 ;--------------------------------------------------------
+               00508 ; code
+               00509 ;--------------------------------------------------------
+               00510 code_FILE_CAP   code
+               00511 ;***
+               00512 ;  pBlock Stats: dbName = C
+               00513 ;***
+               00514 ;has an exit
+               00515 ;6 compiler assigned registers:
+               00516 ;   r0x1032
+               00517 ;   r0x1033
+               00518 ;   r0x1034
+               00519 ;   r0x1035
+               00520 ;   r0x1036
+               00521 ;   r0x1037
+               00522 ;; Starting pCode block
+               00523 S_FILE_CAP__file_CAP_lvbo       code
+0000           00524 _file_CAP_lvbo: ;Function start
+               00525 ; 2 exit points
+               00526 ;       .line   18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     if(bit_capture1)//EX0-P50
+0000 7000      00527         JBTS    _flag_mode1,0
+0001 A000      00528         JMP     _00109_DS_
+               00529 ;       .line   20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     bit_capture1 = 0;
+0002 4000      00530         BTC     _flag_mode1,0
+               00531 ;       .line   21; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_temp1 = reg_DatBuff_H1 << 8;
+0003 2000      00532         MOV     A,_reg_DatBuff_H1
+0004 0200      00533         MOV     r0x1034,A
+0005 0200      00534         MOV     r0x1032,A
+0006 0600      00535         CLR     r0x1033
+               00536 ;;102   MOV     A,r0x1032
+0007 0600      00537         CLR     r0x1035
+               00538 ;       .line   22; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_temp1 += reg_DatBuff_L1;
+0008 2000      00539         MOV     A,_reg_DatBuff_L1
+0009 0200      00540         MOV     r0x1032,A
+000A 0600      00541         CLR     r0x1033
+               00542 ;;101   MOV     A,r0x1032
+               00543 ;;99    MOV     r0x1036,A
+000B C000      00544         MOV     A,@0x00
+000C 0200      00545         MOV     r0x1037,A
+               00546 ;;100   MOV     A,r0x1036
+000D 2000      00547         MOV     A,r0x1032
+000E 1E00      00548         ADD     r0x1035,A
+000F 2000      00549         MOV     A,r0x1037
+0010 2000      00550         MOV     A,r0x1037
+0011 6183      00551         JBTC    STATUS,0
+0012 3C00      00552         IJA     r0x1037
+0013 1E00      00553         ADD     r0x1034,A
+               00554 ;       .line   23; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_sum1 += (reg_DatBuff_temp1 >> 2);
+0014 4183      00555         BTC     STATUS,0
+0015 3000      00556         RCA     r0x1034
+0016 0200      00557         MOV     r0x1033,A
+0017 3000      00558         RCA     r0x1035
+0018 0200      00559         MOV     r0x1032,A
+0019 4183      00560         BTC     STATUS,0
+001A 3200      00561         RCR     r0x1033
+001B 3200      00562         RCR     r0x1032
+001C 2000      00563         MOV     A,r0x1032
+001D 1E00      00564         ADD     _reg_DatBuff_sum1,A
+001E 2000      00565         MOV     A,r0x1033
+001F 2000      00566         MOV     A,r0x1033
+0020 6183      00567         JBTC    STATUS,0
+0021 3C00      00568         IJA     r0x1033
+0022 1E00      00569         ADD     (_reg_DatBuff_sum1 + 1),A
+               00570 ;       .line   24; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_count1++;
+0023 2A00      00571         INC     _reg_count1
+               00572 ;       .line   25; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     if(reg_count1 >= 4)
+0024 C004      00573         MOV     A,@0x04
+0025 0800      00574         SUB     A,_reg_count1
+0026 7183      00575         JBTS    STATUS,0
+0027 A000      00576         JMP     _00109_DS_
+               00577 ;       .line   27; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_count1 = 0;
+0028 0600      00578         CLR     _reg_count1
+               00579 ;       .line   28; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     bit_cap_OK = 1;
+0029 5200      00580         BTS     _flag_mode1,1
+               00581 ;       .line   29; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     Time_Hall = reg_DatBuff_sum1;    //4 translated_text captured value translated_text
+002A 2000      00582         MOV     A,_reg_DatBuff_sum1
+002B 0200      00583         MOV     _Time_Hall,A
+002C 2000      00584         MOV     A,(_reg_DatBuff_sum1 + 1)
+002D 0200      00585         MOV     (_Time_Hall + 1),A
+               00586 ;       .line   30; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     reg_DatBuff_sum1 = 0;
+002E 0600      00587         CLR     _reg_DatBuff_sum1
+002F 0600      00588         CLR     (_reg_DatBuff_sum1 + 1)
+               00589 ;       .line   31; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     Q2 = Time_Hall-My_flag[Adva_phase];
+0030 2000      00590         MOV     A,(_My_flag + 14)
+0031 0200      00591         MOV     r0x1032,A
+0032 2000      00592         MOV     A,(_My_flag + 15)
+0033 0200      00593         MOV     r0x1033,A
+0034 2000      00594         MOV     A,r0x1032
+0035 0800      00595         SUB     A,_Time_Hall
+0036 0200      00596         MOV     _Q2,A
+0037 2000      00597         MOV     A,r0x1033
+0038 7183      00598         JBTS    STATUS,0
+0039 2800      00599         INCA    r0x1033
+003A 0800      00600         SUB     A,(_Time_Hall + 1)
+003B 0200      00601         MOV     (_Q2 + 1),A
+               00602 ;       .line   35; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_CAP.C     }
+003C           00603 _00109_DS_:
+003C 0082      00604         RET     
+               00605 ; exit point of _file_CAP_lvbo
+               00606 
+               00607 
+               00608 ;       code size estimation:
+               00609 ;          61+    0 =    61 instructions (  122 byte)
+               00610 
 
 
 SYMBOL TABLE
@@ -739,7 +710,7 @@ TC3CON                            000001C8
 TPRE                              000001AD
 VREFCAL                           000001AC
 WDTCON                            000001AF
-_00109_DS_                        00000055
+_00109_DS_                        0000003C
 _ADATH                            00000000
 _ADATHbits                        00000000
 _ADATL                            00000000
@@ -960,13 +931,12 @@ _flag_mode2                       00000000
 _reg_DatBuff_H1                   00000000
 _reg_DatBuff_L1                   00000000
 _reg_DatBuff_sum1                 00000000
-_reg_DatBuff_temp1                00000000
-_reg_Time_set1                    00000000
 _reg_count1                       00000000
-r0x1036                           00000000
-r0x1037                           00000001
-r0x1038                           00000002
-r0x1039                           00000003
+r0x1032                           00000000
+r0x1033                           00000001
+r0x1034                           00000003
+r0x1035                           00000002
+r0x1037                           00000004
 
 
 Errors   :       0

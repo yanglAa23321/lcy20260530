@@ -1,4 +1,4 @@
-slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\obj\FILE_ADC.asm5-30-2026  06:31:20          PAGE  1
+slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\obj\FILE_ADC.asm5-30-2026  17:47:51          PAGE  1
 
 
                00001 ;--------------------------------------------------------
@@ -246,399 +246,397 @@ slasm-0.13.6 beta               E:\CodeX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8
                00240         global  _file_adc_start
                00241         global  _file_adcSet
                00242         global  _reg_adCont
-               00243         global  _adcData_buff
-               00244         global  _adcData_sum
-               00245         global  _Read_data
-               00246 
-               00247 ;--------------------------------------------------------
-               00248 ; global definitions
-               00249 ;--------------------------------------------------------
-               00250 UD_FILE_ADC_0   udata
-               00251 _reg_adCont     res     1
-               00252 
-               00253 UD_FILE_ADC_1   udata
-               00254 _adcData_buff   res     2
-               00255 
-               00256 UD_FILE_ADC_2   udata
-               00257 _adcData_sum    res     2
-               00258 
-               00259 UD_FILE_ADC_3   udata
-               00260 _Read_data      res     2
-               00261 
-               00262 ;--------------------------------------------------------
-               00263 ; absolute symbol definitions
-               00264 ;--------------------------------------------------------
-               00265 ;--------------------------------------------------------
-               00266 ; compiler-defined variables
-               00267 ;--------------------------------------------------------
-               00268 UDL_FILE_ADC_0  udata
-               00269 r0x1008 res     1
-               00270 r0x1009 res     1
-               00271 r0x100A res     1
-               00272 r0x100B res     1
-               00273 ;--------------------------------------------------------
-               00274 ; initialized data
-               00275 ;--------------------------------------------------------
-               00276 
-               00277 ;@Allocation info for local variables in function 'file_adcSet'
-               00278 ;@file_adcSet file_clrRam               Allocated to registers ;size:2
-               00279 ;@file_adcSet file_init                 Allocated to registers ;size:2
-               00280 ;@file_adcSet file_project_init         Allocated to registers ;size:2
-               00281 ;@file_adcSet file_PWM                  Allocated to registers ;size:2
-               00282 ;@file_adcSet file_Timer                Allocated to registers ;size:2
-               00283 ;@file_adcSet file_scanKey              Allocated to registers ;size:2
-               00284 ;@file_adcSet file_keyDeal              Allocated to registers ;size:2
-               00285 ;@file_adcSet file_SLEEP                Allocated to registers ;size:2
-               00286 ;@file_adcSet file_CAP_lvbo             Allocated to registers ;size:2
-               00287 ;@file_adcSet file_UART                 Allocated to registers ;size:2
-               00288 ;@file_adcSet file_UART_DATE            Allocated to registers ;size:2
-               00289 ;@file_adcSet file_adc_start            Allocated to registers ;size:2
-               00290 ;@file_adcSet file_INT                  Allocated to registers ;size:2
-               00291 ;@file_adcSet file_IDLEWake_slep        Allocated to registers ;size:2
-               00292 ;@file_adcSet file_CMP                  Allocated to registers ;size:2
-               00293 ;@file_adcSet file_LED                  Allocated to registers ;size:2
-               00294 ;@file_adcSet file_RTC                  Allocated to registers ;size:2
-               00295 ;@file_adcSet file_LCD                  Allocated to registers ;size:2
-               00296 ;@file_adcSet file_display              Allocated to registers ;size:2
-               00297 ;@file_adcSet file_led_out              Allocated to registers ;size:2
-               00298 ;@file_adcSet file_WDTWake_slep         Allocated to registers ;size:2
-               00299 ;@file_adcSet EEPROM_WRITE_INT          Allocated to registers ;size:2
-               00300 ;@file_adcSet EEPROM_READ_INT           Allocated to registers ;size:2
-               00301 ;@file_adcSet file_clr_allseg           Allocated to registers ;size:2
-               00302 ;@file_adcSet delayMs                   Allocated to registers ;size:2
-               00303 ;@file_adcSet Memory_Write              Allocated to registers ;size:2
-               00304 ;@file_adcSet Memory_Read               Allocated to registers ;size:2
-               00305 ;@file_adcSet Write_parameter           Allocated to registers ;size:2
-               00306 ;@file_adcSet Read_parameter            Allocated to registers ;size:2
-               00307 ;@file_adcSet ADC_Select                Allocated to registers ;size:2
-               00308 ;@file_adcSet AD_Init                   Allocated to registers ;size:2
-               00309 ;@file_adcSet Cycle                     Allocated to registers ;size:2
-               00310 ;@file_adcSet Delay_ms                  Allocated to registers ;size:2
-               00311 ;@file_adcSet Delay_us                  Allocated to registers ;size:2
-               00312 ;@file_adcSet RSRbits                   Allocated to registers ;size:1
-               00313 ;@file_adcSet PCHbits                   Allocated to registers ;size:1
-               00314 ;@file_adcSet PCLbits                   Allocated to registers ;size:1
-               00315 ;@file_adcSet STATUSbits                Allocated to registers ;size:1
-               00316 ;@file_adcSet TBRDHbits                 Allocated to registers ;size:1
-               00317 ;@file_adcSet TBRDLbits                 Allocated to registers ;size:1
-               00318 ;@file_adcSet CPUCONbits                Allocated to registers ;size:1
-               00319 ;@file_adcSet IHRCCALbits               Allocated to registers ;size:1
-               00320 ;@file_adcSet PORT5bits                 Allocated to registers ;size:1
-               00321 ;@file_adcSet PORT6bits                 Allocated to registers ;size:1
-               00322 ;@file_adcSet PORT7bits                 Allocated to registers ;size:1
-               00323 ;@file_adcSet P5CONbits                 Allocated to registers ;size:1
-               00324 ;@file_adcSet P6CONbits                 Allocated to registers ;size:1
-               00325 ;@file_adcSet P7CONbits                 Allocated to registers ;size:1
-               00326 ;@file_adcSet P5PHbits                  Allocated to registers ;size:1
-               00327 ;@file_adcSet P6PHbits                  Allocated to registers ;size:1
-               00328 ;@file_adcSet P7PHbits                  Allocated to registers ;size:1
-               00329 ;@file_adcSet P5PDbits                  Allocated to registers ;size:1
-               00330 ;@file_adcSet P6PDbits                  Allocated to registers ;size:1
-               00331 ;@file_adcSet P7PDbits                  Allocated to registers ;size:1
-               00332 ;@file_adcSet P5IWEbits                 Allocated to registers ;size:1
-               00333 ;@file_adcSet P6IWEbits                 Allocated to registers ;size:1
-               00334 ;@file_adcSet P7IWEbits                 Allocated to registers ;size:1
-               00335 ;@file_adcSet P5AEbits                  Allocated to registers ;size:1
-               00336 ;@file_adcSet P6AEbits                  Allocated to registers ;size:1
-               00337 ;@file_adcSet P7AEbits                  Allocated to registers ;size:1
-               00338 ;@file_adcSet ADATHbits                 Allocated to registers ;size:1
-               00339 ;@file_adcSet ADATLbits                 Allocated to registers ;size:1
-               00340 ;@file_adcSet DACONbits                 Allocated to registers ;size:1
-               00341 ;@file_adcSet ADCON0bits                Allocated to registers ;size:1
-               00342 ;@file_adcSet ADCON1bits                Allocated to registers ;size:1
-               00343 ;@file_adcSet VREFCALbits               Allocated to registers ;size:1
-               00344 ;@file_adcSet TPREbits                  Allocated to registers ;size:1
-               00345 ;@file_adcSet EXINTCONbits              Allocated to registers ;size:1
-               00346 ;@file_adcSet WDTCONbits                Allocated to registers ;size:1
-               00347 ;@file_adcSet TC1CONbits                Allocated to registers ;size:1
-               00348 ;@file_adcSet TC1PRDLbits               Allocated to registers ;size:1
-               00349 ;@file_adcSet PWM1DTLbits               Allocated to registers ;size:1
-               00350 ;@file_adcSet PWM2DTLbits               Allocated to registers ;size:1
-               00351 ;@file_adcSet PWM3DTLbits               Allocated to registers ;size:1
-               00352 ;@file_adcSet TC1PRDTHbits              Allocated to registers ;size:1
-               00353 ;@file_adcSet PWM21DTHbits              Allocated to registers ;size:1
-               00354 ;@file_adcSet PWMCON1bits               Allocated to registers ;size:1
-               00355 ;@file_adcSet TC2CONbits                Allocated to registers ;size:1
-               00356 ;@file_adcSet TC2PRDLbits               Allocated to registers ;size:1
-               00357 ;@file_adcSet PWM4DTLbits               Allocated to registers ;size:1
-               00358 ;@file_adcSet PWM5DTLbits               Allocated to registers ;size:1
-               00359 ;@file_adcSet PWM6DTLbits               Allocated to registers ;size:1
-               00360 ;@file_adcSet TC2PRDTHbits              Allocated to registers ;size:1
-               00361 ;@file_adcSet PWM54DTHbits              Allocated to registers ;size:1
-               00362 ;@file_adcSet PWMCON2bits               Allocated to registers ;size:1
-               00363 ;@file_adcSet TC0CONbits                Allocated to registers ;size:1
-               00364 ;@file_adcSet TC0Cbits                  Allocated to registers ;size:1
-               00365 ;@file_adcSet PWM7DTLbits               Allocated to registers ;size:1
-               00366 ;@file_adcSet PWM7CONbits               Allocated to registers ;size:1
-               00367 ;@file_adcSet TC3CONbits                Allocated to registers ;size:1
-               00368 ;@file_adcSet TC3CLbits                 Allocated to registers ;size:1
-               00369 ;@file_adcSet TC3CHbits                 Allocated to registers ;size:1
-               00370 ;@file_adcSet INTE0bits                 Allocated to registers ;size:1
-               00371 ;@file_adcSet INTE1bits                 Allocated to registers ;size:1
-               00372 ;@file_adcSet INTF0bits                 Allocated to registers ;size:1
-               00373 ;@file_adcSet INTF1bits                 Allocated to registers ;size:1
-               00374 ;@file_adcSet E2PCONbits                Allocated to registers ;size:1
-               00375 ;@file_adcSet E2PDATLbits               Allocated to registers ;size:1
-               00376 ;@file_adcSet E2PDATHbits               Allocated to registers ;size:1
-               00377 ;@file_adcSet SSICON0bits               Allocated to registers ;size:1
-               00378 ;@file_adcSet SSICON1bits               Allocated to registers ;size:1
-               00379 ;@file_adcSet I2CADDRbits               Allocated to registers ;size:1
-               00380 ;@file_adcSet SSIBUFbits                Allocated to registers ;size:1
-               00381 ;@file_adcSet SSISR0bits                Allocated to registers ;size:1
-               00382 ;@file_adcSet SSISR1bits                Allocated to registers ;size:1
-               00383 ;@file_adcSet CMPCON0bits               Allocated to registers ;size:1
-               00384 ;@file_adcSet CMPCON1bits               Allocated to registers ;size:1
-               00385 ;@file_adcSet LEDRAM0bits               Allocated to registers ;size:1
-               00386 ;@file_adcSet LEDRAM1bits               Allocated to registers ;size:1
-               00387 ;@file_adcSet LEDRAM2bits               Allocated to registers ;size:1
-               00388 ;@file_adcSet LEDRAM3bits               Allocated to registers ;size:1
-               00389 ;@file_adcSet LEDRAM4bits               Allocated to registers ;size:1
-               00390 ;@file_adcSet LEDRAM5bits               Allocated to registers ;size:1
-               00391 ;@file_adcSet LEDRAM6bits               Allocated to registers ;size:1
-               00392 ;@file_adcSet LEDRAM7bits               Allocated to registers ;size:1
-               00393 ;@file_adcSet LEDCONbits                Allocated to registers ;size:1
-               00394 ;@file_adcSet LEDDTbits                 Allocated to registers ;size:1
-               00395 ;@file_adcSet IARbits                   Allocated to registers ;size:1
-               00396 ;@file_adcSet E2PDAT_READH              Allocated to registers ;size:1
-               00397 ;@file_adcSet E2PDAT_READL              Allocated to registers ;size:1
-               00398 ;@file_adcSet reg_DatBuff_L1            Allocated to registers ;size:1
-               00399 ;@file_adcSet reg_DatBuff_H1            Allocated to registers ;size:1
-               00400 ;@file_adcSet Pwm                       Allocated to registers ;size:2
-               00401 ;@file_adcSet Duty                      Allocated to registers ;size:2
-               00402 ;@file_adcSet Speed                     Allocated to registers ;size:2
-               00403 ;@file_adcSet Time_Hall                 Allocated to registers ;size:2
-               00404 ;@file_adcSet My_flag                   Allocated to registers ;size:40
-               00405 ;@file_adcSet Q2                        Allocated to registers ;size:2
-               00406 ;@file_adcSet flag_mode                 Allocated to registers ;size:1
-               00407 ;@file_adcSet flag_mode1                Allocated to registers ;size:1
-               00408 ;@file_adcSet flag_mode2                Allocated to registers ;size:1
-               00409 ;@file_adcSet flag_key                  Allocated to registers ;size:1
-               00410 ;@file_adcSet reg_adCont                Allocated to registers ;size:1
-               00411 ;@file_adcSet adcData_buff              Allocated to registers ;size:2
-               00412 ;@file_adcSet adcData_sum               Allocated to registers ;size:2
-               00413 ;@file_adcSet Read_data                 Allocated to registers ;size:2
-               00414 ;@file_adcSet RSR                       Allocated to registers ;size:1
-               00415 ;@file_adcSet PCH                       Allocated to registers ;size:1
-               00416 ;@file_adcSet PCL                       Allocated to registers ;size:1
-               00417 ;@file_adcSet STATUS                    Allocated to registers ;size:1
-               00418 ;@file_adcSet TBRDH                     Allocated to registers ;size:1
-               00419 ;@file_adcSet TBRDL                     Allocated to registers ;size:1
-               00420 ;@file_adcSet CPUCON                    Allocated to registers ;size:1
-               00421 ;@file_adcSet IHRCCAL                   Allocated to registers ;size:1
-               00422 ;@file_adcSet PORT5                     Allocated to registers ;size:1
-               00423 ;@file_adcSet PORT6                     Allocated to registers ;size:1
-               00424 ;@file_adcSet PORT7                     Allocated to registers ;size:1
-               00425 ;@file_adcSet P5CON                     Allocated to registers ;size:1
-               00426 ;@file_adcSet P6CON                     Allocated to registers ;size:1
-               00427 ;@file_adcSet P7CON                     Allocated to registers ;size:1
-               00428 ;@file_adcSet P5PH                      Allocated to registers ;size:1
-               00429 ;@file_adcSet P6PH                      Allocated to registers ;size:1
-               00430 ;@file_adcSet P7PH                      Allocated to registers ;size:1
-               00431 ;@file_adcSet P5PD                      Allocated to registers ;size:1
-               00432 ;@file_adcSet P6PD                      Allocated to registers ;size:1
-               00433 ;@file_adcSet P7PD                      Allocated to registers ;size:1
-               00434 ;@file_adcSet P5IWE                     Allocated to registers ;size:1
-               00435 ;@file_adcSet P6IWE                     Allocated to registers ;size:1
-               00436 ;@file_adcSet P7IWE                     Allocated to registers ;size:1
-               00437 ;@file_adcSet P5AE                      Allocated to registers ;size:1
-               00438 ;@file_adcSet P6AE                      Allocated to registers ;size:1
-               00439 ;@file_adcSet P7AE                      Allocated to registers ;size:1
-               00440 ;@file_adcSet ADATH                     Allocated to registers ;size:1
-               00441 ;@file_adcSet ADATL                     Allocated to registers ;size:1
-               00442 ;@file_adcSet DACON                     Allocated to registers ;size:1
-               00443 ;@file_adcSet ADCON0                    Allocated to registers ;size:1
-               00444 ;@file_adcSet ADCON1                    Allocated to registers ;size:1
-               00445 ;@file_adcSet VREFCAL                   Allocated to registers ;size:1
-               00446 ;@file_adcSet TPRE                      Allocated to registers ;size:1
-               00447 ;@file_adcSet EXINTCON                  Allocated to registers ;size:1
-               00448 ;@file_adcSet WDTCON                    Allocated to registers ;size:1
-               00449 ;@file_adcSet TC1CON                    Allocated to registers ;size:1
-               00450 ;@file_adcSet TC1PRDL                   Allocated to registers ;size:1
-               00451 ;@file_adcSet PWM1DTL                   Allocated to registers ;size:1
-               00452 ;@file_adcSet PWM2DTL                   Allocated to registers ;size:1
-               00453 ;@file_adcSet PWM3DTL                   Allocated to registers ;size:1
-               00454 ;@file_adcSet TC1PRDTH                  Allocated to registers ;size:1
-               00455 ;@file_adcSet PWM21DTH                  Allocated to registers ;size:1
-               00456 ;@file_adcSet PWMCON1                   Allocated to registers ;size:1
-               00457 ;@file_adcSet TC2CON                    Allocated to registers ;size:1
-               00458 ;@file_adcSet TC2PRDL                   Allocated to registers ;size:1
-               00459 ;@file_adcSet PWM4DTL                   Allocated to registers ;size:1
-               00460 ;@file_adcSet PWM5DTL                   Allocated to registers ;size:1
-               00461 ;@file_adcSet PWM6DTL                   Allocated to registers ;size:1
-               00462 ;@file_adcSet TC2PRDTH                  Allocated to registers ;size:1
-               00463 ;@file_adcSet PWM54DTH                  Allocated to registers ;size:1
-               00464 ;@file_adcSet PWMCON2                   Allocated to registers ;size:1
-               00465 ;@file_adcSet TC0CON                    Allocated to registers ;size:1
-               00466 ;@file_adcSet TC0C                      Allocated to registers ;size:1
-               00467 ;@file_adcSet PWM7DTL                   Allocated to registers ;size:1
-               00468 ;@file_adcSet PWM7CON                   Allocated to registers ;size:1
-               00469 ;@file_adcSet TC3CON                    Allocated to registers ;size:1
-               00470 ;@file_adcSet TC3CL                     Allocated to registers ;size:1
-               00471 ;@file_adcSet TC3CH                     Allocated to registers ;size:1
-               00472 ;@file_adcSet INTE0                     Allocated to registers ;size:1
-               00473 ;@file_adcSet INTE1                     Allocated to registers ;size:1
-               00474 ;@file_adcSet INTF0                     Allocated to registers ;size:1
-               00475 ;@file_adcSet INTF1                     Allocated to registers ;size:1
-               00476 ;@file_adcSet E2PCON                    Allocated to registers ;size:1
-               00477 ;@file_adcSet E2PDATL                   Allocated to registers ;size:1
-               00478 ;@file_adcSet E2PDATH                   Allocated to registers ;size:1
-               00479 ;@file_adcSet SSICON0                   Allocated to registers ;size:1
-               00480 ;@file_adcSet SSICON1                   Allocated to registers ;size:1
-               00481 ;@file_adcSet I2CADDR                   Allocated to registers ;size:1
-               00482 ;@file_adcSet SSIBUF                    Allocated to registers ;size:1
-               00483 ;@file_adcSet SSISR0                    Allocated to registers ;size:1
-               00484 ;@file_adcSet SSISR1                    Allocated to registers ;size:1
-               00485 ;@file_adcSet CMPCON0                   Allocated to registers ;size:1
-               00486 ;@file_adcSet CMPCON1                   Allocated to registers ;size:1
-               00487 ;@file_adcSet LEDRAM0                   Allocated to registers ;size:1
-               00488 ;@file_adcSet LEDRAM1                   Allocated to registers ;size:1
-               00489 ;@file_adcSet LEDRAM2                   Allocated to registers ;size:1
-               00490 ;@file_adcSet LEDRAM3                   Allocated to registers ;size:1
-               00491 ;@file_adcSet LEDRAM4                   Allocated to registers ;size:1
-               00492 ;@file_adcSet LEDRAM5                   Allocated to registers ;size:1
-               00493 ;@file_adcSet LEDRAM6                   Allocated to registers ;size:1
-               00494 ;@file_adcSet LEDRAM7                   Allocated to registers ;size:1
-               00495 ;@file_adcSet LEDCON                    Allocated to registers ;size:1
-               00496 ;@file_adcSet LEDDT                     Allocated to registers ;size:1
-               00497 ;@file_adcSet IAR                       Allocated to registers ;size:1
-               00498 ;@end Allocation info for local variables in function 'file_adcSet';
-               00499 
+               00243         global  _adcData_sum
+               00244         global  _Read_data
+               00245 
+               00246 ;--------------------------------------------------------
+               00247 ; global definitions
+               00248 ;--------------------------------------------------------
+               00249 UD_FILE_ADC_0   udata
+               00250 _reg_adCont     res     1
+               00251 
+               00252 UD_FILE_ADC_1   udata
+               00253 _adcData_sum    res     2
+               00254 
+               00255 UD_FILE_ADC_2   udata
+               00256 _Read_data      res     2
+               00257 
+               00258 ;--------------------------------------------------------
+               00259 ; absolute symbol definitions
+               00260 ;--------------------------------------------------------
+               00261 ;--------------------------------------------------------
+               00262 ; compiler-defined variables
+               00263 ;--------------------------------------------------------
+               00264 UDL_FILE_ADC_0  udata
+               00265 r0x1006 res     1
+               00266 r0x1007 res     1
+               00267 r0x1008 res     1
+               00268 r0x1009 res     1
+               00269 ;--------------------------------------------------------
+               00270 ; initialized data
+               00271 ;--------------------------------------------------------
+               00272 
+               00273 ;@Allocation info for local variables in function 'file_adcSet'
+               00274 ;@file_adcSet file_clrRam               Allocated to registers ;size:2
+               00275 ;@file_adcSet file_init                 Allocated to registers ;size:2
+               00276 ;@file_adcSet file_project_init         Allocated to registers ;size:2
+               00277 ;@file_adcSet file_PWM                  Allocated to registers ;size:2
+               00278 ;@file_adcSet file_Timer                Allocated to registers ;size:2
+               00279 ;@file_adcSet file_scanKey              Allocated to registers ;size:2
+               00280 ;@file_adcSet file_keyDeal              Allocated to registers ;size:2
+               00281 ;@file_adcSet file_SLEEP                Allocated to registers ;size:2
+               00282 ;@file_adcSet file_CAP_lvbo             Allocated to registers ;size:2
+               00283 ;@file_adcSet file_UART                 Allocated to registers ;size:2
+               00284 ;@file_adcSet file_UART_DATE            Allocated to registers ;size:2
+               00285 ;@file_adcSet file_adc_start            Allocated to registers ;size:2
+               00286 ;@file_adcSet file_INT                  Allocated to registers ;size:2
+               00287 ;@file_adcSet file_IDLEWake_slep        Allocated to registers ;size:2
+               00288 ;@file_adcSet file_CMP                  Allocated to registers ;size:2
+               00289 ;@file_adcSet file_LED                  Allocated to registers ;size:2
+               00290 ;@file_adcSet file_RTC                  Allocated to registers ;size:2
+               00291 ;@file_adcSet file_LCD                  Allocated to registers ;size:2
+               00292 ;@file_adcSet file_display              Allocated to registers ;size:2
+               00293 ;@file_adcSet file_led_out              Allocated to registers ;size:2
+               00294 ;@file_adcSet file_WDTWake_slep         Allocated to registers ;size:2
+               00295 ;@file_adcSet EEPROM_WRITE_INT          Allocated to registers ;size:2
+               00296 ;@file_adcSet EEPROM_READ_INT           Allocated to registers ;size:2
+               00297 ;@file_adcSet file_clr_allseg           Allocated to registers ;size:2
+               00298 ;@file_adcSet delayMs                   Allocated to registers ;size:2
+               00299 ;@file_adcSet Memory_Write              Allocated to registers ;size:2
+               00300 ;@file_adcSet Memory_Read               Allocated to registers ;size:2
+               00301 ;@file_adcSet Write_parameter           Allocated to registers ;size:2
+               00302 ;@file_adcSet Read_parameter            Allocated to registers ;size:2
+               00303 ;@file_adcSet ADC_Select                Allocated to registers ;size:2
+               00304 ;@file_adcSet AD_Init                   Allocated to registers ;size:2
+               00305 ;@file_adcSet Cycle                     Allocated to registers ;size:2
+               00306 ;@file_adcSet Delay_ms                  Allocated to registers ;size:2
+               00307 ;@file_adcSet Delay_us                  Allocated to registers ;size:2
+               00308 ;@file_adcSet RSRbits                   Allocated to registers ;size:1
+               00309 ;@file_adcSet PCHbits                   Allocated to registers ;size:1
+               00310 ;@file_adcSet PCLbits                   Allocated to registers ;size:1
+               00311 ;@file_adcSet STATUSbits                Allocated to registers ;size:1
+               00312 ;@file_adcSet TBRDHbits                 Allocated to registers ;size:1
+               00313 ;@file_adcSet TBRDLbits                 Allocated to registers ;size:1
+               00314 ;@file_adcSet CPUCONbits                Allocated to registers ;size:1
+               00315 ;@file_adcSet IHRCCALbits               Allocated to registers ;size:1
+               00316 ;@file_adcSet PORT5bits                 Allocated to registers ;size:1
+               00317 ;@file_adcSet PORT6bits                 Allocated to registers ;size:1
+               00318 ;@file_adcSet PORT7bits                 Allocated to registers ;size:1
+               00319 ;@file_adcSet P5CONbits                 Allocated to registers ;size:1
+               00320 ;@file_adcSet P6CONbits                 Allocated to registers ;size:1
+               00321 ;@file_adcSet P7CONbits                 Allocated to registers ;size:1
+               00322 ;@file_adcSet P5PHbits                  Allocated to registers ;size:1
+               00323 ;@file_adcSet P6PHbits                  Allocated to registers ;size:1
+               00324 ;@file_adcSet P7PHbits                  Allocated to registers ;size:1
+               00325 ;@file_adcSet P5PDbits                  Allocated to registers ;size:1
+               00326 ;@file_adcSet P6PDbits                  Allocated to registers ;size:1
+               00327 ;@file_adcSet P7PDbits                  Allocated to registers ;size:1
+               00328 ;@file_adcSet P5IWEbits                 Allocated to registers ;size:1
+               00329 ;@file_adcSet P6IWEbits                 Allocated to registers ;size:1
+               00330 ;@file_adcSet P7IWEbits                 Allocated to registers ;size:1
+               00331 ;@file_adcSet P5AEbits                  Allocated to registers ;size:1
+               00332 ;@file_adcSet P6AEbits                  Allocated to registers ;size:1
+               00333 ;@file_adcSet P7AEbits                  Allocated to registers ;size:1
+               00334 ;@file_adcSet ADATHbits                 Allocated to registers ;size:1
+               00335 ;@file_adcSet ADATLbits                 Allocated to registers ;size:1
+               00336 ;@file_adcSet DACONbits                 Allocated to registers ;size:1
+               00337 ;@file_adcSet ADCON0bits                Allocated to registers ;size:1
+               00338 ;@file_adcSet ADCON1bits                Allocated to registers ;size:1
+               00339 ;@file_adcSet VREFCALbits               Allocated to registers ;size:1
+               00340 ;@file_adcSet TPREbits                  Allocated to registers ;size:1
+               00341 ;@file_adcSet EXINTCONbits              Allocated to registers ;size:1
+               00342 ;@file_adcSet WDTCONbits                Allocated to registers ;size:1
+               00343 ;@file_adcSet TC1CONbits                Allocated to registers ;size:1
+               00344 ;@file_adcSet TC1PRDLbits               Allocated to registers ;size:1
+               00345 ;@file_adcSet PWM1DTLbits               Allocated to registers ;size:1
+               00346 ;@file_adcSet PWM2DTLbits               Allocated to registers ;size:1
+               00347 ;@file_adcSet PWM3DTLbits               Allocated to registers ;size:1
+               00348 ;@file_adcSet TC1PRDTHbits              Allocated to registers ;size:1
+               00349 ;@file_adcSet PWM21DTHbits              Allocated to registers ;size:1
+               00350 ;@file_adcSet PWMCON1bits               Allocated to registers ;size:1
+               00351 ;@file_adcSet TC2CONbits                Allocated to registers ;size:1
+               00352 ;@file_adcSet TC2PRDLbits               Allocated to registers ;size:1
+               00353 ;@file_adcSet PWM4DTLbits               Allocated to registers ;size:1
+               00354 ;@file_adcSet PWM5DTLbits               Allocated to registers ;size:1
+               00355 ;@file_adcSet PWM6DTLbits               Allocated to registers ;size:1
+               00356 ;@file_adcSet TC2PRDTHbits              Allocated to registers ;size:1
+               00357 ;@file_adcSet PWM54DTHbits              Allocated to registers ;size:1
+               00358 ;@file_adcSet PWMCON2bits               Allocated to registers ;size:1
+               00359 ;@file_adcSet TC0CONbits                Allocated to registers ;size:1
+               00360 ;@file_adcSet TC0Cbits                  Allocated to registers ;size:1
+               00361 ;@file_adcSet PWM7DTLbits               Allocated to registers ;size:1
+               00362 ;@file_adcSet PWM7CONbits               Allocated to registers ;size:1
+               00363 ;@file_adcSet TC3CONbits                Allocated to registers ;size:1
+               00364 ;@file_adcSet TC3CLbits                 Allocated to registers ;size:1
+               00365 ;@file_adcSet TC3CHbits                 Allocated to registers ;size:1
+               00366 ;@file_adcSet INTE0bits                 Allocated to registers ;size:1
+               00367 ;@file_adcSet INTE1bits                 Allocated to registers ;size:1
+               00368 ;@file_adcSet INTF0bits                 Allocated to registers ;size:1
+               00369 ;@file_adcSet INTF1bits                 Allocated to registers ;size:1
+               00370 ;@file_adcSet E2PCONbits                Allocated to registers ;size:1
+               00371 ;@file_adcSet E2PDATLbits               Allocated to registers ;size:1
+               00372 ;@file_adcSet E2PDATHbits               Allocated to registers ;size:1
+               00373 ;@file_adcSet SSICON0bits               Allocated to registers ;size:1
+               00374 ;@file_adcSet SSICON1bits               Allocated to registers ;size:1
+               00375 ;@file_adcSet I2CADDRbits               Allocated to registers ;size:1
+               00376 ;@file_adcSet SSIBUFbits                Allocated to registers ;size:1
+               00377 ;@file_adcSet SSISR0bits                Allocated to registers ;size:1
+               00378 ;@file_adcSet SSISR1bits                Allocated to registers ;size:1
+               00379 ;@file_adcSet CMPCON0bits               Allocated to registers ;size:1
+               00380 ;@file_adcSet CMPCON1bits               Allocated to registers ;size:1
+               00381 ;@file_adcSet LEDRAM0bits               Allocated to registers ;size:1
+               00382 ;@file_adcSet LEDRAM1bits               Allocated to registers ;size:1
+               00383 ;@file_adcSet LEDRAM2bits               Allocated to registers ;size:1
+               00384 ;@file_adcSet LEDRAM3bits               Allocated to registers ;size:1
+               00385 ;@file_adcSet LEDRAM4bits               Allocated to registers ;size:1
+               00386 ;@file_adcSet LEDRAM5bits               Allocated to registers ;size:1
+               00387 ;@file_adcSet LEDRAM6bits               Allocated to registers ;size:1
+               00388 ;@file_adcSet LEDRAM7bits               Allocated to registers ;size:1
+               00389 ;@file_adcSet LEDCONbits                Allocated to registers ;size:1
+               00390 ;@file_adcSet LEDDTbits                 Allocated to registers ;size:1
+               00391 ;@file_adcSet IARbits                   Allocated to registers ;size:1
+               00392 ;@file_adcSet E2PDAT_READH              Allocated to registers ;size:1
+               00393 ;@file_adcSet E2PDAT_READL              Allocated to registers ;size:1
+               00394 ;@file_adcSet reg_DatBuff_L1            Allocated to registers ;size:1
+               00395 ;@file_adcSet reg_DatBuff_H1            Allocated to registers ;size:1
+               00396 ;@file_adcSet Pwm                       Allocated to registers ;size:2
+               00397 ;@file_adcSet Duty                      Allocated to registers ;size:2
+               00398 ;@file_adcSet Speed                     Allocated to registers ;size:2
+               00399 ;@file_adcSet Time_Hall                 Allocated to registers ;size:2
+               00400 ;@file_adcSet My_flag                   Allocated to registers ;size:40
+               00401 ;@file_adcSet Q2                        Allocated to registers ;size:2
+               00402 ;@file_adcSet flag_mode                 Allocated to registers ;size:1
+               00403 ;@file_adcSet flag_mode1                Allocated to registers ;size:1
+               00404 ;@file_adcSet flag_mode2                Allocated to registers ;size:1
+               00405 ;@file_adcSet flag_key                  Allocated to registers ;size:1
+               00406 ;@file_adcSet reg_adCont                Allocated to registers ;size:1
+               00407 ;@file_adcSet adcData_sum               Allocated to registers ;size:2
+               00408 ;@file_adcSet Read_data                 Allocated to registers ;size:2
+               00409 ;@file_adcSet RSR                       Allocated to registers ;size:1
+               00410 ;@file_adcSet PCH                       Allocated to registers ;size:1
+               00411 ;@file_adcSet PCL                       Allocated to registers ;size:1
+               00412 ;@file_adcSet STATUS                    Allocated to registers ;size:1
+               00413 ;@file_adcSet TBRDH                     Allocated to registers ;size:1
+               00414 ;@file_adcSet TBRDL                     Allocated to registers ;size:1
+               00415 ;@file_adcSet CPUCON                    Allocated to registers ;size:1
+               00416 ;@file_adcSet IHRCCAL                   Allocated to registers ;size:1
+               00417 ;@file_adcSet PORT5                     Allocated to registers ;size:1
+               00418 ;@file_adcSet PORT6                     Allocated to registers ;size:1
+               00419 ;@file_adcSet PORT7                     Allocated to registers ;size:1
+               00420 ;@file_adcSet P5CON                     Allocated to registers ;size:1
+               00421 ;@file_adcSet P6CON                     Allocated to registers ;size:1
+               00422 ;@file_adcSet P7CON                     Allocated to registers ;size:1
+               00423 ;@file_adcSet P5PH                      Allocated to registers ;size:1
+               00424 ;@file_adcSet P6PH                      Allocated to registers ;size:1
+               00425 ;@file_adcSet P7PH                      Allocated to registers ;size:1
+               00426 ;@file_adcSet P5PD                      Allocated to registers ;size:1
+               00427 ;@file_adcSet P6PD                      Allocated to registers ;size:1
+               00428 ;@file_adcSet P7PD                      Allocated to registers ;size:1
+               00429 ;@file_adcSet P5IWE                     Allocated to registers ;size:1
+               00430 ;@file_adcSet P6IWE                     Allocated to registers ;size:1
+               00431 ;@file_adcSet P7IWE                     Allocated to registers ;size:1
+               00432 ;@file_adcSet P5AE                      Allocated to registers ;size:1
+               00433 ;@file_adcSet P6AE                      Allocated to registers ;size:1
+               00434 ;@file_adcSet P7AE                      Allocated to registers ;size:1
+               00435 ;@file_adcSet ADATH                     Allocated to registers ;size:1
+               00436 ;@file_adcSet ADATL                     Allocated to registers ;size:1
+               00437 ;@file_adcSet DACON                     Allocated to registers ;size:1
+               00438 ;@file_adcSet ADCON0                    Allocated to registers ;size:1
+               00439 ;@file_adcSet ADCON1                    Allocated to registers ;size:1
+               00440 ;@file_adcSet VREFCAL                   Allocated to registers ;size:1
+               00441 ;@file_adcSet TPRE                      Allocated to registers ;size:1
+               00442 ;@file_adcSet EXINTCON                  Allocated to registers ;size:1
+               00443 ;@file_adcSet WDTCON                    Allocated to registers ;size:1
+               00444 ;@file_adcSet TC1CON                    Allocated to registers ;size:1
+               00445 ;@file_adcSet TC1PRDL                   Allocated to registers ;size:1
+               00446 ;@file_adcSet PWM1DTL                   Allocated to registers ;size:1
+               00447 ;@file_adcSet PWM2DTL                   Allocated to registers ;size:1
+               00448 ;@file_adcSet PWM3DTL                   Allocated to registers ;size:1
+               00449 ;@file_adcSet TC1PRDTH                  Allocated to registers ;size:1
+               00450 ;@file_adcSet PWM21DTH                  Allocated to registers ;size:1
+               00451 ;@file_adcSet PWMCON1                   Allocated to registers ;size:1
+               00452 ;@file_adcSet TC2CON                    Allocated to registers ;size:1
+               00453 ;@file_adcSet TC2PRDL                   Allocated to registers ;size:1
+               00454 ;@file_adcSet PWM4DTL                   Allocated to registers ;size:1
+               00455 ;@file_adcSet PWM5DTL                   Allocated to registers ;size:1
+               00456 ;@file_adcSet PWM6DTL                   Allocated to registers ;size:1
+               00457 ;@file_adcSet TC2PRDTH                  Allocated to registers ;size:1
+               00458 ;@file_adcSet PWM54DTH                  Allocated to registers ;size:1
+               00459 ;@file_adcSet PWMCON2                   Allocated to registers ;size:1
+               00460 ;@file_adcSet TC0CON                    Allocated to registers ;size:1
+               00461 ;@file_adcSet TC0C                      Allocated to registers ;size:1
+               00462 ;@file_adcSet PWM7DTL                   Allocated to registers ;size:1
+               00463 ;@file_adcSet PWM7CON                   Allocated to registers ;size:1
+               00464 ;@file_adcSet TC3CON                    Allocated to registers ;size:1
+               00465 ;@file_adcSet TC3CL                     Allocated to registers ;size:1
+               00466 ;@file_adcSet TC3CH                     Allocated to registers ;size:1
+               00467 ;@file_adcSet INTE0                     Allocated to registers ;size:1
+               00468 ;@file_adcSet INTE1                     Allocated to registers ;size:1
+               00469 ;@file_adcSet INTF0                     Allocated to registers ;size:1
+               00470 ;@file_adcSet INTF1                     Allocated to registers ;size:1
+               00471 ;@file_adcSet E2PCON                    Allocated to registers ;size:1
+               00472 ;@file_adcSet E2PDATL                   Allocated to registers ;size:1
+               00473 ;@file_adcSet E2PDATH                   Allocated to registers ;size:1
+               00474 ;@file_adcSet SSICON0                   Allocated to registers ;size:1
+               00475 ;@file_adcSet SSICON1                   Allocated to registers ;size:1
+               00476 ;@file_adcSet I2CADDR                   Allocated to registers ;size:1
+               00477 ;@file_adcSet SSIBUF                    Allocated to registers ;size:1
+               00478 ;@file_adcSet SSISR0                    Allocated to registers ;size:1
+               00479 ;@file_adcSet SSISR1                    Allocated to registers ;size:1
+               00480 ;@file_adcSet CMPCON0                   Allocated to registers ;size:1
+               00481 ;@file_adcSet CMPCON1                   Allocated to registers ;size:1
+               00482 ;@file_adcSet LEDRAM0                   Allocated to registers ;size:1
+               00483 ;@file_adcSet LEDRAM1                   Allocated to registers ;size:1
+               00484 ;@file_adcSet LEDRAM2                   Allocated to registers ;size:1
+               00485 ;@file_adcSet LEDRAM3                   Allocated to registers ;size:1
+               00486 ;@file_adcSet LEDRAM4                   Allocated to registers ;size:1
+               00487 ;@file_adcSet LEDRAM5                   Allocated to registers ;size:1
+               00488 ;@file_adcSet LEDRAM6                   Allocated to registers ;size:1
+               00489 ;@file_adcSet LEDRAM7                   Allocated to registers ;size:1
+               00490 ;@file_adcSet LEDCON                    Allocated to registers ;size:1
+               00491 ;@file_adcSet LEDDT                     Allocated to registers ;size:1
+               00492 ;@file_adcSet IAR                       Allocated to registers ;size:1
+               00493 ;@end Allocation info for local variables in function 'file_adcSet';
+               00494 ;@Allocation info for local variables in function 'file_adc_start'
+               00495 ;@file_adc_start adcData_buff              Allocated to registers r0x1007 r0x1006 ;size:2
+               00496 ;@end Allocation info for local variables in function 'file_adc_start';
+               00497 
+               00498 ;--------------------------------------------------------
+               00499 ; overlayable items in internal ram 
                00500 ;--------------------------------------------------------
-               00501 ; overlayable items in internal ram 
+               00501 ;       udata_ovr
                00502 ;--------------------------------------------------------
-               00503 ;       udata_ovr
+               00503 ; code
                00504 ;--------------------------------------------------------
-               00505 ; code
-               00506 ;--------------------------------------------------------
-               00507 code_FILE_ADC   code
+               00505 code_FILE_ADC   code
+               00506 ;***
+               00507 ;  pBlock Stats: dbName = C
                00508 ;***
-               00509 ;  pBlock Stats: dbName = C
-               00510 ;***
-               00511 ;has an exit
-               00512 ;4 compiler assigned registers:
+               00509 ;has an exit
+               00510 ;4 compiler assigned registers:
+               00511 ;   r0x1006
+               00512 ;   r0x1007
                00513 ;   r0x1008
                00514 ;   r0x1009
-               00515 ;   r0x100A
-               00516 ;   r0x100B
-               00517 ;; Starting pCode block
-               00518 S_FILE_ADC__file_adc_start      code
-0000           00519 _file_adc_start:        ;Function start
-               00520 ; 2 exit points
-               00521 ;       .line   75; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(bit_adrun_EN)
-0000 7400      00522         JBTS    _flag_mode1,2
-0001 A000      00523         JMP     _00115_DS_
-               00524 ;       .line   77; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     bit_adrun_EN = 0;       //
-0002 4400      00525         BTC     _flag_mode1,2
-               00526 ;       .line   78; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_buff = ((DACON & 0x0F) << 8) + ADATL;   // translated_text ADsample translated_text
-0003 C00F      00527         MOV     A,@0x0f
-0004 1400      00528         AND     A,_DACON
-0005 0200      00529         MOV     r0x100B,A
-0006 0200      00530         MOV     r0x1009,A
-0007 0200      00531         MOV     r0x1008,A
-               00532 ;;99    MOV     A,r0x1008
-0008 0600      00533         CLR     r0x100A
-               00534 ;;100   MOV     A,r0x1009
-0009 0600      00535         CLR     r0x1008
-000A 2000      00536         MOV     A,_ADATL
-000B 0200      00537         MOV     r0x1009,A
-000C 0600      00538         CLR     r0x100A
-000D 2000      00539         MOV     A,r0x1009
-000E 1C00      00540         ADD     A,r0x1008
-000F 0200      00541         MOV     _adcData_buff,A
-0010 2000      00542         MOV     A,r0x100B
-0011 0200      00543         MOV     (_adcData_buff + 1),A
-0012 C000      00544         MOV     A,@0x00
-0013 C000      00545         MOV     A,@0x00
-0014 6183      00546         JBTC    STATUS,0
-0015 3C00      00547         IJA     r0x100A
-0016 1E00      00548         ADD     (_adcData_buff + 1),A
-               00549 ;;swapping arguments (AOP_TYPEs 1/3)
-               00550 ;       .line   79; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(adcData_buff>4000)
-0017 C00F      00551         MOV     A,@0x0f
-0018 0800      00552         SUB     A,(_adcData_buff + 1)
-0019 7583      00553         JBTS    STATUS,2
-001A A000      00554         JMP     _00126_DS_
-001B C0A1      00555         MOV     A,@0xa1
-001C 0800      00556         SUB     A,_adcData_buff
-001D           00557 _00126_DS_:
-001D 7183      00558         JBTS    STATUS,0
-001E A000      00559         JMP     _00110_DS_
-               00560 ;       .line   80; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_buff = 4000;
-001F C0A0      00561         MOV     A,@0xa0
-0020 0200      00562         MOV     _adcData_buff,A
-0021 C00F      00563         MOV     A,@0x0f
-0022 0200      00564         MOV     (_adcData_buff + 1),A
-0023           00565 _00110_DS_:
-               00566 ;       .line   81; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_sum += adcData_buff;    
-0023 2000      00567         MOV     A,_adcData_buff
-0024 1E00      00568         ADD     _adcData_sum,A
-0025 2000      00569         MOV     A,(_adcData_buff + 1)
-0026 2000      00570         MOV     A,(_adcData_buff + 1)
-0027 6183      00571         JBTC    STATUS,0
-0028 3C00      00572         IJA     (_adcData_buff + 1)
-0029 1E00      00573         ADD     (_adcData_sum + 1),A
-               00574 ;       .line   82; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     reg_adCont++;
-002A 2A00      00575         INC     _reg_adCont
-               00576 ;       .line   83; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(reg_adCont >= 8)
-002B C008      00577         MOV     A,@0x08
-002C 0800      00578         SUB     A,_reg_adCont
-002D 7183      00579         JBTS    STATUS,0
-002E A000      00580         JMP     _00115_DS_
-               00581 ;       .line   85; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     reg_adCont = 0;
-002F 0600      00582         CLR     _reg_adCont
-               00583 ;       .line   86; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     bit_adrun_OK = 1;
-0030 5E00      00584         BTS     _flag_mode1,7
-               00585 ;       .line   87; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     Read_data = adcData_sum / 8;
-0031 4183      00586         BTC     STATUS,0
-0032 3000      00587         RCA     (_adcData_sum + 1)
-0033 0200      00588         MOV     (_Read_data + 1),A
-0034 3000      00589         RCA     _adcData_sum
-0035 0200      00590         MOV     _Read_data,A
-0036 4183      00591         BTC     STATUS,0
-0037 3200      00592         RCR     (_Read_data + 1)
-0038 3200      00593         RCR     _Read_data
-0039 4183      00594         BTC     STATUS,0
-003A 3200      00595         RCR     (_Read_data + 1)
-003B 3200      00596         RCR     _Read_data
-               00597 ;       .line   88; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_sum = 0;
-003C 0600      00598         CLR     _adcData_sum
-003D 0600      00599         CLR     (_adcData_sum + 1)
-               00600 ;       .line   91; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     }
-003E           00601 _00115_DS_:
-003E 0082      00602         RET     
-               00603 ; exit point of _file_adc_start
-               00604 
+               00515 ;; Starting pCode block
+               00516 S_FILE_ADC__file_adc_start      code
+0000           00517 _file_adc_start:        ;Function start
+               00518 ; 2 exit points
+               00519 ;       .line   75; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(bit_adrun_EN)
+0000 7400      00520         JBTS    _flag_mode1,2
+0001 A000      00521         JMP     _00115_DS_
+               00522 ;       .line   77; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     bit_adrun_EN = 0;       //
+0002 4400      00523         BTC     _flag_mode1,2
+               00524 ;       .line   78; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_buff = ((DACON & 0x0F) << 8) + ADATL;   // translated_text ADsample translated_text
+0003 C00F      00525         MOV     A,@0x0f
+0004 1400      00526         AND     A,_DACON
+0005 0200      00527         MOV     r0x1009,A
+0006 0200      00528         MOV     r0x1007,A
+0007 0200      00529         MOV     r0x1006,A
+               00530 ;;99    MOV     A,r0x1006
+0008 0600      00531         CLR     r0x1008
+               00532 ;;100   MOV     A,r0x1007
+0009 0600      00533         CLR     r0x1006
+000A 2000      00534         MOV     A,_ADATL
+000B 0200      00535         MOV     r0x1007,A
+000C 0600      00536         CLR     r0x1008
+000D 2000      00537         MOV     A,r0x1007
+000E 1C00      00538         ADD     A,r0x1006
+000F 0200      00539         MOV     r0x1007,A
+0010 2000      00540         MOV     A,r0x1009
+0011 0200      00541         MOV     r0x1006,A
+0012 C000      00542         MOV     A,@0x00
+0013 C000      00543         MOV     A,@0x00
+0014 6183      00544         JBTC    STATUS,0
+0015 3C00      00545         IJA     r0x1008
+0016 1E00      00546         ADD     r0x1006,A
+               00547 ;;swapping arguments (AOP_TYPEs 1/2)
+               00548 ;       .line   79; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(adcData_buff>4000)
+0017 C00F      00549         MOV     A,@0x0f
+0018 0800      00550         SUB     A,r0x1006
+0019 7583      00551         JBTS    STATUS,2
+001A A000      00552         JMP     _00126_DS_
+001B C0A1      00553         MOV     A,@0xa1
+001C 0800      00554         SUB     A,r0x1007
+001D           00555 _00126_DS_:
+001D 7183      00556         JBTS    STATUS,0
+001E A000      00557         JMP     _00110_DS_
+               00558 ;       .line   80; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_buff = 4000;
+001F C0A0      00559         MOV     A,@0xa0
+0020 0200      00560         MOV     r0x1007,A
+0021 C00F      00561         MOV     A,@0x0f
+0022 0200      00562         MOV     r0x1006,A
+0023           00563 _00110_DS_:
+               00564 ;       .line   81; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_sum += adcData_buff;    
+0023 2000      00565         MOV     A,r0x1007
+0024 1E00      00566         ADD     _adcData_sum,A
+0025 2000      00567         MOV     A,r0x1006
+0026 2000      00568         MOV     A,r0x1006
+0027 6183      00569         JBTC    STATUS,0
+0028 3C00      00570         IJA     r0x1006
+0029 1E00      00571         ADD     (_adcData_sum + 1),A
+               00572 ;       .line   82; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     reg_adCont++;
+002A 2A00      00573         INC     _reg_adCont
+               00574 ;       .line   83; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     if(reg_adCont >= 8)
+002B C008      00575         MOV     A,@0x08
+002C 0800      00576         SUB     A,_reg_adCont
+002D 7183      00577         JBTS    STATUS,0
+002E A000      00578         JMP     _00115_DS_
+               00579 ;       .line   85; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     reg_adCont = 0;
+002F 0600      00580         CLR     _reg_adCont
+               00581 ;       .line   86; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     bit_adrun_OK = 1;
+0030 5E00      00582         BTS     _flag_mode1,7
+               00583 ;       .line   87; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     Read_data = adcData_sum / 8;
+0031 4183      00584         BTC     STATUS,0
+0032 3000      00585         RCA     (_adcData_sum + 1)
+0033 0200      00586         MOV     (_Read_data + 1),A
+0034 3000      00587         RCA     _adcData_sum
+0035 0200      00588         MOV     _Read_data,A
+0036 4183      00589         BTC     STATUS,0
+0037 3200      00590         RCR     (_Read_data + 1)
+0038 3200      00591         RCR     _Read_data
+0039 4183      00592         BTC     STATUS,0
+003A 3200      00593         RCR     (_Read_data + 1)
+003B 3200      00594         RCR     _Read_data
+               00595 ;       .line   88; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     adcData_sum = 0;
+003C 0600      00596         CLR     _adcData_sum
+003D 0600      00597         CLR     (_adcData_sum + 1)
+               00598 ;       .line   91; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     }
+003E           00599 _00115_DS_:
+003E 0082      00600         RET     
+               00601 ; exit point of _file_adc_start
+               00602 
+               00603 ;***
+               00604 ;  pBlock Stats: dbName = C
                00605 ;***
-               00606 ;  pBlock Stats: dbName = C
-               00607 ;***
-               00608 ;has an exit
-               00609 ;; Starting pCode block
-               00610 S_FILE_ADC__file_adcSet code
-0000           00611 _file_adcSet:   ;Function start
-               00612 ; 2 exit points
-               00613 ;       .line   18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5CON  = 0x01;                  //P50 translated_text input
-0000 C001      00614         MOV     A,@0x01
-0001 0200      00615         MOV     _P5CON,A
-               00616 ;       .line   19; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5AE   = 0x01;                  //analog pin bit7~0:71 70 57 56 | 55 52 51 50
-0002 C001      00617         MOV     A,@0x01
-0003 0200      00618         MOV     _P5AE,A
-               00619 ;       .line   20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5IWE = 0x00;           //P5-0 translated_text inputlevel changeinterruptdisable
-0004 0600      00620         CLR     _P5IWE
-               00621 ;       .line   21; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     VCMPS = 1;              //1- translated_text reference voltageVDD, 0- translated_text 1.2Vreference voltage
-0005 5400      00622         BTS     _ADCON0bits,2
-               00623 ;       .line   25; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     ADCON1  = 0x20;                 //bit<2:0>:reference voltage-000-VBG(1.25V),001-2V,010-3V
-0006 C020      00624         MOV     A,@0x20
-0007 0200      00625         MOV     _ADCON1,A
-               00626 ;       .line   68; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     ADEN = 1;                               //ADenable
-0008 5C00      00627         BTS     _ADCON1bits,6
-               00628 ;       .line   69; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     }
-0009 0082      00629         RET     
-               00630 ; exit point of _file_adcSet
-               00631 
-               00632 
-               00633 ;       code size estimation:
-               00634 ;          73+    0 =    73 instructions (  146 byte)
-               00635 
+               00606 ;has an exit
+               00607 ;; Starting pCode block
+               00608 S_FILE_ADC__file_adcSet code
+0000           00609 _file_adcSet:   ;Function start
+               00610 ; 2 exit points
+               00611 ;       .line   17; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5CON  = 0x01;                  //P50 translated_text input
+0000 C001      00612         MOV     A,@0x01
+0001 0200      00613         MOV     _P5CON,A
+               00614 ;       .line   18; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5AE   = 0x01;                  //analog pin bit7~0:71 70 57 56 | 55 52 51 50
+0002 C001      00615         MOV     A,@0x01
+0003 0200      00616         MOV     _P5AE,A
+               00617 ;       .line   19; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     P5IWE = 0x00;           //P5-0 translated_text inputlevel changeinterruptdisable
+0004 0600      00618         CLR     _P5IWE
+               00619 ;       .line   20; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     VCMPS = 1;              //1- translated_text reference voltageVDD, 0- translated_text 1.2Vreference voltage
+0005 5400      00620         BTS     _ADCON0bits,2
+               00621 ;       .line   24; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     ADCON1  = 0x20;                 //bit<2:0>:reference voltage-000-VBG(1.25V),001-2V,010-3V
+0006 C020      00622         MOV     A,@0x20
+0007 0200      00623         MOV     _ADCON1,A
+               00624 ;       .line   67; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     ADEN = 1;                               //ADenable
+0008 5C00      00625         BTS     _ADCON1bits,6
+               00626 ;       .line   68; E:\CODEX_AI\AI\Œ˘Ω‹Œ¢\¡Ë¥¥‘∆\LCY-XJ002-M6600\XC8M6600_LCY001\FILE_ADC.C     }
+0009 0082      00627         RET     
+               00628 ; exit point of _file_adcSet
+               00629 
+               00630 
+               00631 ;       code size estimation:
+               00632 ;          73+    0 =    73 instructions (  146 byte)
+               00633 
 
 
 SYMBOL TABLE
@@ -927,7 +925,6 @@ _WDTCON                           00000000
 _WDTCONbits                       00000000
 _Write_parameter                  00000000
 __xc8m6600                        00000001
-_adcData_buff                     00000000
 _adcData_sum                      00000000
 _delayMs                          00000000
 _file_CAP_lvbo                    00000000
@@ -960,10 +957,10 @@ _flag_mode2                       00000000
 _reg_DatBuff_H1                   00000000
 _reg_DatBuff_L1                   00000000
 _reg_adCont                       00000000
-r0x1008                           00000000
-r0x1009                           00000001
-r0x100A                           00000002
-r0x100B                           00000003
+r0x1006                           00000000
+r0x1007                           00000001
+r0x1008                           00000002
+r0x1009                           00000003
 
 
 Errors   :       0
