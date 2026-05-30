@@ -1,0 +1,296 @@
+0000    A02C    jmp		file_start			//程序入口地址
+0008    A009    jmp		file_Interrupt		//中断入口地址
+0009    027E    mov		A_BUFF,A
+000A    3A7E    swap	A_BUFF
+000B    3983    swapa	STATUS
+000C    027F    mov		STATUS_BUFF,A		//中断入栈保护
+000D    0081    di
+000E    71DA    jbts	TC0IF
+000F    A015    jmp		file_Interrupt_ret
+0010    C0FE    mov		a,@0b11111110		//ISR的bit0:TCIF清零
+0011    03DA    mov		INTF,a
+0012    C006    mov     a,@data_tc0			//定时器赋初值 
+0013    1F85    add		tc0c,a 	
+0014    A015    jmp		file_Interrupt_ret	 		
+0015    387F    swapa	STATUS_BUFF
+0016    0383    mov		STATUS,A
+0017    387E    swapa	A_BUFF				//中断出栈保护恢复	
+0018    0080    ei							//如果用2个及以上中断，注意堆栈层级
+0019    0082    ret 
+001A    C000    mov		a,@0x00				//bit7，看门狗使能位，1使能
+001B    03AF    mov		WDTCON,a			//bit6:5，P63功能控制位,00:普通IO口
+001C    C006    mov		a,@data_tc0
+001D    0385    mov		tc0c,a
+001E    C002    mov		a,@data_contw		//TCC预分    频，bit6:5不为01时P62才能做普通IO口
+001F    0384    mov		TC0CON,a			//分频比为1:8
+0020    078B    clr		port6	 
+0021    C000    mov		a,@0x00				//P6口方向寄存器
+0022    038E    mov		P6CON,a				//1:输入，0:输出 
+0023    039A    mov		P6HSWD,a			//强弱驱动禁止
+0024    C0FF    mov		a,@0xff				//bit0~bit7对应P60~P67
+0025    0394    mov		P6PD,a				//下拉寄存器，0使能
+0026    C0EF    mov		a,@0xef				//bit0~bit7对应P60~P67
+0027    0391    mov		P6PH,a				//上拉寄存器，0使能
+0028    C001    mov		a,@0x01				
+0029    03D6    mov		INTE,a				//bit0对应TCC中断，bit1对应tc1/pwm中断			
+002A    07DA    clr		INTF				//中断标志寄存器
+002B    0082    ret	  	
+002C    811E    call	delay_100ms 
+002D    C000    MOV      A,@0X00
+002E    0380    MOV      RSR,A
+002F    07FF    CLR      IAR
+0030    2B80    INC      RSR
+0031    2180    MOV      A,RSR
+0032    D8FF    XOR      A,@0XFF
+0033    7583    JBTS     STATUS,2
+0034    A02F    JMP      $-5        
+0035    067F    CLR      0X7F
+0036    801A    call	file_init			;控制寄存器初始化
+0037    A038    jmp		main
+0038    0080    ei						;开总中断  
+0039    0004    cwdt  
+003A    8111    call	file_24c02Test
+003B    C011    mov		A,@0X11
+003C    0238    mov		_R_UART_TX_BUF,A
+003D    8045    call	File_UART_TX
+003E    2031    mov		A,BH_HIGH_BUFF1			//发1位
+003F    0238    mov		_R_UART_TX_BUF,A
+0040    8045    call	File_UART_TX
+0041    C0A5    mov		A,@0xA5
+0042    0238    mov		_R_UART_TX_BUF,A
+0043    8045    call	File_UART_TX
+0044    A038    jmp		main			;进入主函数 
+0045    0000    nop
+0046    4B8E    btc		C_UART_TX,N_UART_TX			//设置端口输出
+0047    0238    mov		_R_UART_TX_BUF,a
+0048    C008    mov		a,@8
+0049    0239    mov		_R_UART_TX_CNT,a
+004A    4B8B    btc		P_UART_TX,N_UART_TX			//起始信号
+004B    0000    nop									//时间补偿
+004C    A04D    jmp		$+1							//时间补偿
+004D    A04E    jmp		$+1							//时间补偿
+004E    805F    call	File_Delay_26us
+004F    3238    rcr		_R_UART_TX_BUF				//判断数据位是1还是0
+0050    7183    jbts	C
+0051    A055    jmp		Send_0
+0052    0000    nop									//时间补偿
+0053    5B8B    bts		P_UART_TX,N_UART_TX			//1
+0054    A057    jmp		Send_Dly
+0055    4B8B    btc		P_UART_TX,N_UART_TX			//0
+0056    A057    jmp		Send_Dly
+0057    805F    call	File_Delay_26us	
+0058    2E39    dj		_R_UART_TX_CNT
+0059    A04F    jmp		Uart_TxData
+005A    5B8B    bts		P_UART_TX,N_UART_TX			//Stop信号
+005B    805F    call	File_Delay_26us
+005C    805F    call	File_Delay_26us
+005D    0000    nop
+005E    0082    ret
+005F    C00C    mov		a,@12
+0060    023A    mov		_R_UART_TX_DELAY,a
+0061    A062    jmp		Delay_26us_1
+0062    2E3A    dj		_R_UART_TX_DELAY
+0063    A062    jmp		Delay_26us_1
+0064    0082    ret
+0065    A066    jmp		$+1
+0066    A067    jmp  	$+1
+0067    A068    jmp 	$+1
+0068    0004    cwdt
+0069    A06A    jmp		$+1
+006A    A06B    jmp 	$+1
+006B    0082    ret 
+006C    218E    mov		a,port_sda
+006D    D0EF    and		a,@data_set_sdaOut		;sda设为输出 
+006E    038E    mov		port_sda,a  
+006F    218E    mov		a,port_scl
+0070    D0BF    and		a,@data_set_sclOut		;scl设为输出 
+0071    038E    mov		port_scl,a
+0072    598B    bts        port6,4 
+0073    5D8B    bts        port6,6			;p6,6; 
+0074    8065    call 	nop_8	;8.19us >4.7us
+0075    498B    btc        port6,4 
+0076    8065    call	nop_8	;>4us
+0077    4D8B    btc        port6,6		;p6,6;
+0078    8067    call 	nop_6	;>4.7us
+0079    0082    ret  
+007A    218E    mov		a,port_sda
+007B    D0EF    and		a,@data_set_sdaOut		;sda设为输出 
+007C    038E    mov		port_sda,a  
+007D    218E    mov		a,port_scl
+007E    D0BF    and		a,@data_set_sclOut		;scl设为输出 
+007F    038E    mov		port_scl,a
+0080    4D8B    btc        port6,6		;p6,6;
+0081    498B    btc        port6,4 
+0082    8065    call 	nop_8
+0083    5D8B    bts        port6,6			;p6,6; 
+0084    8065    call 	nop_8               ;>4us
+0085    598B    bts        port6,4 
+0086    8065    call 	nop_8               ;>4.7us 
+0087    0082    ret  
+0088    4010    btc  	bit_24C02Err 
+0089    218E    mov		a,port_sda
+008A    C810    or		a,@data_set_SdaIn	 
+008B    038E    mov		port_sda,a
+008C    5D8B    bts        port6,6			;p6,6; 
+008D    8065    call 	nop_8
+008E    698B    jbtc	sda
+008F    5010    bts		bit_24C02Err 
+0090    218E    mov		a,port_sda
+0091    D0EF    and		a,@data_set_sdaOut		;sda设为输出 
+0092    038E    mov		port_sda,a  
+0093    218E    mov		a,port_scl
+0094    D0BF    and		a,@data_set_sclOut		;scl设为输出 
+0095    038E    mov		port_scl,a
+0096    4D8B    btc        port6,6		;p6,6;
+0097    0082    ret 
+0098    4210    btc		bit_noAck
+0099    062D    clr		i2c_buff			;2次无应答，退出，并清除i2c_buff 
+009A    202D    mov  	a,i2c_buff 
+009B    0082    ret          	
+009C    498B    btc        port6,4 
+009D    8065    call 	nop_8
+009E    5D8B    bts        port6,6			;p6,6; 
+009F    8065    call	nop_8
+00A0    4D8B    btc        port6,6		;p6,6;
+00A1    8067    call	nop_6
+00A2    0082    ret 
+00A3    022D    mov  	i2c_buff,a
+00A4    C008    mov  	a,@8
+00A5    022E    mov 	i2c_cnt,a 
+00A6    4D8B    btc        port6,6		;p6,6;
+00A7    8069    call	nop_2
+00A8    362D    lcr 	i2c_buff 
+00A9    7183    jbts	c
+00AA    A0AD    jmp  	send_zero
+00AB    598B    bts        port6,4 
+00AC    A0AE    jmp 	w_deal
+00AD    498B    btc        port6,4 
+00AE    8065    call 	nop_8
+00AF    5D8B    bts        port6,6			;p6,6; 
+00B0    8065    call  	nop_8
+00B1    2E2E    dj	 	i2c_cnt 
+00B2    A0A6    jmp  	write_8bit
+00B3    4D8B    btc        port6,6		;p6,6;
+00B4    8069    call	nop_2
+00B5    0082    ret 
+00B6    218E    mov		a,port_sda
+00B7    C810    or		a,@data_set_SdaIn	 
+00B8    038E    mov		port_sda,a
+00B9    C008    mov 	a,@8
+00BA    022E    mov 	i2c_cnt,a
+00BB    062D    clr		i2c_buff 
+00BC    4D8B    btc        port6,6		;p6,6;
+00BD    8065    call 	nop_8
+00BE    8065    call 	nop_8
+00BF    5D8B    bts        port6,6			;p6,6; 
+00C0    8065    call 	nop_8
+00C1    4183    btc  	c
+00C2    698B    jbtc 	sda
+00C3    5183    bts  	c 
+00C4    362D    lcr 	i2c_buff
+00C5    2E2E    dj		i2c_cnt
+00C6    A0BC    jmp 	read_8bit
+00C7    218E    mov		a,port_sda
+00C8    D0EF    and		a,@data_set_sdaOut		;sda设为输出 
+00C9    038E    mov		port_sda,a  
+00CA    218E    mov		a,port_scl
+00CB    D0BF    and		a,@data_set_sclOut		;scl设为输出 
+00CC    038E    mov		port_scl,a
+00CD    4D8B    btc        port6,6		;p6,6;
+00CE    8067    call 	nop_6 
+00CF    0082    ret 
+00D0    0081    di   
+00D1    806C    call	i2c_start              	;START
+00D2    C0A0    mov 	a,@WRITE24C02        	;SLAVE ADDRESS
+00D3    80A3    call	i2c_write_8bit
+00D4    8088    call 	i2c_ack
+00D5    7010    jbts	bit_24C02Err
+00D6    A0DB    jmp		read_address
+00D7    6210    jbtc	bit_noAck
+00D8    A098    jmp		noAckRet
+00D9    5210    bts		bit_noAck			
+00DA    A0D0    jmp		i2c_read_byte 
+00DB    202B    mov  	a,i2c_add				;起始读地址 @0x50 			;学习寄存地址  BYTE ADDRESS     
+00DC    80A3    call 	i2c_write_8bit
+00DD    8088    call 	i2c_ack
+00DE    7010    jbts  	bit_24C02Err 
+00DF    A0E4    jmp 	set_read
+00E0    6210    jbtc	bit_noAck
+00E1    A098    jmp		noAckRet
+00E2    5210    bts		bit_noAck
+00E3    A0E4    jmp		set_read
+00E4    806C    call 	i2c_start              	;START 
+00E5    C0A1    mov 	a,@READ24C02
+00E6    80A3    call	i2c_write_8bit          ;SLAVE ADDRESS
+00E7    8088    call	i2c_ack
+00E8    7010    jbts	bit_24C02Err
+00E9    A0EE    jmp		read_data  
+00EA    6210    jbtc	bit_noAck
+00EB    A098    jmp		noAckRet
+00EC    5210    bts		bit_noAck
+00ED    A0E4    jmp		set_read		 
+00EE    80B6    call 	i2c_read_8bit          ;STOP  
+00EF    807A    call  	i2c_stop   
+00F0    202D    mov  	a,i2c_buff   
+00F1    0082    ret 
+00F2    0081    di  
+00F3    806C    call  	i2c_start        	;START
+00F4    C0A0    mov  	a,@WRITE24C02
+00F5    80A3    call 	i2c_write_8bit           ;SLAVE ADDRESS
+00F6    8088    call 	i2c_ack
+00F7    7010    jbts	bit_24C02Err
+00F8    A0FD    jmp		write_address
+00F9    6210    jbtc	bit_noAck
+00FA    A098    jmp		noAckRet
+00FB    5210    bts		bit_noAck
+00FC    A0F2    jmp		i2c_write_byte			;第一次无应答则重新写
+00FD    202B    mov		a,i2c_add         	;
+00FE    80A3    call   	i2c_write_8bit           	;BYTE ADDRESS
+00FF    8088    call   	i2c_ack
+0100    7010    jbts 	bit_24C02Err
+0101    A106    jmp		write_data
+0102    7210    jbts	bit_noAck
+0103    A098    jmp		noAckRet
+0104    5210    bts		bit_noAck
+0105    A0FD    jmp		write_address
+0106    202C    mov    	a,i2c_dat       	;写的数据
+0107    80A3    call   	i2c_write_8bit           	;DATA N
+0108    8088    call   	i2c_ack
+0109    7010    jbts	bit_24C02Err
+010A    A10F    jmp		write_stop
+010B    6210    jbtc	bit_noAck
+010C    A098    jmp		noAckRet
+010D    5210    bts		bit_noAck
+010E    A106    jmp		write_data
+010F    807A    call   	i2c_stop
+0110    0082    ret 
+0111    C022    mov		a,@0x22
+0112    022B    mov  	i2c_add,a 
+0113    C099    mov		a,@0x99
+0114    022C    mov		i2c_dat,a
+0115    80F2    call	i2c_write_byte
+0116    8121    call	delay_10ms
+0117    C022    mov		a,@0x22			
+0118    022B    mov		i2c_add,a  
+0119    80D0    call 	i2c_read_byte 				 
+011A    022A    mov		read_24c02_temp1,a 
+011B    202A    mov		a,read_24c02_temp1
+011C    0231    mov		BH_HIGH_BUFF1,a		//读1位 
+011D    0082    ret
+011E    C00A    mov		a,@10       ;改此处可改变延时时间
+011F    023B    mov		delay_a,a
+0120    A124    jmp		cc
+0121    C001    mov		a,@1       ;改此处可改变延时时间
+0122    023B    mov		delay_a,a
+0123    A124    jmp		cc
+0124    C021    mov		a,@33
+0125    023C    mov		delay_b,a
+0126    C0C4    mov		a,@196
+0127    023D    mov		delay_c,a
+0128    2E3D    dj 		delay_c
+0129    A128    jmp		aa     
+012A    2E3C    dj	 	delay_b
+012B    A126    jmp 	bb
+012C    2E3B    dj 		delay_a
+012D    A124    jmp		cc
+012E    0082    ret 

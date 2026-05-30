@@ -1,0 +1,695 @@
+sllink-0.13.6 alpha
+Listing File Generated: 6-16-2025  17:01:49
+ 
+ 
+Address  Value    Disassembly              Source
+-------  -----    -----------              ------
+                                           ;--------------------------------------------------------
+                                           ; File Created by SLCC : free open source ANSI-C Compiler
+                                           ; Version 3.6.0 #May 19 2025 (MSVC)
+                                           ;--------------------------------------------------------
+                                           ; SL port for the RISC core
+                                           ;--------------------------------------------------------
+                                           ;	.file	"F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C"
+                                           	list	p=XC8M8632
+                                           	radix dec
+                                           	include "XC8M8632.inc"
+                                                   LIST                                                                  
+                                           ; XC8M8632.INC  Standard Header File, Version 1.00
+                                                   NOLIST                                                                
+                                           ;--------------------------------------------------------
+                                           ; external declarations
+                                           ;--------------------------------------------------------
+                                           	extern	_bsp_clock_init
+                                           	extern	_bsp_delay_ms
+                                           	extern	_RSRbits
+                                           	extern	_PCHbits
+                                           	extern	_PCLbits
+                                           	extern	_STATUSbits
+                                           	extern	_TC0CONbits
+                                           	extern	_TC0Cbits
+                                           	extern	_TBRDHbits
+                                           	extern	_TBRDLbits
+                                           	extern	_CPUCONbits
+                                           	extern	_IHRCCALbits
+                                           	extern	_PORT5bits
+                                           	extern	_PORT6bits
+                                           	extern	_P5CONbits
+                                           	extern	_P6CONbits
+                                           	extern	_P5PHbits
+                                           	extern	_P6PHbits
+                                           	extern	_P5PDbits
+                                           	extern	_P6PDbits
+                                           	extern	_P5IWEbits
+                                           	extern	_P6IWEbits
+                                           	extern	_P5AEbits
+                                           	extern	_P6AEbits
+                                           	extern	_ADATHbits
+                                           	extern	_ADATLbits
+                                           	extern	_ADCON0bits
+                                           	extern	_ADCON1bits
+                                           	extern	_TPREbits
+                                           	extern	_EXINTCONbits
+                                           	extern	_WDTCONbits
+                                           	extern	_TC1CONbits
+                                           	extern	_TC1PRDLbits
+                                           	extern	_PWM1DTLbits
+                                           	extern	_PWM2DTLbits
+                                           	extern	_PWM3DTLbits
+                                           	extern	_TC1PRDTHbits
+                                           	extern	_PWM21DTHbits
+                                           	extern	_PWMCON1bits
+                                           	extern	_TC2CONbits
+                                           	extern	_TC2PRDLbits
+                                           	extern	_PWM4DTLbits
+                                           	extern	_PWM5DTLbits
+                                           	extern	_PWM6DTLbits
+                                           	extern	_TC2PRDTHbits
+                                           	extern	_PWM54DTHbits
+                                           	extern	_PWMCON2bits
+                                           	extern	_LEDRAM0bits
+                                           	extern	_LEDRAM1bits
+                                           	extern	_LEDRAM2bits
+                                           	extern	_LEDRAM3bits
+                                           	extern	_LEDRAM4bits
+                                           	extern	_LEDRAM5bits
+                                           	extern	_LEDCONbits
+                                           	extern	_LEDDTbits
+                                           	extern	_CMPCON0bits
+                                           	extern	_CMPCON1bits
+                                           	extern	_E2PCONbits
+                                           	extern	_E2PDATLbits
+                                           	extern	_E2PDATHbits
+                                           	extern	_INTE0bits
+                                           	extern	_INTE1bits
+                                           	extern	_INTF0bits
+                                           	extern	_INTF1bits
+                                           	extern	_IARbits
+                                           	extern	_RSR
+                                           	extern	_PCH
+                                           	extern	_PCL
+                                           	extern	_STATUS
+                                           	extern	_TC0CON
+                                           	extern	_TC0C
+                                           	extern	_TBRDH
+                                           	extern	_TBRDL
+                                           	extern	_CPUCON
+                                           	extern	_IHRCCAL
+                                           	extern	_PORT5
+                                           	extern	_PORT6
+                                           	extern	_P5CON
+                                           	extern	_P6CON
+                                           	extern	_P5PH
+                                           	extern	_P6PH
+                                           	extern	_P5PD
+                                           	extern	_P6PD
+                                           	extern	_P5IWE
+                                           	extern	_P6IWE
+                                           	extern	_P5AE
+                                           	extern	_P6AE
+                                           	extern	_ADATH
+                                           	extern	_ADATL
+                                           	extern	_ADCON0
+                                           	extern	_ADCON1
+                                           	extern	_TPRE
+                                           	extern	_EXINTCON
+                                           	extern	_WDTCON
+                                           	extern	_TC1CON
+                                           	extern	_TC1PRDL
+                                           	extern	_PWM1DTL
+                                           	extern	_PWM2DTL
+                                           	extern	_PWM3DTL
+                                           	extern	_TC1PRDTH
+                                           	extern	_PWM21DTH
+                                           	extern	_PWMCON1
+                                           	extern	_TC2CON
+                                           	extern	_TC2PRDL
+                                           	extern	_PWM4DTL
+                                           	extern	_PWM5DTL
+                                           	extern	_PWM6DTL
+                                           	extern	_TC2PRDTH
+                                           	extern	_PWM54DTH
+                                           	extern	_PWMCON2
+                                           	extern	_LEDRAM0
+                                           	extern	_LEDRAM1
+                                           	extern	_LEDRAM2
+                                           	extern	_LEDRAM3
+                                           	extern	_LEDRAM4
+                                           	extern	_LEDRAM5
+                                           	extern	_LEDCON
+                                           	extern	_LEDDT
+                                           	extern	_CMPCON0
+                                           	extern	_CMPCON1
+                                           	extern	_E2PCON
+                                           	extern	_E2PDATL
+                                           	extern	_E2PDATH
+                                           	extern	_INTE0
+                                           	extern	_INTE1
+                                           	extern	_INTF0
+                                           	extern	_INTF1
+                                           	extern	_IAR
+                                           ;--------------------------------------------------------
+                                           ; global declarations
+                                           ;--------------------------------------------------------
+                                           	global	_led_BD_init
+                                           	global	_file_init
+                                           	global	_file_clrRam
+                                           	global	_int_isr
+                                           	global	_main
+                                           	global	_led_num
+                                           	global	_flag_mode
+                                           	global	_flag_key
+                                           	global	_LEDRAM0_NUM
+                                           	global	_LEDRAM1_NUM
+                                           	global	_LEDRAM2_NUM
+                                           	global	_LEDRAM3_NUM
+                                           	global	_LEDRAM4_NUM
+                                           	global	_LEDRAM5_NUM
+                                           
+                                           	global STK06
+                                           	global STK05
+                                           	global STK04
+                                           	global STK03
+                                           	global STK02
+                                           	global STK01
+                                           	global STK00
+                                           
+                                           sharebank udata_ovr 0x0020
+                                           STK06	res 1
+                                           STK05	res 1
+                                           STK04	res 1
+                                           STK03	res 1
+                                           STK02	res 1
+                                           STK01	res 1
+                                           STK00	res 1
+                                           
+                                           ;--------------------------------------------------------
+                                           ; global definitions
+                                           ;--------------------------------------------------------
+                                           UD_MAIN_0	udata
+                                           _led_num	res	1
+                                           
+                                           UD_MAIN_1	udata
+                                           _flag_mode	res	1
+                                           
+                                           UD_MAIN_2	udata
+                                           _flag_key	res	1
+                                           
+                                           ;--------------------------------------------------------
+                                           ; absolute symbol definitions
+                                           ;--------------------------------------------------------
+                                           ;--------------------------------------------------------
+                                           ; compiler-defined variables
+                                           ;--------------------------------------------------------
+                                           UDL_MAIN_0	udata
+                                           r0x1002	res	1
+                                           ;--------------------------------------------------------
+                                           ; initialized data
+                                           ;--------------------------------------------------------
+                                           
+                                           ID_MAIN_0	code
+                                           _LEDRAM0_NUM
+addr:000054   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:000055   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000056   inc:e008                          retl	0x8                 	retl 0x08
+addr:000057   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000058   inc:e03e                          retl	0x3e                	retl 0x3e
+addr:000059   inc:e006                          retl	0x6                 	retl 0x06
+addr:00005a   inc:e03c                          retl	0x3c                	retl 0x3c
+addr:00005b   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:00005c   inc:e03e                          retl	0x3e                	retl 0x3e
+addr:00005d   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:00005e   inc:e01c                          retl	0x1c                	retl 0x1c
+                                           
+                                           
+                                           ID_MAIN_1	code
+                                           _LEDRAM1_NUM
+addr:00005f   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:000060   inc:e032                          retl	0x32                	retl 0x32
+addr:000061   inc:e018                          retl	0x18                	retl 0x18
+addr:000062   inc:e022                          retl	0x22                	retl 0x22
+addr:000063   inc:e004                          retl	0x4                 	retl 0x04
+addr:000064   inc:e00a                          retl	0xa                 	retl 0x0a
+addr:000065   inc:e020                          retl	0x20                	retl 0x20
+addr:000066   inc:e022                          retl	0x22                	retl 0x22
+addr:000067   inc:e022                          retl	0x22                	retl 0x22
+addr:000068   inc:e022                          retl	0x22                	retl 0x22
+addr:000069   inc:e022                          retl	0x22                	retl 0x22
+                                           
+                                           
+                                           ID_MAIN_2	code
+                                           _LEDRAM2_NUM
+addr:00006a   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:00006b   inc:e02a                          retl	0x2a                	retl 0x2a
+addr:00006c   inc:e028                          retl	0x28                	retl 0x28
+addr:00006d   inc:e002                          retl	0x2                 	retl 0x02
+addr:00006e   inc:e00c                          retl	0xc                 	retl 0x0c
+addr:00006f   inc:e012                          retl	0x12                	retl 0x12
+addr:000070   inc:e038                          retl	0x38                	retl 0x38
+addr:000071   inc:e03c                          retl	0x3c                	retl 0x3c
+addr:000072   inc:e004                          retl	0x4                 	retl 0x04
+addr:000073   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000074   inc:e022                          retl	0x22                	retl 0x22
+                                           
+                                           
+                                           ID_MAIN_3	code
+                                           _LEDRAM3_NUM
+addr:000075   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:000076   inc:e026                          retl	0x26                	retl 0x26
+addr:000077   inc:e008                          retl	0x8                 	retl 0x08
+addr:000078   inc:e00c                          retl	0xc                 	retl 0x0c
+addr:000079   inc:e002                          retl	0x2                 	retl 0x02
+addr:00007a   inc:e03e                          retl	0x3e                	retl 0x3e
+addr:00007b   inc:e004                          retl	0x4                 	retl 0x04
+addr:00007c   inc:e022                          retl	0x22                	retl 0x22
+addr:00007d   inc:e004                          retl	0x4                 	retl 0x04
+addr:00007e   inc:e022                          retl	0x22                	retl 0x22
+addr:00007f   inc:e01e                          retl	0x1e                	retl 0x1e
+                                           
+                                           
+                                           ID_MAIN_4	code
+                                           _LEDRAM4_NUM
+addr:000080   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:000081   inc:e022                          retl	0x22                	retl 0x22
+addr:000082   inc:e008                          retl	0x8                 	retl 0x08
+addr:000083   inc:e010                          retl	0x10                	retl 0x10
+addr:000084   inc:e020                          retl	0x20                	retl 0x20
+addr:000085   inc:e002                          retl	0x2                 	retl 0x02
+addr:000086   inc:e004                          retl	0x4                 	retl 0x04
+addr:000087   inc:e022                          retl	0x22                	retl 0x22
+addr:000088   inc:e004                          retl	0x4                 	retl 0x04
+addr:000089   inc:e022                          retl	0x22                	retl 0x22
+addr:00008a   inc:e022                          retl	0x22                	retl 0x22
+                                           
+                                           
+                                           ID_MAIN_5	code
+                                           _LEDRAM5_NUM
+addr:00008b   inc:1f82                          add	0x182, a             	add 0x182,a
+addr:00008c   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:00008d   inc:e03e                          retl	0x3e                	retl 0x3e
+addr:00008e   inc:e03e                          retl	0x3e                	retl 0x3e
+addr:00008f   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000090   inc:e002                          retl	0x2                 	retl 0x02
+addr:000091   inc:e038                          retl	0x38                	retl 0x38
+addr:000092   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000093   inc:e004                          retl	0x4                 	retl 0x04
+addr:000094   inc:e01c                          retl	0x1c                	retl 0x1c
+addr:000095   inc:e01c                          retl	0x1c                	retl 0x1c
+                                           
+                                           
+                                           ;@Allocation info for local variables in function 'int_isr'
+                                           ;@int_isr file_clrRam               Allocated to registers ;size:2
+                                           ;@int_isr file_init                 Allocated to registers ;size:2
+                                           ;@int_isr bsp_clock_init            Allocated to registers ;size:2
+                                           ;@int_isr bsp_delay_ms              Allocated to registers ;size:2
+                                           ;@int_isr led_BD_init               Allocated to registers ;size:2
+                                           ;@int_isr int_isr                   Allocated to registers ;size:2
+                                           ;@int_isr RSRbits                   Allocated to registers ;size:1
+                                           ;@int_isr PCHbits                   Allocated to registers ;size:1
+                                           ;@int_isr PCLbits                   Allocated to registers ;size:1
+                                           ;@int_isr STATUSbits                Allocated to registers ;size:1
+                                           ;@int_isr TC0CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC0Cbits                  Allocated to registers ;size:1
+                                           ;@int_isr TBRDHbits                 Allocated to registers ;size:1
+                                           ;@int_isr TBRDLbits                 Allocated to registers ;size:1
+                                           ;@int_isr CPUCONbits                Allocated to registers ;size:1
+                                           ;@int_isr IHRCCALbits               Allocated to registers ;size:1
+                                           ;@int_isr PORT5bits                 Allocated to registers ;size:1
+                                           ;@int_isr PORT6bits                 Allocated to registers ;size:1
+                                           ;@int_isr P5CONbits                 Allocated to registers ;size:1
+                                           ;@int_isr P6CONbits                 Allocated to registers ;size:1
+                                           ;@int_isr P5PHbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6PHbits                  Allocated to registers ;size:1
+                                           ;@int_isr P5PDbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6PDbits                  Allocated to registers ;size:1
+                                           ;@int_isr P5IWEbits                 Allocated to registers ;size:1
+                                           ;@int_isr P6IWEbits                 Allocated to registers ;size:1
+                                           ;@int_isr P5AEbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6AEbits                  Allocated to registers ;size:1
+                                           ;@int_isr ADATHbits                 Allocated to registers ;size:1
+                                           ;@int_isr ADATLbits                 Allocated to registers ;size:1
+                                           ;@int_isr ADCON0bits                Allocated to registers ;size:1
+                                           ;@int_isr ADCON1bits                Allocated to registers ;size:1
+                                           ;@int_isr TPREbits                  Allocated to registers ;size:1
+                                           ;@int_isr EXINTCONbits              Allocated to registers ;size:1
+                                           ;@int_isr WDTCONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC1CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM1DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM2DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM3DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWM21DTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWMCON1bits               Allocated to registers ;size:1
+                                           ;@int_isr TC2CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM4DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM5DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM6DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWM54DTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWMCON2bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM0bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM1bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM2bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM3bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM4bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM5bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDCONbits                Allocated to registers ;size:1
+                                           ;@int_isr LEDDTbits                 Allocated to registers ;size:1
+                                           ;@int_isr CMPCON0bits               Allocated to registers ;size:1
+                                           ;@int_isr CMPCON1bits               Allocated to registers ;size:1
+                                           ;@int_isr E2PCONbits                Allocated to registers ;size:1
+                                           ;@int_isr E2PDATLbits               Allocated to registers ;size:1
+                                           ;@int_isr E2PDATHbits               Allocated to registers ;size:1
+                                           ;@int_isr INTE0bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTE1bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTF0bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTF1bits                 Allocated to registers ;size:1
+                                           ;@int_isr IARbits                   Allocated to registers ;size:1
+                                           ;@int_isr led_num                   Allocated to registers ;size:1
+                                           ;@int_isr flag_mode                 Allocated to registers ;size:1
+                                           ;@int_isr flag_key                  Allocated to registers ;size:1
+                                           ;@int_isr RSR                       Allocated to registers ;size:1
+                                           ;@int_isr PCH                       Allocated to registers ;size:1
+                                           ;@int_isr PCL                       Allocated to registers ;size:1
+                                           ;@int_isr STATUS                    Allocated to registers ;size:1
+                                           ;@int_isr TC0CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC0C                      Allocated to registers ;size:1
+                                           ;@int_isr TBRDH                     Allocated to registers ;size:1
+                                           ;@int_isr TBRDL                     Allocated to registers ;size:1
+                                           ;@int_isr CPUCON                    Allocated to registers ;size:1
+                                           ;@int_isr IHRCCAL                   Allocated to registers ;size:1
+                                           ;@int_isr PORT5                     Allocated to registers ;size:1
+                                           ;@int_isr PORT6                     Allocated to registers ;size:1
+                                           ;@int_isr P5CON                     Allocated to registers ;size:1
+                                           ;@int_isr P6CON                     Allocated to registers ;size:1
+                                           ;@int_isr P5PH                      Allocated to registers ;size:1
+                                           ;@int_isr P6PH                      Allocated to registers ;size:1
+                                           ;@int_isr P5PD                      Allocated to registers ;size:1
+                                           ;@int_isr P6PD                      Allocated to registers ;size:1
+                                           ;@int_isr P5IWE                     Allocated to registers ;size:1
+                                           ;@int_isr P6IWE                     Allocated to registers ;size:1
+                                           ;@int_isr P5AE                      Allocated to registers ;size:1
+                                           ;@int_isr P6AE                      Allocated to registers ;size:1
+                                           ;@int_isr ADATH                     Allocated to registers ;size:1
+                                           ;@int_isr ADATL                     Allocated to registers ;size:1
+                                           ;@int_isr ADCON0                    Allocated to registers ;size:1
+                                           ;@int_isr ADCON1                    Allocated to registers ;size:1
+                                           ;@int_isr TPRE                      Allocated to registers ;size:1
+                                           ;@int_isr EXINTCON                  Allocated to registers ;size:1
+                                           ;@int_isr WDTCON                    Allocated to registers ;size:1
+                                           ;@int_isr TC1CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM1DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM2DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM3DTL                   Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWM21DTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWMCON1                   Allocated to registers ;size:1
+                                           ;@int_isr TC2CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM4DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM5DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM6DTL                   Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWM54DTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWMCON2                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM0                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM1                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM2                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM3                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM4                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM5                   Allocated to registers ;size:1
+                                           ;@int_isr LEDCON                    Allocated to registers ;size:1
+                                           ;@int_isr LEDDT                     Allocated to registers ;size:1
+                                           ;@int_isr CMPCON0                   Allocated to registers ;size:1
+                                           ;@int_isr CMPCON1                   Allocated to registers ;size:1
+                                           ;@int_isr E2PCON                    Allocated to registers ;size:1
+                                           ;@int_isr E2PDATL                   Allocated to registers ;size:1
+                                           ;@int_isr E2PDATH                   Allocated to registers ;size:1
+                                           ;@int_isr INTE0                     Allocated to registers ;size:1
+                                           ;@int_isr INTE1                     Allocated to registers ;size:1
+                                           ;@int_isr INTF0                     Allocated to registers ;size:1
+                                           ;@int_isr INTF1                     Allocated to registers ;size:1
+                                           ;@int_isr IAR                       Allocated to registers ;size:1
+                                           ;@end Allocation info for local variables in function 'int_isr';
+                                           
+                                           ;--------------------------------------------------------
+                                           ; overlayable items in internal ram 
+                                           ;--------------------------------------------------------
+                                           ;	udata_ovr
+                                           ;--------------------------------------------------------
+                                           ; reset vector 
+                                           ;--------------------------------------------------------
+                                           STARTUP	code 0x0000
+addr:000000   inc:a01d                          jmp	0x1d                 	jmp	_main
+                                           ;--------------------------------------------------------
+                                           ; interrupt and initialization code
+                                           ;--------------------------------------------------------
+                                           c_interrupt	code	0x0003
+                                           __sdcc_interrupt:
+                                           ;***
+                                           ;  pBlock Stats: dbName = I
+                                           ;***
+                                           ;2 compiler assigned registers:
+                                           ;   r0x1002
+                                           ;   r0x1003
+                                           ;; Starting pCode block
+                                           _int_isr:	;Function start
+                                           ; 0 exit points
+                                           ;	.line	29; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	__asm__("org 0x08");			//			
+                                           	org	0x08
+                                           ;	.line	31; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	if(TC0IF)						//
+addr:000008   inc:71db                          jbts	0x1db, 0            	JBTS	_INTF1bits,0
+addr:000009   inc:a01c                          jmp	0x1c                 	JMP	END_OF_INTERRUPT
+                                           ;	.line	33; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	INTF1 = 0xfe;				//
+addr:00000a   inc:c0fe                          mov	a, @0xfe             	MOV	A,@0xfe
+addr:00000b   inc:03db                          mov	0x1db, a             	MOV	_INTF1,A
+                                           ;	.line	34; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	TC0C += 0x06;				//1/2 * 8 * (256-6) = 1000us
+addr:00000c   inc:c006                          mov	a, @0x6              	MOV	A,@0x06
+addr:00000d   inc:1f85                          add	0x185, a             	ADD	_TC0C,A
+                                           ;	.line	35; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	bit_time_1ms = 1;
+addr:00000e   inc:5401                          bts	0x1, 0x2             	BTS	_flag_mode,2
+                                           ;	.line	36; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	io_ledOut = !io_ledOut;		//P61
+addr:00000f   inc:0603                          clr	0x3                  	CLR	r0x1002
+addr:000010   inc:638b                          jbtc	0x18b, 0x1          	JBTC	_PORT6bits,1
+addr:000011   inc:2a03                          inc	0x3                  	INC	r0x1002
+addr:000012   inc:2003                          mov	a, 0x3               	MOV	A,r0x1002
+addr:000013   inc:c000                          mov	a, @0                	MOV	A,@0x00
+addr:000014   inc:6583                          jbtc	0x183, 0x2          	JBTC	STATUS,2
+addr:000015   inc:c001                          mov	a, @0x1              	MOV	A,@0x01
+addr:000016   inc:0203                          mov	0x3, a               	MOV	r0x1002,A
+                                           ;;1	MOV	r0x1003,A
+                                           ;;99	MOV	A,r0x1003
+addr:000017   inc:3003                          rca	0x3                  	RCA	r0x1002
+addr:000018   inc:7183                          jbts	0x183, 0            	JBTS	STATUS,0
+addr:000019   inc:438b                          btc	0x18b, 0x1           	BTC	_PORT6bits,1
+addr:00001a   inc:6183                          jbtc	0x183, 0            	JBTC	STATUS,0
+addr:00001b   inc:538b                          bts	0x18b, 0x1           	BTS	_PORT6bits,1
+                                           ;	.line	38; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	}
+                                           END_OF_INTERRUPT:
+addr:00001c   inc:0083                          reti                     	RETI	
+                                           
+                                           ;--------------------------------------------------------
+                                           ; code
+                                           ;--------------------------------------------------------
+                                           code_MAIN	code
+                                           ;***
+                                           ;  pBlock Stats: dbName = M
+                                           ;***
+                                           ;has an exit
+                                           ;functions called:
+                                           ;   _file_clrRam
+                                           ;   _file_init
+                                           ;   _led_BD_init
+                                           ;   (_LEDRAM0_NUM + 0)
+                                           ;   (_LEDRAM1_NUM + 0)
+                                           ;   (_LEDRAM2_NUM + 0)
+                                           ;   (_LEDRAM3_NUM + 0)
+                                           ;   (_LEDRAM4_NUM + 0)
+                                           ;   (_LEDRAM5_NUM + 0)
+                                           ;   _file_clrRam
+                                           ;   _file_init
+                                           ;   _led_BD_init
+                                           ;   (_LEDRAM0_NUM + 0)
+                                           ;   (_LEDRAM1_NUM + 0)
+                                           ;   (_LEDRAM2_NUM + 0)
+                                           ;   (_LEDRAM3_NUM + 0)
+                                           ;   (_LEDRAM4_NUM + 0)
+                                           ;   (_LEDRAM5_NUM + 0)
+                                           ;; Starting pCode block
+                                           S_MAIN__main	code
+                                           _main:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	93; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	file_clrRam();			//
+addr:00001d   inc:80a1                          call	0xa1                	CALL	_file_clrRam
+                                           ;	.line	94; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	file_init();			//	
+addr:00001e   inc:803f                          call	0x3f                	CALL	_file_init
+                                           ;	.line	95; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	led_BD_init();
+addr:00001f   inc:8096                          call	0x96                	CALL	_led_BD_init
+                                           _00132_DS_:
+                                           ;	.line	98; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	EI();
+addr:000020   inc:0080                          ei                       	ei	
+                                           ;	.line	99; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	CWDT();
+addr:000021   inc:0004                          cwdt                     	CWDT	
+                                           ;	.line	100; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	if(bit_time_1ms)
+addr:000022   inc:7401                          jbts	0x1, 0x2            	JBTS	_flag_mode,2
+addr:000023   inc:a020                          jmp	0x20                 	JMP	_00132_DS_
+                                           ;	.line	102; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	bit_time_1ms = 0;	
+addr:000024   inc:4401                          btc	0x1, 0x2             	BTC	_flag_mode,2
+                                           ;	.line	103; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM0 = LEDRAM0_NUM[led_num];
+addr:000025   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:000026   inc:8054                          call	0x54                	CALL	(_LEDRAM0_NUM + 0)
+addr:000027   inc:03c0                          mov	0x1c0, a             	MOV	_LEDRAM0,A
+                                           ;	.line	104; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM1 = LEDRAM1_NUM[led_num];
+addr:000028   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:000029   inc:805f                          call	0x5f                	CALL	(_LEDRAM1_NUM + 0)
+addr:00002a   inc:03c1                          mov	0x1c1, a             	MOV	_LEDRAM1,A
+                                           ;	.line	105; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM2 = LEDRAM2_NUM[led_num];
+addr:00002b   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:00002c   inc:806a                          call	0x6a                	CALL	(_LEDRAM2_NUM + 0)
+addr:00002d   inc:03c2                          mov	0x1c2, a             	MOV	_LEDRAM2,A
+                                           ;	.line	106; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM3 = LEDRAM3_NUM[led_num];
+addr:00002e   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:00002f   inc:8075                          call	0x75                	CALL	(_LEDRAM3_NUM + 0)
+addr:000030   inc:03c3                          mov	0x1c3, a             	MOV	_LEDRAM3,A
+                                           ;	.line	107; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM4 = LEDRAM4_NUM[led_num];
+addr:000031   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:000032   inc:8080                          call	0x80                	CALL	(_LEDRAM4_NUM + 0)
+addr:000033   inc:03c4                          mov	0x1c4, a             	MOV	_LEDRAM4,A
+                                           ;	.line	108; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM5 = LEDRAM5_NUM[led_num];
+addr:000034   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:000035   inc:808b                          call	0x8b                	CALL	(_LEDRAM5_NUM + 0)
+addr:000036   inc:03c5                          mov	0x1c5, a             	MOV	_LEDRAM5,A
+                                           ;	.line	109; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	led_num++;
+addr:000037   inc:2a00                          inc	0                    	INC	_led_num
+                                           ;	.line	110; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	if(led_num == 10) led_num = 0;
+addr:000038   inc:2000                          mov	a, 0                 	MOV	A,_led_num
+addr:000039   inc:d80a                          xor	a, @0xa              	XOR	A,@0x0a
+addr:00003a   inc:7583                          jbts	0x183, 0x2          	JBTS	STATUS,2
+addr:00003b   inc:a020                          jmp	0x20                 	JMP	_00132_DS_
+addr:00003c   inc:0600                          clr	0                    	CLR	_led_num
+addr:00003d   inc:a020                          jmp	0x20                 	JMP	_00132_DS_
+                                           ;	.line	113; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	}
+addr:00003e   inc:0082                          ret                      	RET	
+                                           ; exit point of _main
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_MAIN__led_BD_init	code
+                                           _led_BD_init:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	76; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDCON = 0xa0;			//bit7:使能 bit<6:5>:00-4*4,01-5*5,10-6*6,11-7*7
+addr:000096   inc:c0a0                          mov	a, @0xa0             	MOV	A,@0xa0
+addr:000097   inc:03c6                          mov	0x1c6, a             	MOV	_LEDCON,A
+                                           ;	.line	80; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDDT = 0x7f;			//bit<6:0>:亮度控制
+addr:000098   inc:c07f                          mov	a, @0x7f             	MOV	A,@0x7f
+addr:000099   inc:03c7                          mov	0x1c7, a             	MOV	_LEDDT,A
+                                           ;	.line	81; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM0 = 0;
+addr:00009a   inc:07c0                          clr	0x1c0                	CLR	_LEDRAM0
+                                           ;	.line	82; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM1 = 0;
+addr:00009b   inc:07c1                          clr	0x1c1                	CLR	_LEDRAM1
+                                           ;	.line	83; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM2 = 0;
+addr:00009c   inc:07c2                          clr	0x1c2                	CLR	_LEDRAM2
+                                           ;	.line	84; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM3 = 0;
+addr:00009d   inc:07c3                          clr	0x1c3                	CLR	_LEDRAM3
+                                           ;	.line	85; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM4 = 0;
+addr:00009e   inc:07c4                          clr	0x1c4                	CLR	_LEDRAM4
+                                           ;	.line	86; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	LEDRAM5 = 0;
+addr:00009f   inc:07c5                          clr	0x1c5                	CLR	_LEDRAM5
+                                           ;	.line	87; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	}
+addr:0000a0   inc:0082                          ret                      	RET	
+                                           ; exit point of _led_BD_init
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_MAIN__file_init	code
+                                           _file_init:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	53; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	WDTCON = 0x00;			//WDT 
+addr:00003f   inc:07af                          clr	0x1af                	CLR	_WDTCON
+                                           ;	.line	54; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	TC0CON = 0x8f;			//TC0C  
+addr:000040   inc:c08f                          mov	a, @0x8f             	MOV	A,@0x8f
+addr:000041   inc:0384                          mov	0x184, a             	MOV	_TC0CON,A
+                                           ;	.line	55; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	TC0C = 6;				//4/16 * 8 * (256-6) = 500us
+addr:000042   inc:c006                          mov	a, @0x6              	MOV	A,@0x06
+addr:000043   inc:0385                          mov	0x185, a             	MOV	_TC0C,A
+                                           ;	.line	57; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	PORT5 = 0;				//P5
+addr:000044   inc:078a                          clr	0x18a                	CLR	_PORT5
+                                           ;	.line	58; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	PORT6 = 0;				//P6
+addr:000045   inc:078b                          clr	0x18b                	CLR	_PORT6
+                                           ;	.line	59; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P5CON = 0x00;			//P5
+addr:000046   inc:078d                          clr	0x18d                	CLR	_P5CON
+                                           ;	.line	60; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P6CON = 0x00;			//P6
+addr:000047   inc:078e                          clr	0x18e                	CLR	_P6CON
+                                           ;	.line	62; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P5PH = 0xff;			//P55-P50
+addr:000048   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:000049   inc:0390                          mov	0x190, a             	MOV	_P5PH,A
+                                           ;	.line	63; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P5PD = 0xff;			//P55-P50
+addr:00004a   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00004b   inc:0393                          mov	0x193, a             	MOV	_P5PD,A
+                                           ;	.line	64; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P6PH = 0xff;			//P67-P60
+addr:00004c   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00004d   inc:0391                          mov	0x191, a             	MOV	_P6PH,A
+                                           ;	.line	65; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	P6PD = 0xff;			//P67-P60
+addr:00004e   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00004f   inc:0394                          mov	0x194, a             	MOV	_P6PD,A
+                                           ;	.line	67; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	INTE1 = 0x01;			//
+addr:000050   inc:c001                          mov	a, @0x1              	MOV	A,@0x01
+addr:000051   inc:03d7                          mov	0x1d7, a             	MOV	_INTE1,A
+                                           ;	.line	68; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	INTF1 = 0x0;			//
+addr:000052   inc:07db                          clr	0x1db                	CLR	_INTF1
+                                           ;	.line	69; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	}
+addr:000053   inc:0082                          ret                      	RET	
+                                           ; exit point of _file_init
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_MAIN__file_clrRam	code
+                                           _file_clrRam:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	44; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	for(RSR=0x00;RSR<0xAF;RSR++)	//					
+addr:0000a1   inc:0780                          clr	0x180                	CLR	_RSR
+                                           _00114_DS_:
+addr:0000a2   inc:c0af                          mov	a, @0xaf             	MOV	A,@0xaf
+addr:0000a3   inc:0980                          sub	a, 0x180             	SUB	A,_RSR
+addr:0000a4   inc:6183                          jbtc	0x183, 0            	JBTC	STATUS,0
+addr:0000a5   inc:a0a9                          jmp	0xa9                 	JMP	_00112_DS_
+                                           ;	.line	45; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	{IAR = 0;}
+addr:0000a6   inc:07ff                          clr	0x1ff                	CLR	_IAR
+                                           ;	.line	44; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	for(RSR=0x00;RSR<0xAF;RSR++)	//					
+addr:0000a7   inc:2b80                          inc	0x180                	INC	_RSR
+addr:0000a8   inc:a0a2                          jmp	0xa2                 	JMP	_00114_DS_
+                                           _00112_DS_:
+                                           ;	.line	46; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	IAR = 0;
+addr:0000a9   inc:07ff                          clr	0x1ff                	CLR	_IAR
+                                           ;	.line	47; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\12_XC8M8632_LED点阵\3_点阵-矩阵显示\MAIN.C	}
+addr:0000aa   inc:0082                          ret                      	RET	
+                                           ; exit point of _file_clrRam
+                                           
+                                           
+                                           ;	code size estimation:
+                                           ;	   95+    0 =    95 instructions (  190 byte)
+                                           
+                                           	end
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : X-------XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXX----- ----------------
+
+All other memory blocks unused.
+
+Program Memory Used: 164 Words

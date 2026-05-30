@@ -1,0 +1,1 @@
+"C:\XJIDE\XJ_C_IDE_V1.8.2.250313\bin\slvo.exe" F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo\XC8M8632_Demo_C\11_XC8M8632_CAP捕获\1-INT外部中断门控-脉宽捕获\XC8M8632-CAP.cof >F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo\XC8M8632_Demo_C\11_XC8M8632_CAP捕获\1-INT外部中断门控-脉宽捕获\XC8M8632-CAP.cofv 2>&1

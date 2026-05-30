@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Project>
+	<Name>XC8M8632-E2</Name>
+	<Path>F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\4_XC8M8632_EEPROM</Path>
+	<Chip>XC8M8632</Chip>
+	<FilterIndex>2</FilterIndex>
+	<Previous_Instruction_Set>0</Previous_Instruction_Set>
+	<FileList>
+		<File>F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\4_XC8M8632_EEPROM\XC8M8632_main.c</File>
+		<File>F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\4_XC8M8632_EEPROM\file_EEPROM.c</File>
+	</FileList>
+	<H_FileList>
+		<H_File>F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\4_XC8M8632_EEPROM\XJ_Define.h</H_File>
+	</H_FileList>
+	<List_FileList>
+		<List_File>F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\4_XC8M8632_EEPROM\XC8M8632-E2.lst</List_File>
+	</List_FileList>
+	<Options>
+		<OPTIONVALUE0>FFFF</OPTIONVALUE0>
+		<OPTIONVALUE1>E77F</OPTIONVALUE1>
+		<OPTIONVALUE2>FDFF</OPTIONVALUE2>
+		<OPTIONVALUE3>6FFF</OPTIONVALUE3>
+		<OPTIONVALUE4>FFFF</OPTIONVALUE4>
+		<OPTIONVALUE5>FFFF</OPTIONVALUE5>
+		<OPTIONVALUE6>3FFC</OPTIONVALUE6>
+		<OPTIONVALUE7>FFFF</OPTIONVALUE7>
+	</Options>
+</Project>

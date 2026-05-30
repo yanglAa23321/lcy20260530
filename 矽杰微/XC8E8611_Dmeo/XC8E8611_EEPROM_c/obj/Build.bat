@@ -1,0 +1,1 @@
+"C:\XJIDE\XJ_C_IDE_V1.7.7.240712\bin\slvo.exe" F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\XC8E8611_E2.cof >F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\XC8E8611_E2.cofv 2>&1

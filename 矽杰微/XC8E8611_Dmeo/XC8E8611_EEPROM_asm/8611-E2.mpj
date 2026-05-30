@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Project>
+	<Name>8611-E2</Name>
+	<Path>F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_asm</Path>
+	<Chip>XC8P8610</Chip>
+	<FilterIndex>1</FilterIndex>
+	<Previous_Instruction_Set>0</Previous_Instruction_Set>
+	<FileList>
+		<File>F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_asm\8611-E2.asm</File>
+		<File>F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_asm\file_24c02-非阻塞.asm</File>
+	</FileList>
+	<H_FileList>
+		<H_File>C:\XJIDE\XJ_C_IDE_V1.7.7.240712\include\XC8P8610.ASH</H_File>
+		<H_File>F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_asm\XJ_Define.h</H_File>
+	</H_FileList>
+	<List_FileList>
+		<List_File>F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_asm\8611-E2.lst</List_File>
+	</List_FileList>
+	<Options>
+		<Option name="Clocks 分频" value="4 Clocks"/>
+		<Option name="IRC频率" value="8M"/>
+		<Option name="OTP分页选择" value="使用2K"/>
+		<Option name="P63端口" value="GPIO (仅为开漏)"/>
+		<Option name="VDD供电方式" value="内部5V"/>
+		<Option name="代码加密" value="2K无加密"/>
+		<Option name="低压复位" value="1.8V"/>
+		<Option name="复位时间" value="PWRT=18ms"/>
+		<Option name="复位端口上拉" value="禁止"/>
+		<Option name="振荡器倍频选项" value="禁止"/>
+		<Option name="看门狗" value="禁止"/>
+	</Options>
+</Project>

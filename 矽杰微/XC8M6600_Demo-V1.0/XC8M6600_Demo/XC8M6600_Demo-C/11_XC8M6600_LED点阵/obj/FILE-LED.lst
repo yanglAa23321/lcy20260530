@@ -1,0 +1,551 @@
+slasm-0.13.6 beta               F:\3、程序包\2、demo编写\GPIO+AD\1-XC8M6600_Demo\XJ\C\11_XC8M6600_LED点阵\obj\FILE-LED.asm7-29-2025  10:41:12          PAGE  1
+
+
+               00001 ;--------------------------------------------------------
+               00002 ; File Created by SLCC : free open source ANSI-C Compiler
+               00003 ; Version 3.6.0 #May 19 2025 (MSVC)
+               00004 ;--------------------------------------------------------
+               00005 ; SL port for the RISC core
+               00006 ;--------------------------------------------------------
+               00007 ;       .file   "F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XJ\C\11_XC8M6600_LED点阵\FILE-LED.C"
+               00008         list    p=XC8M6600
+               00009         radix dec
+               00010         include "XC8M6600.inc"
+               00001         LIST                                                                  
+               00002 ; XC8M6600.INC  Standard Header File, Version 1.00
+               00145         LIST
+               00011 ;--------------------------------------------------------
+               00012 ; external declarations
+               00013 ;--------------------------------------------------------
+               00014         extern  _file_clrRam
+               00015         extern  _file_init
+               00016         extern  _led_BD_init
+               00017         extern  _file_led_scan
+               00018         extern  _file_SMG_display
+               00019         extern  _RSRbits
+               00020         extern  _PCHbits
+               00021         extern  _PCLbits
+               00022         extern  _STATUSbits
+               00023         extern  _TBRDHbits
+               00024         extern  _TBRDLbits
+               00025         extern  _CPUCONbits
+               00026         extern  _IHRCCALbits
+               00027         extern  _PORT5bits
+               00028         extern  _PORT6bits
+               00029         extern  _PORT7bits
+               00030         extern  _P5CONbits
+               00031         extern  _P6CONbits
+               00032         extern  _P7CONbits
+               00033         extern  _P5PHbits
+               00034         extern  _P6PHbits
+               00035         extern  _P7PHbits
+               00036         extern  _P5PDbits
+               00037         extern  _P6PDbits
+               00038         extern  _P7PDbits
+               00039         extern  _P5IWEbits
+               00040         extern  _P6IWEbits
+               00041         extern  _P7IWEbits
+               00042         extern  _P5AEbits
+               00043         extern  _P6AEbits
+               00044         extern  _P7AEbits
+               00045         extern  _ADATHbits
+               00046         extern  _ADATLbits
+               00047         extern  _DACONbits
+               00048         extern  _ADCON0bits
+               00049         extern  _ADCON1bits
+               00050         extern  _VREFCALbits
+               00051         extern  _TPREbits
+               00052         extern  _EXINTCONbits
+               00053         extern  _WDTCONbits
+               00054         extern  _TC1CONbits
+               00055         extern  _TC1PRDLbits
+               00056         extern  _PWM1DTLbits
+               00057         extern  _PWM2DTLbits
+               00058         extern  _PWM3DTLbits
+               00059         extern  _TC1PRDTHbits
+               00060         extern  _PWM21DTHbits
+               00061         extern  _PWMCON1bits
+               00062         extern  _TC2CONbits
+               00063         extern  _TC2PRDLbits
+               00064         extern  _PWM4DTLbits
+               00065         extern  _PWM5DTLbits
+               00066         extern  _PWM6DTLbits
+               00067         extern  _TC2PRDTHbits
+               00068         extern  _PWM54DTHbits
+               00069         extern  _PWMCON2bits
+               00070         extern  _TC0CONbits
+               00071         extern  _TC0Cbits
+               00072         extern  _PWM7DTLbits
+               00073         extern  _PWM7CONbits
+               00074         extern  _TC3CONbits
+               00075         extern  _TC3CLbits
+               00076         extern  _TC3CHbits
+               00077         extern  _INTE0bits
+               00078         extern  _INTE1bits
+               00079         extern  _INTF0bits
+               00080         extern  _INTF1bits
+               00081         extern  _E2PCONbits
+               00082         extern  _E2PDATLbits
+               00083         extern  _E2PDATHbits
+               00084         extern  _SSICON0bits
+               00085         extern  _SSICON1bits
+               00086         extern  _I2CADDRbits
+               00087         extern  _SSIBUFbits
+               00088         extern  _SSISR0bits
+               00089         extern  _SSISR1bits
+               00090         extern  _CMPCON0bits
+               00091         extern  _CMPCON1bits
+               00092         extern  _LEDRAM0bits
+               00093         extern  _LEDRAM1bits
+               00094         extern  _LEDRAM2bits
+               00095         extern  _LEDRAM3bits
+               00096         extern  _LEDRAM4bits
+               00097         extern  _LEDRAM5bits
+               00098         extern  _LEDRAM6bits
+               00099         extern  _LEDRAM7bits
+               00100         extern  _LEDCONbits
+               00101         extern  _LEDDTbits
+               00102         extern  _IARbits
+               00103         extern  _RSR
+               00104         extern  _PCH
+               00105         extern  _PCL
+               00106         extern  _STATUS
+               00107         extern  _TBRDH
+               00108         extern  _TBRDL
+               00109         extern  _CPUCON
+               00110         extern  _IHRCCAL
+               00111         extern  _PORT5
+               00112         extern  _PORT6
+               00113         extern  _PORT7
+               00114         extern  _P5CON
+               00115         extern  _P6CON
+               00116         extern  _P7CON
+               00117         extern  _P5PH
+               00118         extern  _P6PH
+               00119         extern  _P7PH
+               00120         extern  _P5PD
+               00121         extern  _P6PD
+               00122         extern  _P7PD
+               00123         extern  _P5IWE
+               00124         extern  _P6IWE
+               00125         extern  _P7IWE
+               00126         extern  _P5AE
+               00127         extern  _P6AE
+               00128         extern  _P7AE
+               00129         extern  _ADATH
+               00130         extern  _ADATL
+               00131         extern  _DACON
+               00132         extern  _ADCON0
+               00133         extern  _ADCON1
+               00134         extern  _VREFCAL
+               00135         extern  _TPRE
+               00136         extern  _EXINTCON
+               00137         extern  _WDTCON
+               00138         extern  _TC1CON
+               00139         extern  _TC1PRDL
+               00140         extern  _PWM1DTL
+               00141         extern  _PWM2DTL
+               00142         extern  _PWM3DTL
+               00143         extern  _TC1PRDTH
+               00144         extern  _PWM21DTH
+               00145         extern  _PWMCON1
+               00146         extern  _TC2CON
+               00147         extern  _TC2PRDL
+               00148         extern  _PWM4DTL
+               00149         extern  _PWM5DTL
+               00150         extern  _PWM6DTL
+               00151         extern  _TC2PRDTH
+               00152         extern  _PWM54DTH
+               00153         extern  _PWMCON2
+               00154         extern  _TC0CON
+               00155         extern  _TC0C
+               00156         extern  _PWM7DTL
+               00157         extern  _PWM7CON
+               00158         extern  _TC3CON
+               00159         extern  _TC3CL
+               00160         extern  _TC3CH
+               00161         extern  _INTE0
+               00162         extern  _INTE1
+               00163         extern  _INTF0
+               00164         extern  _INTF1
+               00165         extern  _E2PCON
+               00166         extern  _E2PDATL
+               00167         extern  _E2PDATH
+               00168         extern  _SSICON0
+               00169         extern  _SSICON1
+               00170         extern  _I2CADDR
+               00171         extern  _SSIBUF
+               00172         extern  _SSISR0
+               00173         extern  _SSISR1
+               00174         extern  _CMPCON0
+               00175         extern  _CMPCON1
+               00176         extern  _LEDRAM0
+               00177         extern  _LEDRAM1
+               00178         extern  _LEDRAM2
+               00179         extern  _LEDRAM3
+               00180         extern  _LEDRAM4
+               00181         extern  _LEDRAM5
+               00182         extern  _LEDRAM6
+               00183         extern  _LEDRAM7
+               00184         extern  _LEDCON
+               00185         extern  _LEDDT
+               00186         extern  _IAR
+               00187 
+               00188         extern STK06
+               00189         extern STK05
+               00190         extern STK04
+               00191         extern STK03
+               00192         extern STK02
+               00193         extern STK01
+               00194         extern STK00
+               00195 ;--------------------------------------------------------
+               00196 ; global declarations
+               00197 ;--------------------------------------------------------
+               00198         global  _led_num
+               00199         global  _Reg_SMGBuff
+               00200         global  _flag_mode
+               00201         global  _Reg_SMG_Ge
+               00202         global  _Reg_SMG_Shi
+               00203         global  _Reg_SMG_Bai
+               00204         global  _SCAN_NUM_TAB
+               00205 
+               00206 ;--------------------------------------------------------
+               00207 ; global definitions
+               00208 ;--------------------------------------------------------
+               00209 UD_FILE_LED_0   udata
+               00210 _led_num        res     1
+               00211 
+               00212 UD_FILE_LED_1   udata
+               00213 _Reg_SMGBuff    res     1
+               00214 
+               00215 UD_FILE_LED_2   udata
+               00216 _flag_mode      res     1
+               00217 
+               00218 UD_FILE_LED_3   udata
+               00219 _Reg_SMG_Ge     res     1
+               00220 
+               00221 UD_FILE_LED_4   udata
+               00222 _Reg_SMG_Shi    res     1
+               00223 
+               00224 UD_FILE_LED_5   udata
+               00225 _Reg_SMG_Bai    res     1
+               00226 
+               00227 ;--------------------------------------------------------
+               00228 ; absolute symbol definitions
+               00229 ;--------------------------------------------------------
+               00230 ;--------------------------------------------------------
+               00231 ; compiler-defined variables
+               00232 ;--------------------------------------------------------
+               00233 ;--------------------------------------------------------
+               00234 ; initialized data
+               00235 ;--------------------------------------------------------
+               00236 
+               00237 ID_FILE_LED_0   code
+0000           00238 _SCAN_NUM_TAB
+0000 1F82      00239         add 0x182,a
+0001 E03F      00240         retl 0x3f
+0002 E006      00241         retl 0x06
+0003 E05B      00242         retl 0x5b
+0004 E04F      00243         retl 0x4f
+0005 E066      00244         retl 0x66
+0006 E06D      00245         retl 0x6d
+0007 E07D      00246         retl 0x7d
+0008 E007      00247         retl 0x07
+0009 E07F      00248         retl 0x7f
+000A E06F      00249         retl 0x6f
+               00250 
+               00251 ;--------------------------------------------------------
+               00252 ; overlayable items in internal ram 
+               00253 ;--------------------------------------------------------
+               00254 ;       udata_ovr
+               00255 ;--------------------------------------------------------
+               00256 ; code
+               00257 ;--------------------------------------------------------
+               00258 code_FILE_LED   code
+               00259 
+               00260 ;       code size estimation:
+               00261 ;           0+    0 =     0 instructions (    0 byte)
+               00262 
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADATH                             000001A3
+ADATL                             000001A4
+ADCON0                            000001A6
+ADCON1                            000001A7
+CMPCON0                           000001EA
+CMPCON1                           000001EB
+CPUCON                            00000188
+DACON                             000001A5
+E2PCON                            000001E0
+E2PDATH                           000001E2
+E2PDATL                           000001E1
+EXINTCON                          000001AE
+I2CADDR                           000001E5
+IAR                               000001FF
+IHRCCAL                           00000189
+INTE0                             000001D6
+INTE1                             000001D7
+INTF0                             000001DA
+INTF1                             000001DB
+LEDCON                            000001F8
+LEDDT                             000001F9
+LEDRAM0                           000001F0
+LEDRAM1                           000001F1
+LEDRAM2                           000001F2
+LEDRAM3                           000001F3
+LEDRAM4                           000001F4
+LEDRAM5                           000001F5
+LEDRAM6                           000001F6
+LEDRAM7                           000001F7
+P5AE                              000001A0
+P5CON                             0000018D
+P5IWE                             0000019C
+P5PD                              00000193
+P5PH                              00000190
+P6AE                              000001A1
+P6CON                             0000018E
+P6IWE                             0000019D
+P6PD                              00000194
+P6PH                              00000191
+P7AE                              000001A2
+P7CON                             0000018F
+P7IWE                             0000019E
+P7PD                              00000195
+P7PH                              00000192
+PCH                               00000181
+PCL                               00000182
+PORT5                             0000018A
+PORT6                             0000018B
+PORT7                             0000018C
+PWM1DTL                           000001B2
+PWM21DTH                          000001B6
+PWM2DTL                           000001B3
+PWM3DTL                           000001B4
+PWM4DTL                           000001BA
+PWM54DTH                          000001BE
+PWM5DTL                           000001BB
+PWM6DTL                           000001BC
+PWM7CON                           000001C3
+PWM7DTL                           000001C2
+PWMCON1                           000001B7
+PWMCON2                           000001BF
+RSR                               00000180
+SSIBUF                            000001E6
+SSICON0                           000001E3
+SSICON1                           000001E4
+SSISR0                            000001E7
+SSISR1                            000001E8
+STATUS                            00000183
+STK00                             00000000
+STK01                             00000000
+STK02                             00000000
+STK03                             00000000
+STK04                             00000000
+STK05                             00000000
+STK06                             00000000
+TBRDH                             00000186
+TBRDL                             00000187
+TC0C                              000001C1
+TC0CON                            000001C0
+TC1CON                            000001B0
+TC1PRDL                           000001B1
+TC1PRDTH                          000001B5
+TC2CON                            000001B8
+TC2PRDL                           000001B9
+TC2PRDTH                          000001BD
+TC3CH                             000001CA
+TC3CL                             000001C9
+TC3CON                            000001C8
+TPRE                              000001AD
+VREFCAL                           000001AC
+WDTCON                            000001AF
+_ADATH                            00000000
+_ADATHbits                        00000000
+_ADATL                            00000000
+_ADATLbits                        00000000
+_ADCON0                           00000000
+_ADCON0bits                       00000000
+_ADCON1                           00000000
+_ADCON1bits                       00000000
+_CMPCON0                          00000000
+_CMPCON0bits                      00000000
+_CMPCON1                          00000000
+_CMPCON1bits                      00000000
+_CPUCON                           00000000
+_CPUCONbits                       00000000
+_DACON                            00000000
+_DACONbits                        00000000
+_E2PCON                           00000000
+_E2PCONbits                       00000000
+_E2PDATH                          00000000
+_E2PDATHbits                      00000000
+_E2PDATL                          00000000
+_E2PDATLbits                      00000000
+_EXINTCON                         00000000
+_EXINTCONbits                     00000000
+_I2CADDR                          00000000
+_I2CADDRbits                      00000000
+_IAR                              00000000
+_IARbits                          00000000
+_IHRCCAL                          00000000
+_IHRCCALbits                      00000000
+_INTE0                            00000000
+_INTE0bits                        00000000
+_INTE1                            00000000
+_INTE1bits                        00000000
+_INTF0                            00000000
+_INTF0bits                        00000000
+_INTF1                            00000000
+_INTF1bits                        00000000
+_LEDCON                           00000000
+_LEDCONbits                       00000000
+_LEDDT                            00000000
+_LEDDTbits                        00000000
+_LEDRAM0                          00000000
+_LEDRAM0bits                      00000000
+_LEDRAM1                          00000000
+_LEDRAM1bits                      00000000
+_LEDRAM2                          00000000
+_LEDRAM2bits                      00000000
+_LEDRAM3                          00000000
+_LEDRAM3bits                      00000000
+_LEDRAM4                          00000000
+_LEDRAM4bits                      00000000
+_LEDRAM5                          00000000
+_LEDRAM5bits                      00000000
+_LEDRAM6                          00000000
+_LEDRAM6bits                      00000000
+_LEDRAM7                          00000000
+_LEDRAM7bits                      00000000
+_P5AE                             00000000
+_P5AEbits                         00000000
+_P5CON                            00000000
+_P5CONbits                        00000000
+_P5IWE                            00000000
+_P5IWEbits                        00000000
+_P5PD                             00000000
+_P5PDbits                         00000000
+_P5PH                             00000000
+_P5PHbits                         00000000
+_P6AE                             00000000
+_P6AEbits                         00000000
+_P6CON                            00000000
+_P6CONbits                        00000000
+_P6IWE                            00000000
+_P6IWEbits                        00000000
+_P6PD                             00000000
+_P6PDbits                         00000000
+_P6PH                             00000000
+_P6PHbits                         00000000
+_P7AE                             00000000
+_P7AEbits                         00000000
+_P7CON                            00000000
+_P7CONbits                        00000000
+_P7IWE                            00000000
+_P7IWEbits                        00000000
+_P7PD                             00000000
+_P7PDbits                         00000000
+_P7PH                             00000000
+_P7PHbits                         00000000
+_PCH                              00000000
+_PCHbits                          00000000
+_PCL                              00000000
+_PCLbits                          00000000
+_PORT5                            00000000
+_PORT5bits                        00000000
+_PORT6                            00000000
+_PORT6bits                        00000000
+_PORT7                            00000000
+_PORT7bits                        00000000
+_PWM1DTL                          00000000
+_PWM1DTLbits                      00000000
+_PWM21DTH                         00000000
+_PWM21DTHbits                     00000000
+_PWM2DTL                          00000000
+_PWM2DTLbits                      00000000
+_PWM3DTL                          00000000
+_PWM3DTLbits                      00000000
+_PWM4DTL                          00000000
+_PWM4DTLbits                      00000000
+_PWM54DTH                         00000000
+_PWM54DTHbits                     00000000
+_PWM5DTL                          00000000
+_PWM5DTLbits                      00000000
+_PWM6DTL                          00000000
+_PWM6DTLbits                      00000000
+_PWM7CON                          00000000
+_PWM7CONbits                      00000000
+_PWM7DTL                          00000000
+_PWM7DTLbits                      00000000
+_PWMCON1                          00000000
+_PWMCON1bits                      00000000
+_PWMCON2                          00000000
+_PWMCON2bits                      00000000
+_RSR                              00000000
+_RSRbits                          00000000
+_Reg_SMGBuff                      00000000
+_Reg_SMG_Bai                      00000000
+_Reg_SMG_Ge                       00000000
+_Reg_SMG_Shi                      00000000
+_SCAN_NUM_TAB                     00000000
+_SSIBUF                           00000000
+_SSIBUFbits                       00000000
+_SSICON0                          00000000
+_SSICON0bits                      00000000
+_SSICON1                          00000000
+_SSICON1bits                      00000000
+_SSISR0                           00000000
+_SSISR0bits                       00000000
+_SSISR1                           00000000
+_SSISR1bits                       00000000
+_STATUS                           00000000
+_STATUSbits                       00000000
+_TBRDH                            00000000
+_TBRDHbits                        00000000
+_TBRDL                            00000000
+_TBRDLbits                        00000000
+_TC0C                             00000000
+_TC0CON                           00000000
+_TC0CONbits                       00000000
+_TC0Cbits                         00000000
+_TC1CON                           00000000
+_TC1CONbits                       00000000
+_TC1PRDL                          00000000
+_TC1PRDLbits                      00000000
+_TC1PRDTH                         00000000
+_TC1PRDTHbits                     00000000
+_TC2CON                           00000000
+_TC2CONbits                       00000000
+_TC2PRDL                          00000000
+_TC2PRDLbits                      00000000
+_TC2PRDTH                         00000000
+_TC2PRDTHbits                     00000000
+_TC3CH                            00000000
+_TC3CHbits                        00000000
+_TC3CL                            00000000
+_TC3CLbits                        00000000
+_TC3CON                           00000000
+_TC3CONbits                       00000000
+_TPRE                             00000000
+_TPREbits                         00000000
+_VREFCAL                          00000000
+_VREFCALbits                      00000000
+_WDTCON                           00000000
+_WDTCONbits                       00000000
+__xc8m6600                        00000001
+_file_SMG_display                 00000000
+_file_clrRam                      00000000
+_file_init                        00000000
+_file_led_scan                    00000000
+_flag_mode                        00000000
+_led_BD_init                      00000000
+_led_num                          00000000
+
+
+Errors   :       0
+Warnings :       0 reported,       0 suppressed
+Messages :       0 reported,       0 suppressed
+

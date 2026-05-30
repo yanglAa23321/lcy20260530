@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Project>
+	<Name>XC8M6600-E2</Name>
+	<Path>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001</Path>
+	<Chip>XC8M6600</Chip>
+	<FilterIndex>2</FilterIndex>
+	<Previous_Instruction_Set>1</Previous_Instruction_Set>
+	<FileList>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\XC8M6600_main.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_EEPROM.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_sleep.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_pwm.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_CAP.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_adc.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_WDT.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_UART.c</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_EX.C</File>
+		<File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\file_Timer.c</File>
+	</FileList>
+	<H_FileList>
+		<H_File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\XJ_Define.h</H_File>
+	</H_FileList>
+	<List_FileList>
+		<List_File>E:\CodeX_AI\AI\矽杰微\凌创云\LCY-XJ002-M6600\XC8M6600_LCY001\XC8M6600-E2.lst</List_File>
+	</List_FileList>
+	<Options>
+		<OPTIONVALUE0>FFFF</OPTIONVALUE0>
+		<OPTIONVALUE1>C6B8</OPTIONVALUE1>
+		<OPTIONVALUE2>7CFF</OPTIONVALUE2>
+		<OPTIONVALUE3>F3FF</OPTIONVALUE3>
+		<OPTIONVALUE4>FFAD</OPTIONVALUE4>
+		<OPTIONVALUE5>FFFF</OPTIONVALUE5>
+		<OPTIONVALUE6>FFFC</OPTIONVALUE6>
+		<OPTIONVALUE7>FFFF</OPTIONVALUE7>
+	</Options>
+</Project>

@@ -1,0 +1,1037 @@
+slasm-0.13.6 beta               F:\3、程序包\2、demo编写\GPIO+AD\1-XC8M6600_Demo\XC8M6600_Demo\XC8M6600_Demo-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\obj\FILE_IIC.asm7-29-2025  16:50:22          PAGE  1
+
+
+               00001 ;--------------------------------------------------------
+               00002 ; File Created by SLCC : free open source ANSI-C Compiler
+               00003 ; Version 3.6.0 #May 19 2025 (MSVC)
+               00004 ;--------------------------------------------------------
+               00005 ; SL port for the RISC core
+               00006 ;--------------------------------------------------------
+               00007 ;       .file   "F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C"
+               00008         list    p=XC8M6600
+               00009         radix dec
+               00010         include "XC8M6600.inc"
+               00001         LIST                                                                  
+               00002 ; XC8M6600.INC  Standard Header File, Version 1.00
+               00145         LIST
+               00011 ;--------------------------------------------------------
+               00012 ; external declarations
+               00013 ;--------------------------------------------------------
+               00014         extern  _file_clrRam
+               00015         extern  _file_init
+               00016         extern  _RSRbits
+               00017         extern  _PCHbits
+               00018         extern  _PCLbits
+               00019         extern  _STATUSbits
+               00020         extern  _TBRDHbits
+               00021         extern  _TBRDLbits
+               00022         extern  _CPUCONbits
+               00023         extern  _IHRCCALbits
+               00024         extern  _PORT5bits
+               00025         extern  _PORT6bits
+               00026         extern  _PORT7bits
+               00027         extern  _P5CONbits
+               00028         extern  _P6CONbits
+               00029         extern  _P7CONbits
+               00030         extern  _P5PHbits
+               00031         extern  _P6PHbits
+               00032         extern  _P7PHbits
+               00033         extern  _P5PDbits
+               00034         extern  _P6PDbits
+               00035         extern  _P7PDbits
+               00036         extern  _P5IWEbits
+               00037         extern  _P6IWEbits
+               00038         extern  _P7IWEbits
+               00039         extern  _P5AEbits
+               00040         extern  _P6AEbits
+               00041         extern  _P7AEbits
+               00042         extern  _ADATHbits
+               00043         extern  _ADATLbits
+               00044         extern  _DACONbits
+               00045         extern  _ADCON0bits
+               00046         extern  _ADCON1bits
+               00047         extern  _VREFCALbits
+               00048         extern  _TPREbits
+               00049         extern  _EXINTCONbits
+               00050         extern  _WDTCONbits
+               00051         extern  _TC1CONbits
+               00052         extern  _TC1PRDLbits
+               00053         extern  _PWM1DTLbits
+               00054         extern  _PWM2DTLbits
+               00055         extern  _PWM3DTLbits
+               00056         extern  _TC1PRDTHbits
+               00057         extern  _PWM21DTHbits
+               00058         extern  _PWMCON1bits
+               00059         extern  _TC2CONbits
+               00060         extern  _TC2PRDLbits
+               00061         extern  _PWM4DTLbits
+               00062         extern  _PWM5DTLbits
+               00063         extern  _PWM6DTLbits
+               00064         extern  _TC2PRDTHbits
+               00065         extern  _PWM54DTHbits
+               00066         extern  _PWMCON2bits
+               00067         extern  _TC0CONbits
+               00068         extern  _TC0Cbits
+               00069         extern  _PWM7DTLbits
+               00070         extern  _PWM7CONbits
+               00071         extern  _TC3CONbits
+               00072         extern  _TC3CLbits
+               00073         extern  _TC3CHbits
+               00074         extern  _INTE0bits
+               00075         extern  _INTE1bits
+               00076         extern  _INTF0bits
+               00077         extern  _INTF1bits
+               00078         extern  _E2PCONbits
+               00079         extern  _E2PDATLbits
+               00080         extern  _E2PDATHbits
+               00081         extern  _SSICON0bits
+               00082         extern  _SSICON1bits
+               00083         extern  _I2CADDRbits
+               00084         extern  _SSIBUFbits
+               00085         extern  _SSISR0bits
+               00086         extern  _SSISR1bits
+               00087         extern  _CMPCON0bits
+               00088         extern  _CMPCON1bits
+               00089         extern  _LEDRAM0bits
+               00090         extern  _LEDRAM1bits
+               00091         extern  _LEDRAM2bits
+               00092         extern  _LEDRAM3bits
+               00093         extern  _LEDRAM4bits
+               00094         extern  _LEDRAM5bits
+               00095         extern  _LEDRAM6bits
+               00096         extern  _LEDRAM7bits
+               00097         extern  _LEDCONbits
+               00098         extern  _LEDDTbits
+               00099         extern  _IARbits
+               00100         extern  _flag_mode
+               00101         extern  _RSR
+               00102         extern  _PCH
+               00103         extern  _PCL
+               00104         extern  _STATUS
+               00105         extern  _TBRDH
+               00106         extern  _TBRDL
+               00107         extern  _CPUCON
+               00108         extern  _IHRCCAL
+               00109         extern  _PORT5
+               00110         extern  _PORT6
+               00111         extern  _PORT7
+               00112         extern  _P5CON
+               00113         extern  _P6CON
+               00114         extern  _P7CON
+               00115         extern  _P5PH
+               00116         extern  _P6PH
+               00117         extern  _P7PH
+               00118         extern  _P5PD
+               00119         extern  _P6PD
+               00120         extern  _P7PD
+               00121         extern  _P5IWE
+               00122         extern  _P6IWE
+               00123         extern  _P7IWE
+               00124         extern  _P5AE
+               00125         extern  _P6AE
+               00126         extern  _P7AE
+               00127         extern  _ADATH
+               00128         extern  _ADATL
+               00129         extern  _DACON
+               00130         extern  _ADCON0
+               00131         extern  _ADCON1
+               00132         extern  _VREFCAL
+               00133         extern  _TPRE
+               00134         extern  _EXINTCON
+               00135         extern  _WDTCON
+               00136         extern  _TC1CON
+               00137         extern  _TC1PRDL
+               00138         extern  _PWM1DTL
+               00139         extern  _PWM2DTL
+               00140         extern  _PWM3DTL
+               00141         extern  _TC1PRDTH
+               00142         extern  _PWM21DTH
+               00143         extern  _PWMCON1
+               00144         extern  _TC2CON
+               00145         extern  _TC2PRDL
+               00146         extern  _PWM4DTL
+               00147         extern  _PWM5DTL
+               00148         extern  _PWM6DTL
+               00149         extern  _TC2PRDTH
+               00150         extern  _PWM54DTH
+               00151         extern  _PWMCON2
+               00152         extern  _TC0CON
+               00153         extern  _TC0C
+               00154         extern  _PWM7DTL
+               00155         extern  _PWM7CON
+               00156         extern  _TC3CON
+               00157         extern  _TC3CL
+               00158         extern  _TC3CH
+               00159         extern  _INTE0
+               00160         extern  _INTE1
+               00161         extern  _INTF0
+               00162         extern  _INTF1
+               00163         extern  _E2PCON
+               00164         extern  _E2PDATL
+               00165         extern  _E2PDATH
+               00166         extern  _SSICON0
+               00167         extern  _SSICON1
+               00168         extern  _I2CADDR
+               00169         extern  _SSIBUF
+               00170         extern  _SSISR0
+               00171         extern  _SSISR1
+               00172         extern  _CMPCON0
+               00173         extern  _CMPCON1
+               00174         extern  _LEDRAM0
+               00175         extern  _LEDRAM1
+               00176         extern  _LEDRAM2
+               00177         extern  _LEDRAM3
+               00178         extern  _LEDRAM4
+               00179         extern  _LEDRAM5
+               00180         extern  _LEDRAM6
+               00181         extern  _LEDRAM7
+               00182         extern  _LEDCON
+               00183         extern  _LEDDT
+               00184         extern  _IAR
+               00185 
+               00186         extern STK06
+               00187         extern STK05
+               00188         extern STK04
+               00189         extern STK03
+               00190         extern STK02
+               00191         extern STK01
+               00192         extern STK00
+               00193 ;--------------------------------------------------------
+               00194 ; global declarations
+               00195 ;--------------------------------------------------------
+               00196         global  _DelayMs
+               00197         global  _delayUs
+               00198         global  _IIC_Slave_writeword
+               00199         global  _IIC_Slave_readword
+               00200         global  _I2C_Init
+               00201         global  _RX_DAT1
+               00202         global  _RX_DAT2
+               00203         global  _RX_DAT3
+               00204         global  _reg_RW_Add
+               00205 
+               00206 ;--------------------------------------------------------
+               00207 ; global definitions
+               00208 ;--------------------------------------------------------
+               00209 UD_FILE_IIC_0   udata
+               00210 _RX_DAT1        res     1
+               00211 
+               00212 UD_FILE_IIC_1   udata
+               00213 _RX_DAT2        res     1
+               00214 
+               00215 UD_FILE_IIC_2   udata
+               00216 _RX_DAT3        res     1
+               00217 
+               00218 UD_FILE_IIC_3   udata
+               00219 _reg_RW_Add     res     1
+               00220 
+               00221 ;--------------------------------------------------------
+               00222 ; absolute symbol definitions
+               00223 ;--------------------------------------------------------
+               00224 ;--------------------------------------------------------
+               00225 ; compiler-defined variables
+               00226 ;--------------------------------------------------------
+               00227 UDL_FILE_IIC_0  udata
+               00228 r0x1009 res     1
+               00229 r0x100A res     1
+               00230 r0x100B res     1
+               00231 r0x1004 res     1
+               00232 r0x1005 res     1
+               00233 r0x1006 res     1
+               00234 r0x1007 res     1
+               00235 r0x1008 res     1
+               00236 ;--------------------------------------------------------
+               00237 ; initialized data
+               00238 ;--------------------------------------------------------
+               00239 
+               00240 ;@Allocation info for local variables in function 'I2C_Init'
+               00241 ;@I2C_Init file_clrRam               Allocated to registers ;size:2
+               00242 ;@I2C_Init file_init                 Allocated to registers ;size:2
+               00243 ;@I2C_Init IIC_Slave_readword        Allocated to registers ;size:2
+               00244 ;@I2C_Init IIC_Slave_writeword       Allocated to registers ;size:2
+               00245 ;@I2C_Init delayUs                   Allocated to registers ;size:2
+               00246 ;@I2C_Init DelayMs                   Allocated to registers ;size:2
+               00247 ;@I2C_Init RSRbits                   Allocated to registers ;size:1
+               00248 ;@I2C_Init PCHbits                   Allocated to registers ;size:1
+               00249 ;@I2C_Init PCLbits                   Allocated to registers ;size:1
+               00250 ;@I2C_Init STATUSbits                Allocated to registers ;size:1
+               00251 ;@I2C_Init TBRDHbits                 Allocated to registers ;size:1
+               00252 ;@I2C_Init TBRDLbits                 Allocated to registers ;size:1
+               00253 ;@I2C_Init CPUCONbits                Allocated to registers ;size:1
+               00254 ;@I2C_Init IHRCCALbits               Allocated to registers ;size:1
+               00255 ;@I2C_Init PORT5bits                 Allocated to registers ;size:1
+               00256 ;@I2C_Init PORT6bits                 Allocated to registers ;size:1
+               00257 ;@I2C_Init PORT7bits                 Allocated to registers ;size:1
+               00258 ;@I2C_Init P5CONbits                 Allocated to registers ;size:1
+               00259 ;@I2C_Init P6CONbits                 Allocated to registers ;size:1
+               00260 ;@I2C_Init P7CONbits                 Allocated to registers ;size:1
+               00261 ;@I2C_Init P5PHbits                  Allocated to registers ;size:1
+               00262 ;@I2C_Init P6PHbits                  Allocated to registers ;size:1
+               00263 ;@I2C_Init P7PHbits                  Allocated to registers ;size:1
+               00264 ;@I2C_Init P5PDbits                  Allocated to registers ;size:1
+               00265 ;@I2C_Init P6PDbits                  Allocated to registers ;size:1
+               00266 ;@I2C_Init P7PDbits                  Allocated to registers ;size:1
+               00267 ;@I2C_Init P5IWEbits                 Allocated to registers ;size:1
+               00268 ;@I2C_Init P6IWEbits                 Allocated to registers ;size:1
+               00269 ;@I2C_Init P7IWEbits                 Allocated to registers ;size:1
+               00270 ;@I2C_Init P5AEbits                  Allocated to registers ;size:1
+               00271 ;@I2C_Init P6AEbits                  Allocated to registers ;size:1
+               00272 ;@I2C_Init P7AEbits                  Allocated to registers ;size:1
+               00273 ;@I2C_Init ADATHbits                 Allocated to registers ;size:1
+               00274 ;@I2C_Init ADATLbits                 Allocated to registers ;size:1
+               00275 ;@I2C_Init DACONbits                 Allocated to registers ;size:1
+               00276 ;@I2C_Init ADCON0bits                Allocated to registers ;size:1
+               00277 ;@I2C_Init ADCON1bits                Allocated to registers ;size:1
+               00278 ;@I2C_Init VREFCALbits               Allocated to registers ;size:1
+               00279 ;@I2C_Init TPREbits                  Allocated to registers ;size:1
+               00280 ;@I2C_Init EXINTCONbits              Allocated to registers ;size:1
+               00281 ;@I2C_Init WDTCONbits                Allocated to registers ;size:1
+               00282 ;@I2C_Init TC1CONbits                Allocated to registers ;size:1
+               00283 ;@I2C_Init TC1PRDLbits               Allocated to registers ;size:1
+               00284 ;@I2C_Init PWM1DTLbits               Allocated to registers ;size:1
+               00285 ;@I2C_Init PWM2DTLbits               Allocated to registers ;size:1
+               00286 ;@I2C_Init PWM3DTLbits               Allocated to registers ;size:1
+               00287 ;@I2C_Init TC1PRDTHbits              Allocated to registers ;size:1
+               00288 ;@I2C_Init PWM21DTHbits              Allocated to registers ;size:1
+               00289 ;@I2C_Init PWMCON1bits               Allocated to registers ;size:1
+               00290 ;@I2C_Init TC2CONbits                Allocated to registers ;size:1
+               00291 ;@I2C_Init TC2PRDLbits               Allocated to registers ;size:1
+               00292 ;@I2C_Init PWM4DTLbits               Allocated to registers ;size:1
+               00293 ;@I2C_Init PWM5DTLbits               Allocated to registers ;size:1
+               00294 ;@I2C_Init PWM6DTLbits               Allocated to registers ;size:1
+               00295 ;@I2C_Init TC2PRDTHbits              Allocated to registers ;size:1
+               00296 ;@I2C_Init PWM54DTHbits              Allocated to registers ;size:1
+               00297 ;@I2C_Init PWMCON2bits               Allocated to registers ;size:1
+               00298 ;@I2C_Init TC0CONbits                Allocated to registers ;size:1
+               00299 ;@I2C_Init TC0Cbits                  Allocated to registers ;size:1
+               00300 ;@I2C_Init PWM7DTLbits               Allocated to registers ;size:1
+               00301 ;@I2C_Init PWM7CONbits               Allocated to registers ;size:1
+               00302 ;@I2C_Init TC3CONbits                Allocated to registers ;size:1
+               00303 ;@I2C_Init TC3CLbits                 Allocated to registers ;size:1
+               00304 ;@I2C_Init TC3CHbits                 Allocated to registers ;size:1
+               00305 ;@I2C_Init INTE0bits                 Allocated to registers ;size:1
+               00306 ;@I2C_Init INTE1bits                 Allocated to registers ;size:1
+               00307 ;@I2C_Init INTF0bits                 Allocated to registers ;size:1
+               00308 ;@I2C_Init INTF1bits                 Allocated to registers ;size:1
+               00309 ;@I2C_Init E2PCONbits                Allocated to registers ;size:1
+               00310 ;@I2C_Init E2PDATLbits               Allocated to registers ;size:1
+               00311 ;@I2C_Init E2PDATHbits               Allocated to registers ;size:1
+               00312 ;@I2C_Init SSICON0bits               Allocated to registers ;size:1
+               00313 ;@I2C_Init SSICON1bits               Allocated to registers ;size:1
+               00314 ;@I2C_Init I2CADDRbits               Allocated to registers ;size:1
+               00315 ;@I2C_Init SSIBUFbits                Allocated to registers ;size:1
+               00316 ;@I2C_Init SSISR0bits                Allocated to registers ;size:1
+               00317 ;@I2C_Init SSISR1bits                Allocated to registers ;size:1
+               00318 ;@I2C_Init CMPCON0bits               Allocated to registers ;size:1
+               00319 ;@I2C_Init CMPCON1bits               Allocated to registers ;size:1
+               00320 ;@I2C_Init LEDRAM0bits               Allocated to registers ;size:1
+               00321 ;@I2C_Init LEDRAM1bits               Allocated to registers ;size:1
+               00322 ;@I2C_Init LEDRAM2bits               Allocated to registers ;size:1
+               00323 ;@I2C_Init LEDRAM3bits               Allocated to registers ;size:1
+               00324 ;@I2C_Init LEDRAM4bits               Allocated to registers ;size:1
+               00325 ;@I2C_Init LEDRAM5bits               Allocated to registers ;size:1
+               00326 ;@I2C_Init LEDRAM6bits               Allocated to registers ;size:1
+               00327 ;@I2C_Init LEDRAM7bits               Allocated to registers ;size:1
+               00328 ;@I2C_Init LEDCONbits                Allocated to registers ;size:1
+               00329 ;@I2C_Init LEDDTbits                 Allocated to registers ;size:1
+               00330 ;@I2C_Init IARbits                   Allocated to registers ;size:1
+               00331 ;@I2C_Init flag_mode                 Allocated to registers ;size:1
+               00332 ;@I2C_Init RX_DAT1                   Allocated to registers ;size:1
+               00333 ;@I2C_Init RX_DAT2                   Allocated to registers ;size:1
+               00334 ;@I2C_Init RX_DAT3                   Allocated to registers ;size:1
+               00335 ;@I2C_Init reg_RW_Add                Allocated to registers ;size:1
+               00336 ;@I2C_Init RSR                       Allocated to registers ;size:1
+               00337 ;@I2C_Init PCH                       Allocated to registers ;size:1
+               00338 ;@I2C_Init PCL                       Allocated to registers ;size:1
+               00339 ;@I2C_Init STATUS                    Allocated to registers ;size:1
+               00340 ;@I2C_Init TBRDH                     Allocated to registers ;size:1
+               00341 ;@I2C_Init TBRDL                     Allocated to registers ;size:1
+               00342 ;@I2C_Init CPUCON                    Allocated to registers ;size:1
+               00343 ;@I2C_Init IHRCCAL                   Allocated to registers ;size:1
+               00344 ;@I2C_Init PORT5                     Allocated to registers ;size:1
+               00345 ;@I2C_Init PORT6                     Allocated to registers ;size:1
+               00346 ;@I2C_Init PORT7                     Allocated to registers ;size:1
+               00347 ;@I2C_Init P5CON                     Allocated to registers ;size:1
+               00348 ;@I2C_Init P6CON                     Allocated to registers ;size:1
+               00349 ;@I2C_Init P7CON                     Allocated to registers ;size:1
+               00350 ;@I2C_Init P5PH                      Allocated to registers ;size:1
+               00351 ;@I2C_Init P6PH                      Allocated to registers ;size:1
+               00352 ;@I2C_Init P7PH                      Allocated to registers ;size:1
+               00353 ;@I2C_Init P5PD                      Allocated to registers ;size:1
+               00354 ;@I2C_Init P6PD                      Allocated to registers ;size:1
+               00355 ;@I2C_Init P7PD                      Allocated to registers ;size:1
+               00356 ;@I2C_Init P5IWE                     Allocated to registers ;size:1
+               00357 ;@I2C_Init P6IWE                     Allocated to registers ;size:1
+               00358 ;@I2C_Init P7IWE                     Allocated to registers ;size:1
+               00359 ;@I2C_Init P5AE                      Allocated to registers ;size:1
+               00360 ;@I2C_Init P6AE                      Allocated to registers ;size:1
+               00361 ;@I2C_Init P7AE                      Allocated to registers ;size:1
+               00362 ;@I2C_Init ADATH                     Allocated to registers ;size:1
+               00363 ;@I2C_Init ADATL                     Allocated to registers ;size:1
+               00364 ;@I2C_Init DACON                     Allocated to registers ;size:1
+               00365 ;@I2C_Init ADCON0                    Allocated to registers ;size:1
+               00366 ;@I2C_Init ADCON1                    Allocated to registers ;size:1
+               00367 ;@I2C_Init VREFCAL                   Allocated to registers ;size:1
+               00368 ;@I2C_Init TPRE                      Allocated to registers ;size:1
+               00369 ;@I2C_Init EXINTCON                  Allocated to registers ;size:1
+               00370 ;@I2C_Init WDTCON                    Allocated to registers ;size:1
+               00371 ;@I2C_Init TC1CON                    Allocated to registers ;size:1
+               00372 ;@I2C_Init TC1PRDL                   Allocated to registers ;size:1
+               00373 ;@I2C_Init PWM1DTL                   Allocated to registers ;size:1
+               00374 ;@I2C_Init PWM2DTL                   Allocated to registers ;size:1
+               00375 ;@I2C_Init PWM3DTL                   Allocated to registers ;size:1
+               00376 ;@I2C_Init TC1PRDTH                  Allocated to registers ;size:1
+               00377 ;@I2C_Init PWM21DTH                  Allocated to registers ;size:1
+               00378 ;@I2C_Init PWMCON1                   Allocated to registers ;size:1
+               00379 ;@I2C_Init TC2CON                    Allocated to registers ;size:1
+               00380 ;@I2C_Init TC2PRDL                   Allocated to registers ;size:1
+               00381 ;@I2C_Init PWM4DTL                   Allocated to registers ;size:1
+               00382 ;@I2C_Init PWM5DTL                   Allocated to registers ;size:1
+               00383 ;@I2C_Init PWM6DTL                   Allocated to registers ;size:1
+               00384 ;@I2C_Init TC2PRDTH                  Allocated to registers ;size:1
+               00385 ;@I2C_Init PWM54DTH                  Allocated to registers ;size:1
+               00386 ;@I2C_Init PWMCON2                   Allocated to registers ;size:1
+               00387 ;@I2C_Init TC0CON                    Allocated to registers ;size:1
+               00388 ;@I2C_Init TC0C                      Allocated to registers ;size:1
+               00389 ;@I2C_Init PWM7DTL                   Allocated to registers ;size:1
+               00390 ;@I2C_Init PWM7CON                   Allocated to registers ;size:1
+               00391 ;@I2C_Init TC3CON                    Allocated to registers ;size:1
+               00392 ;@I2C_Init TC3CL                     Allocated to registers ;size:1
+               00393 ;@I2C_Init TC3CH                     Allocated to registers ;size:1
+               00394 ;@I2C_Init INTE0                     Allocated to registers ;size:1
+               00395 ;@I2C_Init INTE1                     Allocated to registers ;size:1
+               00396 ;@I2C_Init INTF0                     Allocated to registers ;size:1
+               00397 ;@I2C_Init INTF1                     Allocated to registers ;size:1
+               00398 ;@I2C_Init E2PCON                    Allocated to registers ;size:1
+               00399 ;@I2C_Init E2PDATL                   Allocated to registers ;size:1
+               00400 ;@I2C_Init E2PDATH                   Allocated to registers ;size:1
+               00401 ;@I2C_Init SSICON0                   Allocated to registers ;size:1
+               00402 ;@I2C_Init SSICON1                   Allocated to registers ;size:1
+               00403 ;@I2C_Init I2CADDR                   Allocated to registers ;size:1
+               00404 ;@I2C_Init SSIBUF                    Allocated to registers ;size:1
+               00405 ;@I2C_Init SSISR0                    Allocated to registers ;size:1
+               00406 ;@I2C_Init SSISR1                    Allocated to registers ;size:1
+               00407 ;@I2C_Init CMPCON0                   Allocated to registers ;size:1
+               00408 ;@I2C_Init CMPCON1                   Allocated to registers ;size:1
+               00409 ;@I2C_Init LEDRAM0                   Allocated to registers ;size:1
+               00410 ;@I2C_Init LEDRAM1                   Allocated to registers ;size:1
+               00411 ;@I2C_Init LEDRAM2                   Allocated to registers ;size:1
+               00412 ;@I2C_Init LEDRAM3                   Allocated to registers ;size:1
+               00413 ;@I2C_Init LEDRAM4                   Allocated to registers ;size:1
+               00414 ;@I2C_Init LEDRAM5                   Allocated to registers ;size:1
+               00415 ;@I2C_Init LEDRAM6                   Allocated to registers ;size:1
+               00416 ;@I2C_Init LEDRAM7                   Allocated to registers ;size:1
+               00417 ;@I2C_Init LEDCON                    Allocated to registers ;size:1
+               00418 ;@I2C_Init LEDDT                     Allocated to registers ;size:1
+               00419 ;@I2C_Init IAR                       Allocated to registers ;size:1
+               00420 ;@end Allocation info for local variables in function 'I2C_Init';
+               00421 ;@Allocation info for local variables in function 'IIC_Slave_writeword'
+               00422 ;@IIC_Slave_writeword Tx_Dat3                   Allocated to registers r0x100B ;size:1
+               00423 ;@IIC_Slave_writeword Tx_Dat2                   Allocated to registers r0x100A ;size:1
+               00424 ;@IIC_Slave_writeword Tx_Dat1                   Allocated to registers r0x1009 ;size:1
+               00425 ;@end Allocation info for local variables in function 'IIC_Slave_writeword';
+               00426 ;@Allocation info for local variables in function 'delayUs'
+               00427 ;@delayUs Time                      Allocated to registers r0x1004 ;size:1
+               00428 ;@delayUs a                         Allocated to registers r0x1005 ;size:1
+               00429 ;@end Allocation info for local variables in function 'delayUs';
+               00430 ;@Allocation info for local variables in function 'DelayMs'
+               00431 ;@DelayMs Time                      Allocated to registers r0x1006 ;size:1
+               00432 ;@DelayMs a                         Allocated to registers r0x1007 ;size:1
+               00433 ;@DelayMs b                         Allocated to registers r0x1008 ;size:1
+               00434 ;@end Allocation info for local variables in function 'DelayMs';
+               00435 
+               00436 ;--------------------------------------------------------
+               00437 ; overlayable items in internal ram 
+               00438 ;--------------------------------------------------------
+               00439 ;       udata_ovr
+               00440 ;--------------------------------------------------------
+               00441 ; code
+               00442 ;--------------------------------------------------------
+               00443 code_FILE_IIC   code
+               00444 ;***
+               00445 ;  pBlock Stats: dbName = C
+               00446 ;***
+               00447 ;has an exit
+               00448 ;functions called:
+               00449 ;   _delayUs
+               00450 ;   _delayUs
+               00451 ;3 compiler assigned registers:
+               00452 ;   r0x1006
+               00453 ;   r0x1007
+               00454 ;   r0x1008
+               00455 ;; Starting pCode block
+               00456 S_FILE_IIC__DelayMs     code
+0000           00457 _DelayMs:       ;Function start
+               00458 ; 2 exit points
+               00459 ;       .line   120; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        void DelayMs(unsigned char Time)
+0000 0200      00460         MOV     r0x1006,A
+               00461 ;       .line   123; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(a=0;a<Time;a++)
+0001 0600      00462         CLR     r0x1007
+0002           00463 _00154_DS_:
+0002 2000      00464         MOV     A,r0x1006
+0003 0800      00465         SUB     A,r0x1007
+0004 6183      00466         JBTC    STATUS,0
+0005 A000      00467         JMP     _00156_DS_
+               00468 ;       .line   125; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(b=0;b<100;b++)
+0006 0600      00469         CLR     r0x1008
+0007           00470 _00151_DS_:
+               00471 ;       .line   127; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        delayUs(50); 
+0007 C032      00472         MOV     A,@0x32
+0008 8000      00473         CALL    _delayUs
+               00474 ;       .line   125; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(b=0;b<100;b++)
+0009 2A00      00475         INC     r0x1008
+000A C064      00476         MOV     A,@0x64
+000B 0800      00477         SUB     A,r0x1008
+000C 7183      00478         JBTS    STATUS,0
+000D A000      00479         JMP     _00151_DS_
+               00480 ;       .line   123; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(a=0;a<Time;a++)
+000E 2A00      00481         INC     r0x1007
+000F A000      00482         JMP     _00154_DS_
+               00483 ;       .line   130; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        }
+0010           00484 _00156_DS_:
+0010 0082      00485         RET     
+               00486 ; exit point of _DelayMs
+               00487 
+               00488 ;***
+               00489 ;  pBlock Stats: dbName = C
+               00490 ;***
+               00491 ;has an exit
+               00492 ;2 compiler assigned registers:
+               00493 ;   r0x1004
+               00494 ;   r0x1005
+               00495 ;; Starting pCode block
+               00496 S_FILE_IIC__delayUs     code
+0000           00497 _delayUs:       ;Function start
+               00498 ; 2 exit points
+               00499 ;       .line   111; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        void delayUs(unsigned char Time)
+0000 0200      00500         MOV     r0x1004,A
+               00501 ;       .line   114; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(a=0;a<Time;a++)
+0001 0600      00502         CLR     r0x1005
+0002           00503 _00142_DS_:
+0002 2000      00504         MOV     A,r0x1004
+0003 0800      00505         SUB     A,r0x1005
+0004 6183      00506         JBTC    STATUS,0
+0005 A000      00507         JMP     _00144_DS_
+               00508 ;       .line   116; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        NOP();
+0006 0000      00509         nop     
+               00510 ;       .line   114; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        for(a=0;a<Time;a++)
+0007 2A00      00511         INC     r0x1005
+0008 A000      00512         JMP     _00142_DS_
+               00513 ;       .line   118; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        }
+0009           00514 _00144_DS_:
+0009 0082      00515         RET     
+               00516 ; exit point of _delayUs
+               00517 
+               00518 ;***
+               00519 ;  pBlock Stats: dbName = C
+               00520 ;***
+               00521 ;has an exit
+               00522 ;functions called:
+               00523 ;   _delayUs
+               00524 ;   _delayUs
+               00525 ;   _delayUs
+               00526 ;   _delayUs
+               00527 ;   _delayUs
+               00528 ;   _delayUs
+               00529 ;   _delayUs
+               00530 ;   _delayUs
+               00531 ;5 compiler assigned registers:
+               00532 ;   r0x1009
+               00533 ;   STK00
+               00534 ;   r0x100A
+               00535 ;   STK01
+               00536 ;   r0x100B
+               00537 ;; Starting pCode block
+               00538 S_FILE_IIC__IIC_Slave_writeword code
+0000           00539 _IIC_Slave_writeword:   ;Function start
+               00540 ; 2 exit points
+               00541 ;       .line   78; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C void IIC_Slave_writeword(unsigned char Tx_Dat1,unsigned char Tx_Dat2,unsigned char Tx_Dat3)
+0000 0200      00542         MOV     r0x1009,A
+0001 2000      00543         MOV     A,STK00
+0002 0200      00544         MOV     r0x100A,A
+0003 2000      00545         MOV     A,STK01
+0004 0200      00546         MOV     r0x100B,A
+               00547 ;       .line   80; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+0005 5200      00548         BTS     _SSICON1bits,1
+               00549 ;       .line   81; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+0006 5000      00550         BTS     _PORT7bits,0
+0007           00551 _00126_DS_:
+               00552 ;       .line   82; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!TREQ);                   //ACK 等待读指令后应答
+0007 7200      00553         JBTS    _SSISR1bits,1
+0008 A000      00554         JMP     _00126_DS_
+               00555 ;       .line   83; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+0009 4000      00556         BTC     _PORT7bits,0
+               00557 ;       .line   84; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C delayUs(2);                             //延时一个主机ACK时间，即一个时钟周期
+000A C002      00558         MOV     A,@0x02
+000B 8000      00559         CALL    _delayUs
+               00560 ;       .line   86; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSIBUF = Tx_Dat1;               //写数据        
+000C 2000      00561         MOV     A,r0x1009
+000D 0200      00562         MOV     _SSIBUF,A
+               00563 ;       .line   87; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;            
+000E 5000      00564         BTS     _PORT7bits,0
+000F           00565 _00129_DS_:
+               00566 ;       .line   88; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!TREQ);                   //从机发完，接到主机ACK后置一，写SSIBUF清零
+000F 7200      00567         JBTS    _SSISR1bits,1
+0010 A000      00568         JMP     _00129_DS_
+               00569 ;       .line   89; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+0011 4000      00570         BTC     _PORT7bits,0
+               00571 ;       .line   90; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C delayUs(2);                             //延时一个主机ACK时间，即一个时钟周期
+0012 C002      00572         MOV     A,@0x02
+0013 8000      00573         CALL    _delayUs
+               00574 ;       .line   92; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSIBUF = Tx_Dat2;               //写数据        
+0014 2000      00575         MOV     A,r0x100A
+0015 0200      00576         MOV     _SSIBUF,A
+               00577 ;       .line   93; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;            
+0016 5000      00578         BTS     _PORT7bits,0
+0017           00579 _00132_DS_:
+               00580 ;       .line   94; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!TREQ);                   //
+0017 7200      00581         JBTS    _SSISR1bits,1
+0018 A000      00582         JMP     _00132_DS_
+               00583 ;       .line   95; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;    
+0019 4000      00584         BTC     _PORT7bits,0
+               00585 ;       .line   96; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C delayUs(2);     
+001A C002      00586         MOV     A,@0x02
+001B 8000      00587         CALL    _delayUs
+               00588 ;       .line   98; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSIBUF = Tx_Dat3;               //写数据        
+001C 2000      00589         MOV     A,r0x100B
+001D 0200      00590         MOV     _SSIBUF,A
+               00591 ;       .line   99; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;            
+001E 5000      00592         BTS     _PORT7bits,0
+001F           00593 _00135_DS_:
+               00594 ;       .line   100; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        while(!TREQ);                   //
+001F 7200      00595         JBTS    _SSISR1bits,1
+0020 A000      00596         JMP     _00135_DS_
+               00597 ;       .line   101; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        PORT7_0 = 0;
+0021 4000      00598         BTC     _PORT7bits,0
+               00599 ;       .line   102; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        delayUs(2);
+0022 C002      00600         MOV     A,@0x02
+0023 8000      00601         CALL    _delayUs
+               00602 ;       .line   104; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        SSIBUF = 0;
+0024 0600      00603         CLR     _SSIBUF
+               00604 ;       .line   105; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        SSISR1 = 0;     
+0025 0600      00605         CLR     _SSISR1
+               00606 ;       .line   106; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C        }
+0026 0082      00607         RET     
+               00608 ; exit point of _IIC_Slave_writeword
+               00609 
+               00610 ;***
+               00611 ;  pBlock Stats: dbName = C
+               00612 ;***
+               00613 ;has an exit
+               00614 ;; Starting pCode block
+               00615 S_FILE_IIC__IIC_Slave_readword  code
+0000           00616 _IIC_Slave_readword:    ;Function start
+               00617 ; 2 exit points
+               00618 ;       .line   37; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+0000 5000      00619         BTS     _PORT7bits,0
+0001           00620 _00109_DS_:
+               00621 ;       .line   38; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!RREQ);                   //A0 判断作为发送器已被寻址
+0001 7000      00622         JBTS    _SSISR1bits,0
+0002 A000      00623         JMP     _00109_DS_
+               00624 ;       .line   39; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RREQ = 0;
+0003 4000      00625         BTC     _SSISR1bits,0
+               00626 ;       .line   40; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+0004 5200      00627         BTS     _SSICON1bits,1
+               00628 ;       .line   41; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+0005 4000      00629         BTC     _PORT7bits,0
+               00630 ;       .line   43; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+0006 5000      00631         BTS     _PORT7bits,0
+0007           00632 _00112_DS_:
+               00633 ;       .line   44; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!RREQ);                   //读寄存器地址（数据）
+0007 7000      00634         JBTS    _SSISR1bits,0
+0008 A000      00635         JMP     _00112_DS_
+               00636 ;       .line   45; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RREQ = 0;
+0009 4000      00637         BTC     _SSISR1bits,0
+               00638 ;       .line   46; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+000A 5200      00639         BTS     _SSICON1bits,1
+               00640 ;       .line   47; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C reg_RW_Add = SSIBUF;
+000B 2000      00641         MOV     A,_SSIBUF
+000C 0200      00642         MOV     _reg_RW_Add,A
+               00643 ;       .line   48; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+000D 4000      00644         BTC     _PORT7bits,0
+               00645 ;       .line   50; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+000E 5000      00646         BTS     _PORT7bits,0
+000F           00647 _00115_DS_:
+               00648 ;       .line   51; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!RREQ);                   //读数据
+000F 7000      00649         JBTS    _SSISR1bits,0
+0010 A000      00650         JMP     _00115_DS_
+               00651 ;       .line   52; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RREQ = 0;
+0011 4000      00652         BTC     _SSISR1bits,0
+               00653 ;       .line   53; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+0012 5200      00654         BTS     _SSICON1bits,1
+               00655 ;       .line   54; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RX_DAT1 = SSIBUF;
+0013 2000      00656         MOV     A,_SSIBUF
+0014 0200      00657         MOV     _RX_DAT1,A
+               00658 ;       .line   55; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+0015 4000      00659         BTC     _PORT7bits,0
+               00660 ;       .line   57; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+0016 5000      00661         BTS     _PORT7bits,0
+0017           00662 _00118_DS_:
+               00663 ;       .line   58; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!RREQ);                   //读数据
+0017 7000      00664         JBTS    _SSISR1bits,0
+0018 A000      00665         JMP     _00118_DS_
+               00666 ;       .line   59; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RREQ = 0;
+0019 4000      00667         BTC     _SSISR1bits,0
+               00668 ;       .line   60; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+001A 5200      00669         BTS     _SSICON1bits,1
+               00670 ;       .line   61; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RX_DAT2 = SSIBUF;
+001B 2000      00671         MOV     A,_SSIBUF
+001C 0200      00672         MOV     _RX_DAT2,A
+               00673 ;       .line   62; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+001D 4000      00674         BTC     _PORT7bits,0
+               00675 ;       .line   64; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 1;
+001E 5000      00676         BTS     _PORT7bits,0
+001F           00677 _00121_DS_:
+               00678 ;       .line   65; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C while(!RREQ);                   //读数据
+001F 7000      00679         JBTS    _SSISR1bits,0
+0020 A000      00680         JMP     _00121_DS_
+               00681 ;       .line   66; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RREQ = 0;
+0021 4000      00682         BTC     _SSISR1bits,0
+               00683 ;       .line   67; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C AA = 1;
+0022 5200      00684         BTS     _SSICON1bits,1
+               00685 ;       .line   68; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C RX_DAT3 = SSIBUF;
+0023 2000      00686         MOV     A,_SSIBUF
+0024 0200      00687         MOV     _RX_DAT3,A
+               00688 ;       .line   69; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C PORT7_0 = 0;
+0025 4000      00689         BTC     _PORT7bits,0
+               00690 ;       .line   71; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSIBUF = 0;
+0026 0600      00691         CLR     _SSIBUF
+               00692 ;       .line   72; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSISR1 = 0;     
+0027 0600      00693         CLR     _SSISR1
+               00694 ;       .line   73; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C }
+0028 0082      00695         RET     
+               00696 ; exit point of _IIC_Slave_readword
+               00697 
+               00698 ;***
+               00699 ;  pBlock Stats: dbName = C
+               00700 ;***
+               00701 ;has an exit
+               00702 ;; Starting pCode block
+               00703 S_FILE_IIC__I2C_Init    code
+0000           00704 _I2C_Init:      ;Function start
+               00705 ; 2 exit points
+               00706 ;       .line   14; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSICON0 = 0xce;                 //bit7:SSIEN-三合一模块使能
+0000 C0CE      00707         MOV     A,@0xce
+0001 0200      00708         MOV     _SSICON0,A
+               00709 ;       .line   18; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSICON1 = 0x0c;                 //bit7:RUN-发送开始（UART自动）
+0002 C00C      00710         MOV     A,@0x0c
+0003 0200      00711         MOV     _SSICON1,A
+               00712 ;       .line   28; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C I2CADDR = 0xa0;         //配置从机地址
+0004 C0A0      00713         MOV     A,@0xa0
+0005 0200      00714         MOV     _I2CADDR,A
+               00715 ;       .line   29; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSISR0 = 0x00;                  //
+0006 0600      00716         CLR     _SSISR0
+               00717 ;       .line   30; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C SSISR1 = 0x00;                  //      
+0007 0600      00718         CLR     _SSISR1
+               00719 ;       .line   31; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\14_XC8M6600_IIC\XC8M6600_IIC_从机\FILE_IIC.C }
+0008 0082      00720         RET     
+               00721 ; exit point of _I2C_Init
+               00722 
+               00723 
+               00724 ;       code size estimation:
+               00725 ;         115+    0 =   115 instructions (  230 byte)
+               00726 
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADATH                             000001A3
+ADATL                             000001A4
+ADCON0                            000001A6
+ADCON1                            000001A7
+CMPCON0                           000001EA
+CMPCON1                           000001EB
+CPUCON                            00000188
+DACON                             000001A5
+E2PCON                            000001E0
+E2PDATH                           000001E2
+E2PDATL                           000001E1
+EXINTCON                          000001AE
+I2CADDR                           000001E5
+IAR                               000001FF
+IHRCCAL                           00000189
+INTE0                             000001D6
+INTE1                             000001D7
+INTF0                             000001DA
+INTF1                             000001DB
+LEDCON                            000001F8
+LEDDT                             000001F9
+LEDRAM0                           000001F0
+LEDRAM1                           000001F1
+LEDRAM2                           000001F2
+LEDRAM3                           000001F3
+LEDRAM4                           000001F4
+LEDRAM5                           000001F5
+LEDRAM6                           000001F6
+LEDRAM7                           000001F7
+P5AE                              000001A0
+P5CON                             0000018D
+P5IWE                             0000019C
+P5PD                              00000193
+P5PH                              00000190
+P6AE                              000001A1
+P6CON                             0000018E
+P6IWE                             0000019D
+P6PD                              00000194
+P6PH                              00000191
+P7AE                              000001A2
+P7CON                             0000018F
+P7IWE                             0000019E
+P7PD                              00000195
+P7PH                              00000192
+PCH                               00000181
+PCL                               00000182
+PORT5                             0000018A
+PORT6                             0000018B
+PORT7                             0000018C
+PWM1DTL                           000001B2
+PWM21DTH                          000001B6
+PWM2DTL                           000001B3
+PWM3DTL                           000001B4
+PWM4DTL                           000001BA
+PWM54DTH                          000001BE
+PWM5DTL                           000001BB
+PWM6DTL                           000001BC
+PWM7CON                           000001C3
+PWM7DTL                           000001C2
+PWMCON1                           000001B7
+PWMCON2                           000001BF
+RSR                               00000180
+SSIBUF                            000001E6
+SSICON0                           000001E3
+SSICON1                           000001E4
+SSISR0                            000001E7
+SSISR1                            000001E8
+STATUS                            00000183
+STK00                             00000000
+STK01                             00000000
+STK02                             00000000
+STK03                             00000000
+STK04                             00000000
+STK05                             00000000
+STK06                             00000000
+TBRDH                             00000186
+TBRDL                             00000187
+TC0C                              000001C1
+TC0CON                            000001C0
+TC1CON                            000001B0
+TC1PRDL                           000001B1
+TC1PRDTH                          000001B5
+TC2CON                            000001B8
+TC2PRDL                           000001B9
+TC2PRDTH                          000001BD
+TC3CH                             000001CA
+TC3CL                             000001C9
+TC3CON                            000001C8
+TPRE                              000001AD
+VREFCAL                           000001AC
+WDTCON                            000001AF
+_00109_DS_                        00000001
+_00112_DS_                        00000007
+_00115_DS_                        0000000F
+_00118_DS_                        00000017
+_00121_DS_                        0000001F
+_00126_DS_                        00000007
+_00129_DS_                        0000000F
+_00132_DS_                        00000017
+_00135_DS_                        0000001F
+_00142_DS_                        00000002
+_00144_DS_                        00000009
+_00151_DS_                        00000007
+_00154_DS_                        00000002
+_00156_DS_                        00000010
+_ADATH                            00000000
+_ADATHbits                        00000000
+_ADATL                            00000000
+_ADATLbits                        00000000
+_ADCON0                           00000000
+_ADCON0bits                       00000000
+_ADCON1                           00000000
+_ADCON1bits                       00000000
+_CMPCON0                          00000000
+_CMPCON0bits                      00000000
+_CMPCON1                          00000000
+_CMPCON1bits                      00000000
+_CPUCON                           00000000
+_CPUCONbits                       00000000
+_DACON                            00000000
+_DACONbits                        00000000
+_DelayMs                          00000000
+_E2PCON                           00000000
+_E2PCONbits                       00000000
+_E2PDATH                          00000000
+_E2PDATHbits                      00000000
+_E2PDATL                          00000000
+_E2PDATLbits                      00000000
+_EXINTCON                         00000000
+_EXINTCONbits                     00000000
+_I2CADDR                          00000000
+_I2CADDRbits                      00000000
+_I2C_Init                         00000000
+_IAR                              00000000
+_IARbits                          00000000
+_IHRCCAL                          00000000
+_IHRCCALbits                      00000000
+_IIC_Slave_readword               00000000
+_IIC_Slave_writeword              00000000
+_INTE0                            00000000
+_INTE0bits                        00000000
+_INTE1                            00000000
+_INTE1bits                        00000000
+_INTF0                            00000000
+_INTF0bits                        00000000
+_INTF1                            00000000
+_INTF1bits                        00000000
+_LEDCON                           00000000
+_LEDCONbits                       00000000
+_LEDDT                            00000000
+_LEDDTbits                        00000000
+_LEDRAM0                          00000000
+_LEDRAM0bits                      00000000
+_LEDRAM1                          00000000
+_LEDRAM1bits                      00000000
+_LEDRAM2                          00000000
+_LEDRAM2bits                      00000000
+_LEDRAM3                          00000000
+_LEDRAM3bits                      00000000
+_LEDRAM4                          00000000
+_LEDRAM4bits                      00000000
+_LEDRAM5                          00000000
+_LEDRAM5bits                      00000000
+_LEDRAM6                          00000000
+_LEDRAM6bits                      00000000
+_LEDRAM7                          00000000
+_LEDRAM7bits                      00000000
+_P5AE                             00000000
+_P5AEbits                         00000000
+_P5CON                            00000000
+_P5CONbits                        00000000
+_P5IWE                            00000000
+_P5IWEbits                        00000000
+_P5PD                             00000000
+_P5PDbits                         00000000
+_P5PH                             00000000
+_P5PHbits                         00000000
+_P6AE                             00000000
+_P6AEbits                         00000000
+_P6CON                            00000000
+_P6CONbits                        00000000
+_P6IWE                            00000000
+_P6IWEbits                        00000000
+_P6PD                             00000000
+_P6PDbits                         00000000
+_P6PH                             00000000
+_P6PHbits                         00000000
+_P7AE                             00000000
+_P7AEbits                         00000000
+_P7CON                            00000000
+_P7CONbits                        00000000
+_P7IWE                            00000000
+_P7IWEbits                        00000000
+_P7PD                             00000000
+_P7PDbits                         00000000
+_P7PH                             00000000
+_P7PHbits                         00000000
+_PCH                              00000000
+_PCHbits                          00000000
+_PCL                              00000000
+_PCLbits                          00000000
+_PORT5                            00000000
+_PORT5bits                        00000000
+_PORT6                            00000000
+_PORT6bits                        00000000
+_PORT7                            00000000
+_PORT7bits                        00000000
+_PWM1DTL                          00000000
+_PWM1DTLbits                      00000000
+_PWM21DTH                         00000000
+_PWM21DTHbits                     00000000
+_PWM2DTL                          00000000
+_PWM2DTLbits                      00000000
+_PWM3DTL                          00000000
+_PWM3DTLbits                      00000000
+_PWM4DTL                          00000000
+_PWM4DTLbits                      00000000
+_PWM54DTH                         00000000
+_PWM54DTHbits                     00000000
+_PWM5DTL                          00000000
+_PWM5DTLbits                      00000000
+_PWM6DTL                          00000000
+_PWM6DTLbits                      00000000
+_PWM7CON                          00000000
+_PWM7CONbits                      00000000
+_PWM7DTL                          00000000
+_PWM7DTLbits                      00000000
+_PWMCON1                          00000000
+_PWMCON1bits                      00000000
+_PWMCON2                          00000000
+_PWMCON2bits                      00000000
+_RSR                              00000000
+_RSRbits                          00000000
+_RX_DAT1                          00000000
+_RX_DAT2                          00000000
+_RX_DAT3                          00000000
+_SSIBUF                           00000000
+_SSIBUFbits                       00000000
+_SSICON0                          00000000
+_SSICON0bits                      00000000
+_SSICON1                          00000000
+_SSICON1bits                      00000000
+_SSISR0                           00000000
+_SSISR0bits                       00000000
+_SSISR1                           00000000
+_SSISR1bits                       00000000
+_STATUS                           00000000
+_STATUSbits                       00000000
+_TBRDH                            00000000
+_TBRDHbits                        00000000
+_TBRDL                            00000000
+_TBRDLbits                        00000000
+_TC0C                             00000000
+_TC0CON                           00000000
+_TC0CONbits                       00000000
+_TC0Cbits                         00000000
+_TC1CON                           00000000
+_TC1CONbits                       00000000
+_TC1PRDL                          00000000
+_TC1PRDLbits                      00000000
+_TC1PRDTH                         00000000
+_TC1PRDTHbits                     00000000
+_TC2CON                           00000000
+_TC2CONbits                       00000000
+_TC2PRDL                          00000000
+_TC2PRDLbits                      00000000
+_TC2PRDTH                         00000000
+_TC2PRDTHbits                     00000000
+_TC3CH                            00000000
+_TC3CHbits                        00000000
+_TC3CL                            00000000
+_TC3CLbits                        00000000
+_TC3CON                           00000000
+_TC3CONbits                       00000000
+_TPRE                             00000000
+_TPREbits                         00000000
+_VREFCAL                          00000000
+_VREFCALbits                      00000000
+_WDTCON                           00000000
+_WDTCONbits                       00000000
+__xc8m6600                        00000001
+_delayUs                          00000000
+_file_clrRam                      00000000
+_file_init                        00000000
+_flag_mode                        00000000
+_reg_RW_Add                       00000000
+r0x1004                           00000003
+r0x1005                           00000004
+r0x1006                           00000005
+r0x1007                           00000006
+r0x1008                           00000007
+r0x1009                           00000000
+r0x100A                           00000001
+r0x100B                           00000002
+
+
+Errors   :       0
+Warnings :       0 reported,       0 suppressed
+Messages :       0 reported,       0 suppressed
+

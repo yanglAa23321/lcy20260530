@@ -1,0 +1,1484 @@
+COFF File and Optional Headers
+Processor Type       xc8m8632
+Time Stamp           Sun Mar 29 17:08:56 2026
+Number of Sections   81
+Number of Symbols    326
+Characteristics      0x2
+  File is executable.
+
+Section Header
+Name                    sharebank
+Address                 0x20
+Size of Section         7
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_FILE_PWM_0
+Address                 0x4
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x80
+  Uninitialized data.
+
+Section Header
+Name                    UD_FILE_PWM_1
+Address                 0x5
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x80
+  Uninitialized data.
+
+Section Header
+Name                    UDL_FILE_PWM_0
+Address                 0x6
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x80
+  Uninitialized data.
+
+Section Header
+Name                    ID_FILE_PWM_0
+Address                 0
+Size of Section         2
+Number of Relocations   0
+Number of Line Numbers  1
+Flags                   0x40
+  Initialized data.
+
+Line Number Table
+Line     Address  Symbol
+217      0        D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    ID_FILE_PWM_0_i
+Address                 0x1
+Size of Section         4
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x100
+  Initialized data for ROM.
+
+Section Header
+Name                    ID_FILE_PWM_1
+Address                 0x2
+Size of Section         2
+Number of Relocations   0
+Number of Line Numbers  1
+Flags                   0x40
+  Initialized data.
+
+Line Number Table
+Line     Address  Symbol
+223      0x2      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    ID_FILE_PWM_1_i
+Address                 0x3
+Size of Section         4
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x100
+  Initialized data for ROM.
+
+Section Header
+Name                    STARTUP
+Address                 0
+Size of Section         2
+Number of Relocations   0
+Number of Line Numbers  1
+Flags                   0x1020
+  Executable code.
+  Absolute.
+
+Line Number Table
+Line     Address  Symbol
+396      0        D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    c_interrupt
+Address                 0x3
+Size of Section         0
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x1020
+  Executable code.
+  Absolute.
+
+Section Header
+Name                    .org_8
+Address                 0x8
+Size of Section         78
+Number of Relocations   0
+Number of Line Numbers  39
+Flags                   0x1020
+  Executable code.
+  Absolute.
+
+Line Number Table
+Line     Address  Symbol
+414      0x8      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+415      0x9      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+417      0xa      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+418      0xb      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+420      0xc      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+422      0xd      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+423      0xe      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+426      0xf      D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+427      0x10     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+429      0x11     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+430      0x12     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+432      0x13     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+435      0x14     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+436      0x15     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+437      0x16     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+438      0x17     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+440      0x18     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+442      0x19     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+443      0x1a     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+444      0x1b     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+445      0x1c     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+446      0x1d     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+447      0x1e     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+448      0x1f     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+449      0x20     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+452      0x21     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+453      0x22     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+454      0x23     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+455      0x24     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+456      0x25     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+459      0x26     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+460      0x27     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+462      0x28     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+463      0x29     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+466      0x2a     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+467      0x2b     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+469      0x2c     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+470      0x2d     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+473      0x2e     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    code_FILE_PWM
+Address                 0x5
+Size of Section         0
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x20
+  Executable code.
+
+Section Header
+Name                    S_FILE_PWM__main
+Address                 0x71
+Size of Section         18
+Number of Relocations   0
+Number of Line Numbers  9
+Flags                   0x20
+  Executable code.
+
+Line Number Table
+Line     Address  Symbol
+495      0x71     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+497      0x72     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+499      0x73     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+501      0x74     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+504      0x75     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+506      0x76     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+508      0x77     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+509      0x78     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+511      0x79     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    S_FILE_PWM__file_PWM
+Address                 0x48
+Size of Section         34
+Number of Relocations   0
+Number of Line Numbers  17
+Flags                   0x20
+  Executable code.
+
+Line Number Table
+Line     Address  Symbol
+523      0x48     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+524      0x49     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+526      0x4a     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+527      0x4b     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+529      0x4c     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+530      0x4d     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+532      0x4e     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+533      0x4f     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+535      0x50     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+536      0x51     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+538      0x52     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+539      0x53     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+541      0x54     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+542      0x55     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+544      0x56     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+545      0x57     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+547      0x58     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    S_FILE_PWM__file_init
+Address                 0x2f
+Size of Section         50
+Number of Relocations   0
+Number of Line Numbers  25
+Flags                   0x20
+  Executable code.
+
+Line Number Table
+Line     Address  Symbol
+559      0x2f     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+561      0x30     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+563      0x31     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+564      0x32     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+566      0x33     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+567      0x34     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+569      0x35     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+571      0x36     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+573      0x37     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+575      0x38     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+577      0x39     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+578      0x3a     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+580      0x3b     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+581      0x3c     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+583      0x3d     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+584      0x3e     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+586      0x3f     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+587      0x40     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+589      0x41     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+590      0x42     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+592      0x43     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+593      0x44     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+595      0x45     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+597      0x46     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+599      0x47     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    S_FILE_PWM__file_clrRam
+Address                 0x67
+Size of Section         20
+Number of Relocations   0
+Number of Line Numbers  10
+Flags                   0x20
+  Executable code.
+
+Line Number Table
+Line     Address  Symbol
+611      0x67     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+613      0x68     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+614      0x69     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+615      0x6a     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+616      0x6b     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+618      0x6c     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+620      0x6d     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+621      0x6e     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+624      0x6f     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+626      0x70     D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+
+Section Header
+Name                    UD_abs_xc8m8632_180
+Address                 0x180
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_181
+Address                 0x181
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_182
+Address                 0x182
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_183
+Address                 0x183
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_184
+Address                 0x184
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_185
+Address                 0x185
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_186
+Address                 0x186
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_187
+Address                 0x187
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_188
+Address                 0x188
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_189
+Address                 0x189
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_18a
+Address                 0x18a
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_18b
+Address                 0x18b
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_18d
+Address                 0x18d
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_18e
+Address                 0x18e
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_190
+Address                 0x190
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_191
+Address                 0x191
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_193
+Address                 0x193
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_194
+Address                 0x194
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_19c
+Address                 0x19c
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_19d
+Address                 0x19d
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a0
+Address                 0x1a0
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a1
+Address                 0x1a1
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a3
+Address                 0x1a3
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a4
+Address                 0x1a4
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a6
+Address                 0x1a6
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1a7
+Address                 0x1a7
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1ad
+Address                 0x1ad
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1ae
+Address                 0x1ae
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1af
+Address                 0x1af
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b0
+Address                 0x1b0
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b1
+Address                 0x1b1
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b2
+Address                 0x1b2
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b3
+Address                 0x1b3
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b4
+Address                 0x1b4
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b5
+Address                 0x1b5
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b6
+Address                 0x1b6
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b7
+Address                 0x1b7
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b8
+Address                 0x1b8
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1b9
+Address                 0x1b9
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1ba
+Address                 0x1ba
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1bb
+Address                 0x1bb
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1bc
+Address                 0x1bc
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1bd
+Address                 0x1bd
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1be
+Address                 0x1be
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1bf
+Address                 0x1bf
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c0
+Address                 0x1c0
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c1
+Address                 0x1c1
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c2
+Address                 0x1c2
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c3
+Address                 0x1c3
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c4
+Address                 0x1c4
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c5
+Address                 0x1c5
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c6
+Address                 0x1c6
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c7
+Address                 0x1c7
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c8
+Address                 0x1c8
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1c9
+Address                 0x1c9
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1ca
+Address                 0x1ca
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1cb
+Address                 0x1cb
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1cc
+Address                 0x1cc
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1d6
+Address                 0x1d6
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1d7
+Address                 0x1d7
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1da
+Address                 0x1da
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1db
+Address                 0x1db
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    UD_abs_xc8m8632_1ff
+Address                 0x1ff
+Size of Section         1
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x5080
+  Uninitialized data.
+  Absolute.
+  Overlaid with other sections from different objects modules.
+
+Section Header
+Name                    code_xc8m8632
+Address                 0x5
+Size of Section         0
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x20
+  Executable code.
+
+Section Header
+Name                    .cinit
+Address                 0x59
+Size of Section         28
+Number of Relocations   0
+Number of Line Numbers  0
+Flags                   0x100
+  Initialized data for ROM.
+
+Symbol Table
+Name                     Section          Value      Type  Class  NumAux 
+.file                    DEBUG            0          0     103    1   
+  file = D:\Îù½ÜÎ¢\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\obj\FILE_PWM.asm
+  line included = 0
+.file                    DEBUG            0          0     103    1   
+  file = C:\XJIDE\XJ_C_IDE_V1.9.2.251202\include/XC8M8632.inc
+  line included = 10
+.list                    DEBUG            0x1        0     108    0   
+.nolist                  DEBUG            0x3        0     108    0   
+.list                    DEBUG            0x7a       0     108    0   
+.eof                     DEBUG            0          0     107    0   
+sharebank                sharebank        0x20       0     109    1   
+  length = 7
+  number of relocations = 0
+  number of line numbers = 0
+STK06                    sharebank        0x20       0     2      0   
+STK05                    sharebank        0x21       0     2      0   
+STK04                    sharebank        0x22       0     2      0   
+STK03                    sharebank        0x23       0     2      0   
+STK02                    sharebank        0x24       0     2      0   
+STK01                    sharebank        0x25       0     2      0   
+STK00                    sharebank        0x26       0     2      0   
+UD_FILE_PWM_0            UD_FILE_PWM_0    0x4        0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_flag_mode               UD_FILE_PWM_0    0x4        0     2      0   
+UD_FILE_PWM_1            UD_FILE_PWM_1    0x5        0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_flag_key                UD_FILE_PWM_1    0x5        0     2      0   
+UDL_FILE_PWM_0           UDL_FILE_PWM_0   0x6        0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+r0x1002                  UDL_FILE_PWM_0   0x6        0     3      0   
+ID_FILE_PWM_0            ID_FILE_PWM_0    0          0     109    1   
+  length = 2
+  number of relocations = 0
+  number of line numbers = 1
+_n                       ID_FILE_PWM_0    0          0     2      0   
+ID_FILE_PWM_1            ID_FILE_PWM_1    0x2        0     109    1   
+  length = 2
+  number of relocations = 0
+  number of line numbers = 1
+_n1                      ID_FILE_PWM_1    0x2        0     2      0   
+STARTUP                  STARTUP          0          0     109    1   
+  length = 2
+  number of relocations = 1
+  number of line numbers = 1
+c_interrupt              c_interrupt      0x3        0     109    1   
+  length = 0
+  number of relocations = 0
+  number of line numbers = 0
+__sdcc_interrupt         c_interrupt      0x3        0     6      0   
+_int_isr                 c_interrupt      0x3        0     2      0   
+.org_8                   .org_8           0x8        0     109    1   
+  length = 78
+  number of relocations = 26
+  number of line numbers = 39
+_00106_DS_               .org_8           0xf        0     6      0   
+_00110_DS_               .org_8           0x26       0     6      0   
+_00112_DS_               .org_8           0x2a       0     6      0   
+END_OF_INTERRUPT         .org_8           0x2e       0     6      0   
+code_FILE_PWM            code_FILE_PWM    0x5        0     109    1   
+  length = 0
+  number of relocations = 0
+  number of line numbers = 0
+S_FILE_PWM__main         S_FILE_PWM__main 0x71       0     109    1   
+  length = 18
+  number of relocations = 4
+  number of line numbers = 9
+_main                    S_FILE_PWM__main 0x71       0     2      0   
+_00136_DS_               S_FILE_PWM__main 0x75       0     6      0   
+S_FILE_PWM__file_PWM     S_FILE_PWM__file_PWM 0x48       0     109    1   
+  length = 34
+  number of relocations = 8
+  number of line numbers = 17
+_file_PWM                S_FILE_PWM__file_PWM 0x48       0     2      0   
+S_FILE_PWM__file_init    S_FILE_PWM__file_init 0x2f       0     109    1   
+  length = 50
+  number of relocations = 15
+  number of line numbers = 25
+_file_init               S_FILE_PWM__file_init 0x2f       0     2      0   
+S_FILE_PWM__file_clrRam  S_FILE_PWM__file_clrRam 0x67       0     109    1   
+  length = 20
+  number of relocations = 7
+  number of line numbers = 10
+_file_clrRam             S_FILE_PWM__file_clrRam 0x67       0     2      0   
+_00122_DS_               S_FILE_PWM__file_clrRam 0x68       0     6      0   
+_00120_DS_               S_FILE_PWM__file_clrRam 0x6f       0     6      0   
+.eof                     DEBUG            0          0     107    0   
+.file                    DEBUG            0          0     103    1   
+  file = xc8m8632.asm
+  line included = 0
+.file                    DEBUG            0          0     103    1   
+  file = ../../share/header/xc8m8632.inc
+  line included = 10
+.list                    DEBUG            0x1        0     108    0   
+.nolist                  DEBUG            0x3        0     108    0   
+.list                    DEBUG            0x7a       0     108    0   
+.eof                     DEBUG            0          0     107    0   
+UD_abs_xc8m8632_180      UD_abs_xc8m8632_180 0x180      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_RSRbits                 UD_abs_xc8m8632_180 0x180      0     2      0   
+_RSR                     UD_abs_xc8m8632_180 0x180      0     2      0   
+UD_abs_xc8m8632_181      UD_abs_xc8m8632_181 0x181      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PCHbits                 UD_abs_xc8m8632_181 0x181      0     2      0   
+_PCH                     UD_abs_xc8m8632_181 0x181      0     2      0   
+UD_abs_xc8m8632_182      UD_abs_xc8m8632_182 0x182      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PCLbits                 UD_abs_xc8m8632_182 0x182      0     2      0   
+_PCL                     UD_abs_xc8m8632_182 0x182      0     2      0   
+UD_abs_xc8m8632_183      UD_abs_xc8m8632_183 0x183      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_STATUSbits              UD_abs_xc8m8632_183 0x183      0     2      0   
+_STATUS                  UD_abs_xc8m8632_183 0x183      0     2      0   
+UD_abs_xc8m8632_184      UD_abs_xc8m8632_184 0x184      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC0CONbits              UD_abs_xc8m8632_184 0x184      0     2      0   
+_TC0CON                  UD_abs_xc8m8632_184 0x184      0     2      0   
+UD_abs_xc8m8632_185      UD_abs_xc8m8632_185 0x185      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC0Cbits                UD_abs_xc8m8632_185 0x185      0     2      0   
+_TC0C                    UD_abs_xc8m8632_185 0x185      0     2      0   
+UD_abs_xc8m8632_186      UD_abs_xc8m8632_186 0x186      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TBRDHbits               UD_abs_xc8m8632_186 0x186      0     2      0   
+_TBRDH                   UD_abs_xc8m8632_186 0x186      0     2      0   
+UD_abs_xc8m8632_187      UD_abs_xc8m8632_187 0x187      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TBRDLbits               UD_abs_xc8m8632_187 0x187      0     2      0   
+_TBRDL                   UD_abs_xc8m8632_187 0x187      0     2      0   
+UD_abs_xc8m8632_188      UD_abs_xc8m8632_188 0x188      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_CPUCONbits              UD_abs_xc8m8632_188 0x188      0     2      0   
+_CPUCON                  UD_abs_xc8m8632_188 0x188      0     2      0   
+UD_abs_xc8m8632_189      UD_abs_xc8m8632_189 0x189      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_IHRCCALbits             UD_abs_xc8m8632_189 0x189      0     2      0   
+_IHRCCAL                 UD_abs_xc8m8632_189 0x189      0     2      0   
+UD_abs_xc8m8632_18a      UD_abs_xc8m8632_18a 0x18a      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PORT5bits               UD_abs_xc8m8632_18a 0x18a      0     2      0   
+_PORT5                   UD_abs_xc8m8632_18a 0x18a      0     2      0   
+UD_abs_xc8m8632_18b      UD_abs_xc8m8632_18b 0x18b      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PORT6bits               UD_abs_xc8m8632_18b 0x18b      0     2      0   
+_PORT6                   UD_abs_xc8m8632_18b 0x18b      0     2      0   
+UD_abs_xc8m8632_18d      UD_abs_xc8m8632_18d 0x18d      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P5CONbits               UD_abs_xc8m8632_18d 0x18d      0     2      0   
+_P5CON                   UD_abs_xc8m8632_18d 0x18d      0     2      0   
+UD_abs_xc8m8632_18e      UD_abs_xc8m8632_18e 0x18e      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P6CONbits               UD_abs_xc8m8632_18e 0x18e      0     2      0   
+_P6CON                   UD_abs_xc8m8632_18e 0x18e      0     2      0   
+UD_abs_xc8m8632_190      UD_abs_xc8m8632_190 0x190      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P5PHbits                UD_abs_xc8m8632_190 0x190      0     2      0   
+_P5PH                    UD_abs_xc8m8632_190 0x190      0     2      0   
+UD_abs_xc8m8632_191      UD_abs_xc8m8632_191 0x191      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P6PHbits                UD_abs_xc8m8632_191 0x191      0     2      0   
+_P6PH                    UD_abs_xc8m8632_191 0x191      0     2      0   
+UD_abs_xc8m8632_193      UD_abs_xc8m8632_193 0x193      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P5PDbits                UD_abs_xc8m8632_193 0x193      0     2      0   
+_P5PD                    UD_abs_xc8m8632_193 0x193      0     2      0   
+UD_abs_xc8m8632_194      UD_abs_xc8m8632_194 0x194      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P6PDbits                UD_abs_xc8m8632_194 0x194      0     2      0   
+_P6PD                    UD_abs_xc8m8632_194 0x194      0     2      0   
+UD_abs_xc8m8632_19c      UD_abs_xc8m8632_19c 0x19c      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P5IWEbits               UD_abs_xc8m8632_19c 0x19c      0     2      0   
+_P5IWE                   UD_abs_xc8m8632_19c 0x19c      0     2      0   
+UD_abs_xc8m8632_19d      UD_abs_xc8m8632_19d 0x19d      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P6IWEbits               UD_abs_xc8m8632_19d 0x19d      0     2      0   
+_P6IWE                   UD_abs_xc8m8632_19d 0x19d      0     2      0   
+UD_abs_xc8m8632_1a0      UD_abs_xc8m8632_1a0 0x1a0      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P5AEbits                UD_abs_xc8m8632_1a0 0x1a0      0     2      0   
+_P5AE                    UD_abs_xc8m8632_1a0 0x1a0      0     2      0   
+UD_abs_xc8m8632_1a1      UD_abs_xc8m8632_1a1 0x1a1      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_P6AEbits                UD_abs_xc8m8632_1a1 0x1a1      0     2      0   
+_P6AE                    UD_abs_xc8m8632_1a1 0x1a1      0     2      0   
+UD_abs_xc8m8632_1a3      UD_abs_xc8m8632_1a3 0x1a3      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_ADATHbits               UD_abs_xc8m8632_1a3 0x1a3      0     2      0   
+_ADATH                   UD_abs_xc8m8632_1a3 0x1a3      0     2      0   
+UD_abs_xc8m8632_1a4      UD_abs_xc8m8632_1a4 0x1a4      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_ADATLbits               UD_abs_xc8m8632_1a4 0x1a4      0     2      0   
+_ADATL                   UD_abs_xc8m8632_1a4 0x1a4      0     2      0   
+UD_abs_xc8m8632_1a6      UD_abs_xc8m8632_1a6 0x1a6      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_ADCON0bits              UD_abs_xc8m8632_1a6 0x1a6      0     2      0   
+_ADCON0                  UD_abs_xc8m8632_1a6 0x1a6      0     2      0   
+UD_abs_xc8m8632_1a7      UD_abs_xc8m8632_1a7 0x1a7      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_ADCON1bits              UD_abs_xc8m8632_1a7 0x1a7      0     2      0   
+_ADCON1                  UD_abs_xc8m8632_1a7 0x1a7      0     2      0   
+UD_abs_xc8m8632_1ad      UD_abs_xc8m8632_1ad 0x1ad      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TPREbits                UD_abs_xc8m8632_1ad 0x1ad      0     2      0   
+_TPRE                    UD_abs_xc8m8632_1ad 0x1ad      0     2      0   
+UD_abs_xc8m8632_1ae      UD_abs_xc8m8632_1ae 0x1ae      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_EXINTCONbits            UD_abs_xc8m8632_1ae 0x1ae      0     2      0   
+_EXINTCON                UD_abs_xc8m8632_1ae 0x1ae      0     2      0   
+UD_abs_xc8m8632_1af      UD_abs_xc8m8632_1af 0x1af      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_WDTCONbits              UD_abs_xc8m8632_1af 0x1af      0     2      0   
+_WDTCON                  UD_abs_xc8m8632_1af 0x1af      0     2      0   
+UD_abs_xc8m8632_1b0      UD_abs_xc8m8632_1b0 0x1b0      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC1CONbits              UD_abs_xc8m8632_1b0 0x1b0      0     2      0   
+_TC1CON                  UD_abs_xc8m8632_1b0 0x1b0      0     2      0   
+UD_abs_xc8m8632_1b1      UD_abs_xc8m8632_1b1 0x1b1      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC1PRDLbits             UD_abs_xc8m8632_1b1 0x1b1      0     2      0   
+_TC1PRDL                 UD_abs_xc8m8632_1b1 0x1b1      0     2      0   
+UD_abs_xc8m8632_1b2      UD_abs_xc8m8632_1b2 0x1b2      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM1DTLbits             UD_abs_xc8m8632_1b2 0x1b2      0     2      0   
+_PWM1DTL                 UD_abs_xc8m8632_1b2 0x1b2      0     2      0   
+UD_abs_xc8m8632_1b3      UD_abs_xc8m8632_1b3 0x1b3      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM2DTLbits             UD_abs_xc8m8632_1b3 0x1b3      0     2      0   
+_PWM2DTL                 UD_abs_xc8m8632_1b3 0x1b3      0     2      0   
+UD_abs_xc8m8632_1b4      UD_abs_xc8m8632_1b4 0x1b4      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM3DTLbits             UD_abs_xc8m8632_1b4 0x1b4      0     2      0   
+_PWM3DTL                 UD_abs_xc8m8632_1b4 0x1b4      0     2      0   
+UD_abs_xc8m8632_1b5      UD_abs_xc8m8632_1b5 0x1b5      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC1PRDTHbits            UD_abs_xc8m8632_1b5 0x1b5      0     2      0   
+_TC1PRDTH                UD_abs_xc8m8632_1b5 0x1b5      0     2      0   
+UD_abs_xc8m8632_1b6      UD_abs_xc8m8632_1b6 0x1b6      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM21DTHbits            UD_abs_xc8m8632_1b6 0x1b6      0     2      0   
+_PWM21DTH                UD_abs_xc8m8632_1b6 0x1b6      0     2      0   
+UD_abs_xc8m8632_1b7      UD_abs_xc8m8632_1b7 0x1b7      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWMCON1bits             UD_abs_xc8m8632_1b7 0x1b7      0     2      0   
+_PWMCON1                 UD_abs_xc8m8632_1b7 0x1b7      0     2      0   
+UD_abs_xc8m8632_1b8      UD_abs_xc8m8632_1b8 0x1b8      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC2CONbits              UD_abs_xc8m8632_1b8 0x1b8      0     2      0   
+_TC2CON                  UD_abs_xc8m8632_1b8 0x1b8      0     2      0   
+UD_abs_xc8m8632_1b9      UD_abs_xc8m8632_1b9 0x1b9      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC2PRDLbits             UD_abs_xc8m8632_1b9 0x1b9      0     2      0   
+_TC2PRDL                 UD_abs_xc8m8632_1b9 0x1b9      0     2      0   
+UD_abs_xc8m8632_1ba      UD_abs_xc8m8632_1ba 0x1ba      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM4DTLbits             UD_abs_xc8m8632_1ba 0x1ba      0     2      0   
+_PWM4DTL                 UD_abs_xc8m8632_1ba 0x1ba      0     2      0   
+UD_abs_xc8m8632_1bb      UD_abs_xc8m8632_1bb 0x1bb      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM5DTLbits             UD_abs_xc8m8632_1bb 0x1bb      0     2      0   
+_PWM5DTL                 UD_abs_xc8m8632_1bb 0x1bb      0     2      0   
+UD_abs_xc8m8632_1bc      UD_abs_xc8m8632_1bc 0x1bc      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM6DTLbits             UD_abs_xc8m8632_1bc 0x1bc      0     2      0   
+_PWM6DTL                 UD_abs_xc8m8632_1bc 0x1bc      0     2      0   
+UD_abs_xc8m8632_1bd      UD_abs_xc8m8632_1bd 0x1bd      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_TC2PRDTHbits            UD_abs_xc8m8632_1bd 0x1bd      0     2      0   
+_TC2PRDTH                UD_abs_xc8m8632_1bd 0x1bd      0     2      0   
+UD_abs_xc8m8632_1be      UD_abs_xc8m8632_1be 0x1be      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWM54DTHbits            UD_abs_xc8m8632_1be 0x1be      0     2      0   
+_PWM54DTH                UD_abs_xc8m8632_1be 0x1be      0     2      0   
+UD_abs_xc8m8632_1bf      UD_abs_xc8m8632_1bf 0x1bf      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_PWMCON2bits             UD_abs_xc8m8632_1bf 0x1bf      0     2      0   
+_PWMCON2                 UD_abs_xc8m8632_1bf 0x1bf      0     2      0   
+UD_abs_xc8m8632_1c0      UD_abs_xc8m8632_1c0 0x1c0      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM0bits             UD_abs_xc8m8632_1c0 0x1c0      0     2      0   
+_LEDRAM0                 UD_abs_xc8m8632_1c0 0x1c0      0     2      0   
+UD_abs_xc8m8632_1c1      UD_abs_xc8m8632_1c1 0x1c1      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM1bits             UD_abs_xc8m8632_1c1 0x1c1      0     2      0   
+_LEDRAM1                 UD_abs_xc8m8632_1c1 0x1c1      0     2      0   
+UD_abs_xc8m8632_1c2      UD_abs_xc8m8632_1c2 0x1c2      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM2bits             UD_abs_xc8m8632_1c2 0x1c2      0     2      0   
+_LEDRAM2                 UD_abs_xc8m8632_1c2 0x1c2      0     2      0   
+UD_abs_xc8m8632_1c3      UD_abs_xc8m8632_1c3 0x1c3      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM3bits             UD_abs_xc8m8632_1c3 0x1c3      0     2      0   
+_LEDRAM3                 UD_abs_xc8m8632_1c3 0x1c3      0     2      0   
+UD_abs_xc8m8632_1c4      UD_abs_xc8m8632_1c4 0x1c4      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM4bits             UD_abs_xc8m8632_1c4 0x1c4      0     2      0   
+_LEDRAM4                 UD_abs_xc8m8632_1c4 0x1c4      0     2      0   
+UD_abs_xc8m8632_1c5      UD_abs_xc8m8632_1c5 0x1c5      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDRAM5bits             UD_abs_xc8m8632_1c5 0x1c5      0     2      0   
+_LEDRAM5                 UD_abs_xc8m8632_1c5 0x1c5      0     2      0   
+UD_abs_xc8m8632_1c6      UD_abs_xc8m8632_1c6 0x1c6      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDCONbits              UD_abs_xc8m8632_1c6 0x1c6      0     2      0   
+_LEDCON                  UD_abs_xc8m8632_1c6 0x1c6      0     2      0   
+UD_abs_xc8m8632_1c7      UD_abs_xc8m8632_1c7 0x1c7      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_LEDDTbits               UD_abs_xc8m8632_1c7 0x1c7      0     2      0   
+_LEDDT                   UD_abs_xc8m8632_1c7 0x1c7      0     2      0   
+UD_abs_xc8m8632_1c8      UD_abs_xc8m8632_1c8 0x1c8      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_CMPCON0bits             UD_abs_xc8m8632_1c8 0x1c8      0     2      0   
+_CMPCON0                 UD_abs_xc8m8632_1c8 0x1c8      0     2      0   
+UD_abs_xc8m8632_1c9      UD_abs_xc8m8632_1c9 0x1c9      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_CMPCON1bits             UD_abs_xc8m8632_1c9 0x1c9      0     2      0   
+_CMPCON1                 UD_abs_xc8m8632_1c9 0x1c9      0     2      0   
+UD_abs_xc8m8632_1ca      UD_abs_xc8m8632_1ca 0x1ca      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_E2PCONbits              UD_abs_xc8m8632_1ca 0x1ca      0     2      0   
+_E2PCON                  UD_abs_xc8m8632_1ca 0x1ca      0     2      0   
+UD_abs_xc8m8632_1cb      UD_abs_xc8m8632_1cb 0x1cb      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_E2PDATLbits             UD_abs_xc8m8632_1cb 0x1cb      0     2      0   
+_E2PDATL                 UD_abs_xc8m8632_1cb 0x1cb      0     2      0   
+UD_abs_xc8m8632_1cc      UD_abs_xc8m8632_1cc 0x1cc      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_E2PDATHbits             UD_abs_xc8m8632_1cc 0x1cc      0     2      0   
+_E2PDATH                 UD_abs_xc8m8632_1cc 0x1cc      0     2      0   
+UD_abs_xc8m8632_1d6      UD_abs_xc8m8632_1d6 0x1d6      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_INTE0bits               UD_abs_xc8m8632_1d6 0x1d6      0     2      0   
+_INTE0                   UD_abs_xc8m8632_1d6 0x1d6      0     2      0   
+UD_abs_xc8m8632_1d7      UD_abs_xc8m8632_1d7 0x1d7      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_INTE1bits               UD_abs_xc8m8632_1d7 0x1d7      0     2      0   
+_INTE1                   UD_abs_xc8m8632_1d7 0x1d7      0     2      0   
+UD_abs_xc8m8632_1da      UD_abs_xc8m8632_1da 0x1da      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_INTF0bits               UD_abs_xc8m8632_1da 0x1da      0     2      0   
+_INTF0                   UD_abs_xc8m8632_1da 0x1da      0     2      0   
+UD_abs_xc8m8632_1db      UD_abs_xc8m8632_1db 0x1db      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_INTF1bits               UD_abs_xc8m8632_1db 0x1db      0     2      0   
+_INTF1                   UD_abs_xc8m8632_1db 0x1db      0     2      0   
+UD_abs_xc8m8632_1ff      UD_abs_xc8m8632_1ff 0x1ff      0     109    1   
+  length = 1
+  number of relocations = 0
+  number of line numbers = 0
+_IARbits                 UD_abs_xc8m8632_1ff 0x1ff      0     2      0   
+_IAR                     UD_abs_xc8m8632_1ff 0x1ff      0     2      0   
+code_xc8m8632            code_xc8m8632    0x5        0     109    1   
+  length = 0
+  number of relocations = 0
+  number of line numbers = 0
+.eof                     DEBUG            0          0     107    0   
+_cinit                   .cinit           0x59       0     2      0   
+

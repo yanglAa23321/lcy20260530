@@ -1,0 +1,921 @@
+slasm-0.13.6 beta               F:\3、程序包\2、demo编写\GPIO+AD\1-XC8M6600_Demo\XC8M6600_Demo\XC8M6600_Demo-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\obj\FILE_SPI.asm7-29-2025  16:51:10          PAGE  1
+
+
+               00001 ;--------------------------------------------------------
+               00002 ; File Created by SLCC : free open source ANSI-C Compiler
+               00003 ; Version 3.6.0 #May 19 2025 (MSVC)
+               00004 ;--------------------------------------------------------
+               00005 ; SL port for the RISC core
+               00006 ;--------------------------------------------------------
+               00007 ;       .file   "F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C"
+               00008         list    p=XC8M6600
+               00009         radix dec
+               00010         include "XC8M6600.inc"
+               00001         LIST                                                                  
+               00002 ; XC8M6600.INC  Standard Header File, Version 1.00
+               00145         LIST
+               00011 ;--------------------------------------------------------
+               00012 ; external declarations
+               00013 ;--------------------------------------------------------
+               00014         extern  _file_clrRam
+               00015         extern  _file_init
+               00016         extern  _RSRbits
+               00017         extern  _PCHbits
+               00018         extern  _PCLbits
+               00019         extern  _STATUSbits
+               00020         extern  _TBRDHbits
+               00021         extern  _TBRDLbits
+               00022         extern  _CPUCONbits
+               00023         extern  _IHRCCALbits
+               00024         extern  _PORT5bits
+               00025         extern  _PORT6bits
+               00026         extern  _PORT7bits
+               00027         extern  _P5CONbits
+               00028         extern  _P6CONbits
+               00029         extern  _P7CONbits
+               00030         extern  _P5PHbits
+               00031         extern  _P6PHbits
+               00032         extern  _P7PHbits
+               00033         extern  _P5PDbits
+               00034         extern  _P6PDbits
+               00035         extern  _P7PDbits
+               00036         extern  _P5IWEbits
+               00037         extern  _P6IWEbits
+               00038         extern  _P7IWEbits
+               00039         extern  _P5AEbits
+               00040         extern  _P6AEbits
+               00041         extern  _P7AEbits
+               00042         extern  _ADATHbits
+               00043         extern  _ADATLbits
+               00044         extern  _DACONbits
+               00045         extern  _ADCON0bits
+               00046         extern  _ADCON1bits
+               00047         extern  _VREFCALbits
+               00048         extern  _TPREbits
+               00049         extern  _EXINTCONbits
+               00050         extern  _WDTCONbits
+               00051         extern  _TC1CONbits
+               00052         extern  _TC1PRDLbits
+               00053         extern  _PWM1DTLbits
+               00054         extern  _PWM2DTLbits
+               00055         extern  _PWM3DTLbits
+               00056         extern  _TC1PRDTHbits
+               00057         extern  _PWM21DTHbits
+               00058         extern  _PWMCON1bits
+               00059         extern  _TC2CONbits
+               00060         extern  _TC2PRDLbits
+               00061         extern  _PWM4DTLbits
+               00062         extern  _PWM5DTLbits
+               00063         extern  _PWM6DTLbits
+               00064         extern  _TC2PRDTHbits
+               00065         extern  _PWM54DTHbits
+               00066         extern  _PWMCON2bits
+               00067         extern  _TC0CONbits
+               00068         extern  _TC0Cbits
+               00069         extern  _PWM7DTLbits
+               00070         extern  _PWM7CONbits
+               00071         extern  _TC3CONbits
+               00072         extern  _TC3CLbits
+               00073         extern  _TC3CHbits
+               00074         extern  _INTE0bits
+               00075         extern  _INTE1bits
+               00076         extern  _INTF0bits
+               00077         extern  _INTF1bits
+               00078         extern  _E2PCONbits
+               00079         extern  _E2PDATLbits
+               00080         extern  _E2PDATHbits
+               00081         extern  _SSICON0bits
+               00082         extern  _SSICON1bits
+               00083         extern  _I2CADDRbits
+               00084         extern  _SSIBUFbits
+               00085         extern  _SSISR0bits
+               00086         extern  _SSISR1bits
+               00087         extern  _CMPCON0bits
+               00088         extern  _CMPCON1bits
+               00089         extern  _LEDRAM0bits
+               00090         extern  _LEDRAM1bits
+               00091         extern  _LEDRAM2bits
+               00092         extern  _LEDRAM3bits
+               00093         extern  _LEDRAM4bits
+               00094         extern  _LEDRAM5bits
+               00095         extern  _LEDRAM6bits
+               00096         extern  _LEDRAM7bits
+               00097         extern  _LEDCONbits
+               00098         extern  _LEDDTbits
+               00099         extern  _IARbits
+               00100         extern  _flag_mode
+               00101         extern  _flag_key
+               00102         extern  _RSR
+               00103         extern  _PCH
+               00104         extern  _PCL
+               00105         extern  _STATUS
+               00106         extern  _TBRDH
+               00107         extern  _TBRDL
+               00108         extern  _CPUCON
+               00109         extern  _IHRCCAL
+               00110         extern  _PORT5
+               00111         extern  _PORT6
+               00112         extern  _PORT7
+               00113         extern  _P5CON
+               00114         extern  _P6CON
+               00115         extern  _P7CON
+               00116         extern  _P5PH
+               00117         extern  _P6PH
+               00118         extern  _P7PH
+               00119         extern  _P5PD
+               00120         extern  _P6PD
+               00121         extern  _P7PD
+               00122         extern  _P5IWE
+               00123         extern  _P6IWE
+               00124         extern  _P7IWE
+               00125         extern  _P5AE
+               00126         extern  _P6AE
+               00127         extern  _P7AE
+               00128         extern  _ADATH
+               00129         extern  _ADATL
+               00130         extern  _DACON
+               00131         extern  _ADCON0
+               00132         extern  _ADCON1
+               00133         extern  _VREFCAL
+               00134         extern  _TPRE
+               00135         extern  _EXINTCON
+               00136         extern  _WDTCON
+               00137         extern  _TC1CON
+               00138         extern  _TC1PRDL
+               00139         extern  _PWM1DTL
+               00140         extern  _PWM2DTL
+               00141         extern  _PWM3DTL
+               00142         extern  _TC1PRDTH
+               00143         extern  _PWM21DTH
+               00144         extern  _PWMCON1
+               00145         extern  _TC2CON
+               00146         extern  _TC2PRDL
+               00147         extern  _PWM4DTL
+               00148         extern  _PWM5DTL
+               00149         extern  _PWM6DTL
+               00150         extern  _TC2PRDTH
+               00151         extern  _PWM54DTH
+               00152         extern  _PWMCON2
+               00153         extern  _TC0CON
+               00154         extern  _TC0C
+               00155         extern  _PWM7DTL
+               00156         extern  _PWM7CON
+               00157         extern  _TC3CON
+               00158         extern  _TC3CL
+               00159         extern  _TC3CH
+               00160         extern  _INTE0
+               00161         extern  _INTE1
+               00162         extern  _INTF0
+               00163         extern  _INTF1
+               00164         extern  _E2PCON
+               00165         extern  _E2PDATL
+               00166         extern  _E2PDATH
+               00167         extern  _SSICON0
+               00168         extern  _SSICON1
+               00169         extern  _I2CADDR
+               00170         extern  _SSIBUF
+               00171         extern  _SSISR0
+               00172         extern  _SSISR1
+               00173         extern  _CMPCON0
+               00174         extern  _CMPCON1
+               00175         extern  _LEDRAM0
+               00176         extern  _LEDRAM1
+               00177         extern  _LEDRAM2
+               00178         extern  _LEDRAM3
+               00179         extern  _LEDRAM4
+               00180         extern  _LEDRAM5
+               00181         extern  _LEDRAM6
+               00182         extern  _LEDRAM7
+               00183         extern  _LEDCON
+               00184         extern  _LEDDT
+               00185         extern  _IAR
+               00186 
+               00187         extern STK06
+               00188         extern STK05
+               00189         extern STK04
+               00190         extern STK03
+               00191         extern STK02
+               00192         extern STK01
+               00193         extern STK00
+               00194 ;--------------------------------------------------------
+               00195 ; global declarations
+               00196 ;--------------------------------------------------------
+               00197         global  _DelayMs
+               00198         global  _Read_DeviceID
+               00199         global  _SPI_Init
+               00200         global  _delayUs
+               00201 
+               00202 ;--------------------------------------------------------
+               00203 ; global definitions
+               00204 ;--------------------------------------------------------
+               00205 ;--------------------------------------------------------
+               00206 ; absolute symbol definitions
+               00207 ;--------------------------------------------------------
+               00208 ;--------------------------------------------------------
+               00209 ; compiler-defined variables
+               00210 ;--------------------------------------------------------
+               00211 UDL_FILE_SPI_0  udata
+               00212 r0x1005 res     1
+               00213 r0x1000 res     1
+               00214 r0x1001 res     1
+               00215 r0x1002 res     1
+               00216 r0x1003 res     1
+               00217 r0x1004 res     1
+               00218 ;--------------------------------------------------------
+               00219 ; initialized data
+               00220 ;--------------------------------------------------------
+               00221 
+               00222 ;@Allocation info for local variables in function 'SPI_Init'
+               00223 ;@SPI_Init file_clrRam               Allocated to registers ;size:2
+               00224 ;@SPI_Init file_init                 Allocated to registers ;size:2
+               00225 ;@SPI_Init Read_DeviceID             Allocated to registers ;size:2
+               00226 ;@SPI_Init DelayMs                   Allocated to registers ;size:2
+               00227 ;@SPI_Init RSRbits                   Allocated to registers ;size:1
+               00228 ;@SPI_Init PCHbits                   Allocated to registers ;size:1
+               00229 ;@SPI_Init PCLbits                   Allocated to registers ;size:1
+               00230 ;@SPI_Init STATUSbits                Allocated to registers ;size:1
+               00231 ;@SPI_Init TBRDHbits                 Allocated to registers ;size:1
+               00232 ;@SPI_Init TBRDLbits                 Allocated to registers ;size:1
+               00233 ;@SPI_Init CPUCONbits                Allocated to registers ;size:1
+               00234 ;@SPI_Init IHRCCALbits               Allocated to registers ;size:1
+               00235 ;@SPI_Init PORT5bits                 Allocated to registers ;size:1
+               00236 ;@SPI_Init PORT6bits                 Allocated to registers ;size:1
+               00237 ;@SPI_Init PORT7bits                 Allocated to registers ;size:1
+               00238 ;@SPI_Init P5CONbits                 Allocated to registers ;size:1
+               00239 ;@SPI_Init P6CONbits                 Allocated to registers ;size:1
+               00240 ;@SPI_Init P7CONbits                 Allocated to registers ;size:1
+               00241 ;@SPI_Init P5PHbits                  Allocated to registers ;size:1
+               00242 ;@SPI_Init P6PHbits                  Allocated to registers ;size:1
+               00243 ;@SPI_Init P7PHbits                  Allocated to registers ;size:1
+               00244 ;@SPI_Init P5PDbits                  Allocated to registers ;size:1
+               00245 ;@SPI_Init P6PDbits                  Allocated to registers ;size:1
+               00246 ;@SPI_Init P7PDbits                  Allocated to registers ;size:1
+               00247 ;@SPI_Init P5IWEbits                 Allocated to registers ;size:1
+               00248 ;@SPI_Init P6IWEbits                 Allocated to registers ;size:1
+               00249 ;@SPI_Init P7IWEbits                 Allocated to registers ;size:1
+               00250 ;@SPI_Init P5AEbits                  Allocated to registers ;size:1
+               00251 ;@SPI_Init P6AEbits                  Allocated to registers ;size:1
+               00252 ;@SPI_Init P7AEbits                  Allocated to registers ;size:1
+               00253 ;@SPI_Init ADATHbits                 Allocated to registers ;size:1
+               00254 ;@SPI_Init ADATLbits                 Allocated to registers ;size:1
+               00255 ;@SPI_Init DACONbits                 Allocated to registers ;size:1
+               00256 ;@SPI_Init ADCON0bits                Allocated to registers ;size:1
+               00257 ;@SPI_Init ADCON1bits                Allocated to registers ;size:1
+               00258 ;@SPI_Init VREFCALbits               Allocated to registers ;size:1
+               00259 ;@SPI_Init TPREbits                  Allocated to registers ;size:1
+               00260 ;@SPI_Init EXINTCONbits              Allocated to registers ;size:1
+               00261 ;@SPI_Init WDTCONbits                Allocated to registers ;size:1
+               00262 ;@SPI_Init TC1CONbits                Allocated to registers ;size:1
+               00263 ;@SPI_Init TC1PRDLbits               Allocated to registers ;size:1
+               00264 ;@SPI_Init PWM1DTLbits               Allocated to registers ;size:1
+               00265 ;@SPI_Init PWM2DTLbits               Allocated to registers ;size:1
+               00266 ;@SPI_Init PWM3DTLbits               Allocated to registers ;size:1
+               00267 ;@SPI_Init TC1PRDTHbits              Allocated to registers ;size:1
+               00268 ;@SPI_Init PWM21DTHbits              Allocated to registers ;size:1
+               00269 ;@SPI_Init PWMCON1bits               Allocated to registers ;size:1
+               00270 ;@SPI_Init TC2CONbits                Allocated to registers ;size:1
+               00271 ;@SPI_Init TC2PRDLbits               Allocated to registers ;size:1
+               00272 ;@SPI_Init PWM4DTLbits               Allocated to registers ;size:1
+               00273 ;@SPI_Init PWM5DTLbits               Allocated to registers ;size:1
+               00274 ;@SPI_Init PWM6DTLbits               Allocated to registers ;size:1
+               00275 ;@SPI_Init TC2PRDTHbits              Allocated to registers ;size:1
+               00276 ;@SPI_Init PWM54DTHbits              Allocated to registers ;size:1
+               00277 ;@SPI_Init PWMCON2bits               Allocated to registers ;size:1
+               00278 ;@SPI_Init TC0CONbits                Allocated to registers ;size:1
+               00279 ;@SPI_Init TC0Cbits                  Allocated to registers ;size:1
+               00280 ;@SPI_Init PWM7DTLbits               Allocated to registers ;size:1
+               00281 ;@SPI_Init PWM7CONbits               Allocated to registers ;size:1
+               00282 ;@SPI_Init TC3CONbits                Allocated to registers ;size:1
+               00283 ;@SPI_Init TC3CLbits                 Allocated to registers ;size:1
+               00284 ;@SPI_Init TC3CHbits                 Allocated to registers ;size:1
+               00285 ;@SPI_Init INTE0bits                 Allocated to registers ;size:1
+               00286 ;@SPI_Init INTE1bits                 Allocated to registers ;size:1
+               00287 ;@SPI_Init INTF0bits                 Allocated to registers ;size:1
+               00288 ;@SPI_Init INTF1bits                 Allocated to registers ;size:1
+               00289 ;@SPI_Init E2PCONbits                Allocated to registers ;size:1
+               00290 ;@SPI_Init E2PDATLbits               Allocated to registers ;size:1
+               00291 ;@SPI_Init E2PDATHbits               Allocated to registers ;size:1
+               00292 ;@SPI_Init SSICON0bits               Allocated to registers ;size:1
+               00293 ;@SPI_Init SSICON1bits               Allocated to registers ;size:1
+               00294 ;@SPI_Init I2CADDRbits               Allocated to registers ;size:1
+               00295 ;@SPI_Init SSIBUFbits                Allocated to registers ;size:1
+               00296 ;@SPI_Init SSISR0bits                Allocated to registers ;size:1
+               00297 ;@SPI_Init SSISR1bits                Allocated to registers ;size:1
+               00298 ;@SPI_Init CMPCON0bits               Allocated to registers ;size:1
+               00299 ;@SPI_Init CMPCON1bits               Allocated to registers ;size:1
+               00300 ;@SPI_Init LEDRAM0bits               Allocated to registers ;size:1
+               00301 ;@SPI_Init LEDRAM1bits               Allocated to registers ;size:1
+               00302 ;@SPI_Init LEDRAM2bits               Allocated to registers ;size:1
+               00303 ;@SPI_Init LEDRAM3bits               Allocated to registers ;size:1
+               00304 ;@SPI_Init LEDRAM4bits               Allocated to registers ;size:1
+               00305 ;@SPI_Init LEDRAM5bits               Allocated to registers ;size:1
+               00306 ;@SPI_Init LEDRAM6bits               Allocated to registers ;size:1
+               00307 ;@SPI_Init LEDRAM7bits               Allocated to registers ;size:1
+               00308 ;@SPI_Init LEDCONbits                Allocated to registers ;size:1
+               00309 ;@SPI_Init LEDDTbits                 Allocated to registers ;size:1
+               00310 ;@SPI_Init IARbits                   Allocated to registers ;size:1
+               00311 ;@SPI_Init flag_mode                 Allocated to registers ;size:1
+               00312 ;@SPI_Init flag_key                  Allocated to registers ;size:1
+               00313 ;@SPI_Init RSR                       Allocated to registers ;size:1
+               00314 ;@SPI_Init PCH                       Allocated to registers ;size:1
+               00315 ;@SPI_Init PCL                       Allocated to registers ;size:1
+               00316 ;@SPI_Init STATUS                    Allocated to registers ;size:1
+               00317 ;@SPI_Init TBRDH                     Allocated to registers ;size:1
+               00318 ;@SPI_Init TBRDL                     Allocated to registers ;size:1
+               00319 ;@SPI_Init CPUCON                    Allocated to registers ;size:1
+               00320 ;@SPI_Init IHRCCAL                   Allocated to registers ;size:1
+               00321 ;@SPI_Init PORT5                     Allocated to registers ;size:1
+               00322 ;@SPI_Init PORT6                     Allocated to registers ;size:1
+               00323 ;@SPI_Init PORT7                     Allocated to registers ;size:1
+               00324 ;@SPI_Init P5CON                     Allocated to registers ;size:1
+               00325 ;@SPI_Init P6CON                     Allocated to registers ;size:1
+               00326 ;@SPI_Init P7CON                     Allocated to registers ;size:1
+               00327 ;@SPI_Init P5PH                      Allocated to registers ;size:1
+               00328 ;@SPI_Init P6PH                      Allocated to registers ;size:1
+               00329 ;@SPI_Init P7PH                      Allocated to registers ;size:1
+               00330 ;@SPI_Init P5PD                      Allocated to registers ;size:1
+               00331 ;@SPI_Init P6PD                      Allocated to registers ;size:1
+               00332 ;@SPI_Init P7PD                      Allocated to registers ;size:1
+               00333 ;@SPI_Init P5IWE                     Allocated to registers ;size:1
+               00334 ;@SPI_Init P6IWE                     Allocated to registers ;size:1
+               00335 ;@SPI_Init P7IWE                     Allocated to registers ;size:1
+               00336 ;@SPI_Init P5AE                      Allocated to registers ;size:1
+               00337 ;@SPI_Init P6AE                      Allocated to registers ;size:1
+               00338 ;@SPI_Init P7AE                      Allocated to registers ;size:1
+               00339 ;@SPI_Init ADATH                     Allocated to registers ;size:1
+               00340 ;@SPI_Init ADATL                     Allocated to registers ;size:1
+               00341 ;@SPI_Init DACON                     Allocated to registers ;size:1
+               00342 ;@SPI_Init ADCON0                    Allocated to registers ;size:1
+               00343 ;@SPI_Init ADCON1                    Allocated to registers ;size:1
+               00344 ;@SPI_Init VREFCAL                   Allocated to registers ;size:1
+               00345 ;@SPI_Init TPRE                      Allocated to registers ;size:1
+               00346 ;@SPI_Init EXINTCON                  Allocated to registers ;size:1
+               00347 ;@SPI_Init WDTCON                    Allocated to registers ;size:1
+               00348 ;@SPI_Init TC1CON                    Allocated to registers ;size:1
+               00349 ;@SPI_Init TC1PRDL                   Allocated to registers ;size:1
+               00350 ;@SPI_Init PWM1DTL                   Allocated to registers ;size:1
+               00351 ;@SPI_Init PWM2DTL                   Allocated to registers ;size:1
+               00352 ;@SPI_Init PWM3DTL                   Allocated to registers ;size:1
+               00353 ;@SPI_Init TC1PRDTH                  Allocated to registers ;size:1
+               00354 ;@SPI_Init PWM21DTH                  Allocated to registers ;size:1
+               00355 ;@SPI_Init PWMCON1                   Allocated to registers ;size:1
+               00356 ;@SPI_Init TC2CON                    Allocated to registers ;size:1
+               00357 ;@SPI_Init TC2PRDL                   Allocated to registers ;size:1
+               00358 ;@SPI_Init PWM4DTL                   Allocated to registers ;size:1
+               00359 ;@SPI_Init PWM5DTL                   Allocated to registers ;size:1
+               00360 ;@SPI_Init PWM6DTL                   Allocated to registers ;size:1
+               00361 ;@SPI_Init TC2PRDTH                  Allocated to registers ;size:1
+               00362 ;@SPI_Init PWM54DTH                  Allocated to registers ;size:1
+               00363 ;@SPI_Init PWMCON2                   Allocated to registers ;size:1
+               00364 ;@SPI_Init TC0CON                    Allocated to registers ;size:1
+               00365 ;@SPI_Init TC0C                      Allocated to registers ;size:1
+               00366 ;@SPI_Init PWM7DTL                   Allocated to registers ;size:1
+               00367 ;@SPI_Init PWM7CON                   Allocated to registers ;size:1
+               00368 ;@SPI_Init TC3CON                    Allocated to registers ;size:1
+               00369 ;@SPI_Init TC3CL                     Allocated to registers ;size:1
+               00370 ;@SPI_Init TC3CH                     Allocated to registers ;size:1
+               00371 ;@SPI_Init INTE0                     Allocated to registers ;size:1
+               00372 ;@SPI_Init INTE1                     Allocated to registers ;size:1
+               00373 ;@SPI_Init INTF0                     Allocated to registers ;size:1
+               00374 ;@SPI_Init INTF1                     Allocated to registers ;size:1
+               00375 ;@SPI_Init E2PCON                    Allocated to registers ;size:1
+               00376 ;@SPI_Init E2PDATL                   Allocated to registers ;size:1
+               00377 ;@SPI_Init E2PDATH                   Allocated to registers ;size:1
+               00378 ;@SPI_Init SSICON0                   Allocated to registers ;size:1
+               00379 ;@SPI_Init SSICON1                   Allocated to registers ;size:1
+               00380 ;@SPI_Init I2CADDR                   Allocated to registers ;size:1
+               00381 ;@SPI_Init SSIBUF                    Allocated to registers ;size:1
+               00382 ;@SPI_Init SSISR0                    Allocated to registers ;size:1
+               00383 ;@SPI_Init SSISR1                    Allocated to registers ;size:1
+               00384 ;@SPI_Init CMPCON0                   Allocated to registers ;size:1
+               00385 ;@SPI_Init CMPCON1                   Allocated to registers ;size:1
+               00386 ;@SPI_Init LEDRAM0                   Allocated to registers ;size:1
+               00387 ;@SPI_Init LEDRAM1                   Allocated to registers ;size:1
+               00388 ;@SPI_Init LEDRAM2                   Allocated to registers ;size:1
+               00389 ;@SPI_Init LEDRAM3                   Allocated to registers ;size:1
+               00390 ;@SPI_Init LEDRAM4                   Allocated to registers ;size:1
+               00391 ;@SPI_Init LEDRAM5                   Allocated to registers ;size:1
+               00392 ;@SPI_Init LEDRAM6                   Allocated to registers ;size:1
+               00393 ;@SPI_Init LEDRAM7                   Allocated to registers ;size:1
+               00394 ;@SPI_Init LEDCON                    Allocated to registers ;size:1
+               00395 ;@SPI_Init LEDDT                     Allocated to registers ;size:1
+               00396 ;@SPI_Init IAR                       Allocated to registers ;size:1
+               00397 ;@end Allocation info for local variables in function 'SPI_Init';
+               00398 ;@Allocation info for local variables in function 'delayUs'
+               00399 ;@delayUs Time                      Allocated to registers r0x1000 ;size:1
+               00400 ;@delayUs a                         Allocated to registers r0x1001 ;size:1
+               00401 ;@end Allocation info for local variables in function 'delayUs';
+               00402 ;@Allocation info for local variables in function 'DelayMs'
+               00403 ;@DelayMs Time                      Allocated to registers r0x1002 ;size:1
+               00404 ;@DelayMs a                         Allocated to registers r0x1003 ;size:1
+               00405 ;@DelayMs b                         Allocated to registers r0x1004 ;size:1
+               00406 ;@end Allocation info for local variables in function 'DelayMs';
+               00407 
+               00408 ;--------------------------------------------------------
+               00409 ; overlayable items in internal ram 
+               00410 ;--------------------------------------------------------
+               00411 ;       udata_ovr
+               00412 ;--------------------------------------------------------
+               00413 ; code
+               00414 ;--------------------------------------------------------
+               00415 code_FILE_SPI   code
+               00416 ;***
+               00417 ;  pBlock Stats: dbName = C
+               00418 ;***
+               00419 ;has an exit
+               00420 ;functions called:
+               00421 ;   _delayUs
+               00422 ;   _delayUs
+               00423 ;3 compiler assigned registers:
+               00424 ;   r0x1002
+               00425 ;   r0x1003
+               00426 ;   r0x1004
+               00427 ;; Starting pCode block
+               00428 S_FILE_SPI__DelayMs     code
+0000           00429 _DelayMs:       ;Function start
+               00430 ; 2 exit points
+               00431 ;       .line   94; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     void DelayMs(unsigned char Time)
+0000 0200      00432         MOV     r0x1002,A
+               00433 ;       .line   97; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(a=0;a<Time;a++)
+0001 0600      00434         CLR     r0x1003
+0002           00435 _00145_DS_:
+0002 2000      00436         MOV     A,r0x1002
+0003 0800      00437         SUB     A,r0x1003
+0004 6183      00438         JBTC    STATUS,0
+0005 A000      00439         JMP     _00147_DS_
+               00440 ;       .line   99; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(b=0;b<5;b++)
+0006 0600      00441         CLR     r0x1004
+0007           00442 _00142_DS_:
+               00443 ;       .line   101; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C    delayUs(48); //快1%
+0007 C030      00444         MOV     A,@0x30
+0008 8000      00445         CALL    _delayUs
+               00446 ;       .line   99; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(b=0;b<5;b++)
+0009 2A00      00447         INC     r0x1004
+000A C005      00448         MOV     A,@0x05
+000B 0800      00449         SUB     A,r0x1004
+000C 7183      00450         JBTS    STATUS,0
+000D A000      00451         JMP     _00142_DS_
+               00452 ;       .line   97; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(a=0;a<Time;a++)
+000E 2A00      00453         INC     r0x1003
+000F A000      00454         JMP     _00145_DS_
+               00455 ;       .line   104; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C    }
+0010           00456 _00147_DS_:
+0010 0082      00457         RET     
+               00458 ; exit point of _DelayMs
+               00459 
+               00460 ;***
+               00461 ;  pBlock Stats: dbName = C
+               00462 ;***
+               00463 ;has an exit
+               00464 ;2 compiler assigned registers:
+               00465 ;   r0x1000
+               00466 ;   r0x1001
+               00467 ;; Starting pCode block
+               00468 S_FILE_SPI__delayUs     code
+0000           00469 _delayUs:       ;Function start
+               00470 ; 2 exit points
+               00471 ;       .line   85; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     void delayUs(unsigned char Time)//
+0000 0200      00472         MOV     r0x1000,A
+               00473 ;       .line   88; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(a=0;a<Time;a++)
+0001 0600      00474         CLR     r0x1001
+0002           00475 _00133_DS_:
+0002 2000      00476         MOV     A,r0x1000
+0003 0800      00477         SUB     A,r0x1001
+0004 6183      00478         JBTC    STATUS,0
+0005 A000      00479         JMP     _00135_DS_
+               00480 ;       .line   90; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     NOP();
+0006 0000      00481         nop     
+               00482 ;       .line   88; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     for(a=0;a<Time;a++)
+0007 2A00      00483         INC     r0x1001
+0008 A000      00484         JMP     _00133_DS_
+               00485 ;       .line   92; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     }
+0009           00486 _00135_DS_:
+0009 0082      00487         RET     
+               00488 ; exit point of _delayUs
+               00489 
+               00490 ;***
+               00491 ;  pBlock Stats: dbName = C
+               00492 ;***
+               00493 ;has an exit
+               00494 ;functions called:
+               00495 ;   _DelayMs
+               00496 ;   _DelayMs
+               00497 ;2 compiler assigned registers:
+               00498 ;   r0x1005
+               00499 ;   r0x1006
+               00500 ;; Starting pCode block
+               00501 S_FILE_SPI__Read_DeviceID       code
+0000           00502 _Read_DeviceID: ;Function start
+               00503 ; 2 exit points
+               00504 ;       .line   39; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT6_2= 0;                                     //CS位拉低
+0000 4400      00505         BTC     _PORT6bits,2
+               00506 ;       .line   40; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSIBUF = 0xAB;                          //发送指令AB
+0001 C0AB      00507         MOV     A,@0xab
+0002 0200      00508         MOV     _SSIBUF,A
+               00509 ;       .line   41; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     RUN_EN = 1;
+0003 5E00      00510         BTS     _SSICON1bits,7
+               00511 ;       .line   42; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 1;
+0004 5000      00512         BTS     _PORT7bits,0
+0005           00513 _00109_DS_:
+               00514 ;       .line   44; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     while(RUN_EN);
+0005 6E00      00515         JBTC    _SSICON1bits,7
+0006 A000      00516         JMP     _00109_DS_
+               00517 ;       .line   45; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 0;
+0007 4000      00518         BTC     _PORT7bits,0
+               00519 ;       .line   47; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSIBUF = 0x00;
+0008 0600      00520         CLR     _SSIBUF
+               00521 ;       .line   48; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     RUN_EN = 1;
+0009 5E00      00522         BTS     _SSICON1bits,7
+               00523 ;       .line   49; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 1;    
+000A 5000      00524         BTS     _PORT7bits,0
+000B           00525 _00112_DS_:
+               00526 ;       .line   51; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     while(RUN_EN);
+000B 6E00      00527         JBTC    _SSICON1bits,7
+000C A000      00528         JMP     _00112_DS_
+               00529 ;       .line   52; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 0;
+000D 4000      00530         BTC     _PORT7bits,0
+               00531 ;       .line   54; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSIBUF = 0x00;
+000E 0600      00532         CLR     _SSIBUF
+               00533 ;       .line   55; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     RUN_EN = 1;
+000F 5E00      00534         BTS     _SSICON1bits,7
+               00535 ;       .line   56; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 1;
+0010 5000      00536         BTS     _PORT7bits,0
+0011           00537 _00115_DS_:
+               00538 ;       .line   58; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     while(RUN_EN);
+0011 6E00      00539         JBTC    _SSICON1bits,7
+0012 A000      00540         JMP     _00115_DS_
+               00541 ;       .line   59; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 0; 
+0013 4000      00542         BTC     _PORT7bits,0
+               00543 ;       .line   61; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSIBUF = 0x00;                          //发送24byte地址
+0014 0600      00544         CLR     _SSIBUF
+               00545 ;       .line   62; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     RUN_EN = 1;
+0015 5E00      00546         BTS     _SSICON1bits,7
+               00547 ;       .line   63; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 1;
+0016 5000      00548         BTS     _PORT7bits,0
+0017           00549 _00118_DS_:
+               00550 ;       .line   65; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     while(RUN_EN);
+0017 6E00      00551         JBTC    _SSICON1bits,7
+0018 A000      00552         JMP     _00118_DS_
+               00553 ;       .line   66; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 0;
+0019 4000      00554         BTC     _PORT7bits,0
+               00555 ;       .line   68; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSIBUF = 0x00;                          //发送空字节
+001A 0600      00556         CLR     _SSIBUF
+               00557 ;       .line   69; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     RUN_EN = 1;     
+001B 5E00      00558         BTS     _SSICON1bits,7
+               00559 ;       .line   70; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 1;            
+001C 5000      00560         BTS     _PORT7bits,0
+001D           00561 _00121_DS_:
+               00562 ;       .line   72; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     while(RUN_EN);
+001D 6E00      00563         JBTC    _SSICON1bits,7
+001E A000      00564         JMP     _00121_DS_
+               00565 ;       .line   73; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_0 = 0;
+001F 4000      00566         BTC     _PORT7bits,0
+               00567 ;       .line   74; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT6_2 = 1;                            //CS位拉高
+0020 5400      00568         BTS     _PORT6bits,2
+               00569 ;       .line   75; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     DelayMs(2); 
+0021 C002      00570         MOV     A,@0x02
+0022 8000      00571         CALL    _DelayMs
+               00572 ;       .line   77; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     if(SSIBUF == 0x4)                       //判断从机接收数据
+0023 2000      00573         MOV     A,_SSIBUF
+0024 D804      00574         XOR     A,@0x04
+0025 7583      00575         JBTS    STATUS,2
+0026 A000      00576         JMP     _00126_DS_
+               00577 ;       .line   79; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     PORT7_1 = !PORT7_1;
+0027 0600      00578         CLR     r0x1005
+0028 6200      00579         JBTC    _PORT7bits,1
+0029 2A00      00580         INC     r0x1005
+002A 2000      00581         MOV     A,r0x1005
+002B C000      00582         MOV     A,@0x00
+002C 6583      00583         JBTC    STATUS,2
+002D C001      00584         MOV     A,@0x01
+002E 0200      00585         MOV     r0x1005,A
+               00586 ;;1     MOV     r0x1006,A
+               00587 ;;99    MOV     A,r0x1006
+002F 3000      00588         RCA     r0x1005
+0030 7183      00589         JBTS    STATUS,0
+0031 4200      00590         BTC     _PORT7bits,1
+0032 6183      00591         JBTC    STATUS,0
+0033 5200      00592         BTS     _PORT7bits,1
+               00593 ;       .line   81; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     }
+0034           00594 _00126_DS_:
+0034 0082      00595         RET     
+               00596 ; exit point of _Read_DeviceID
+               00597 
+               00598 ;***
+               00599 ;  pBlock Stats: dbName = C
+               00600 ;***
+               00601 ;has an exit
+               00602 ;; Starting pCode block
+               00603 S_FILE_SPI__SPI_Init    code
+0000           00604 _SPI_Init:      ;Function start
+               00605 ; 2 exit points
+               00606 ;       .line   17; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSICON0 = 0xec;                         //bit7:SSIEN-三合一模块使能     
+0000 C0EC      00607         MOV     A,@0xec
+0001 0200      00608         MOV     _SSICON0,A
+               00609 ;       .line   22; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     SSICON1 = 0x1C; //模式0   //bit7:RUN_EN-发送开始        
+0002 C01C      00610         MOV     A,@0x1c
+0003 0200      00611         MOV     _SSICON1,A
+               00612 ;       .line   32; F:\3、程序包\2、DEMO编写\GPIO+AD\1-XC8M6600_DEMO\XC8M6600_DEMO\XC8M6600_DEMO-C\15_XC8M6600_SPI通信\XC8M6600_SPI_主机\FILE_SPI.C     }
+0004 0082      00613         RET     
+               00614 ; exit point of _SPI_Init
+               00615 
+               00616 
+               00617 ;       code size estimation:
+               00618 ;          84+    0 =    84 instructions (  168 byte)
+               00619 
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADATH                             000001A3
+ADATL                             000001A4
+ADCON0                            000001A6
+ADCON1                            000001A7
+CMPCON0                           000001EA
+CMPCON1                           000001EB
+CPUCON                            00000188
+DACON                             000001A5
+E2PCON                            000001E0
+E2PDATH                           000001E2
+E2PDATL                           000001E1
+EXINTCON                          000001AE
+I2CADDR                           000001E5
+IAR                               000001FF
+IHRCCAL                           00000189
+INTE0                             000001D6
+INTE1                             000001D7
+INTF0                             000001DA
+INTF1                             000001DB
+LEDCON                            000001F8
+LEDDT                             000001F9
+LEDRAM0                           000001F0
+LEDRAM1                           000001F1
+LEDRAM2                           000001F2
+LEDRAM3                           000001F3
+LEDRAM4                           000001F4
+LEDRAM5                           000001F5
+LEDRAM6                           000001F6
+LEDRAM7                           000001F7
+P5AE                              000001A0
+P5CON                             0000018D
+P5IWE                             0000019C
+P5PD                              00000193
+P5PH                              00000190
+P6AE                              000001A1
+P6CON                             0000018E
+P6IWE                             0000019D
+P6PD                              00000194
+P6PH                              00000191
+P7AE                              000001A2
+P7CON                             0000018F
+P7IWE                             0000019E
+P7PD                              00000195
+P7PH                              00000192
+PCH                               00000181
+PCL                               00000182
+PORT5                             0000018A
+PORT6                             0000018B
+PORT7                             0000018C
+PWM1DTL                           000001B2
+PWM21DTH                          000001B6
+PWM2DTL                           000001B3
+PWM3DTL                           000001B4
+PWM4DTL                           000001BA
+PWM54DTH                          000001BE
+PWM5DTL                           000001BB
+PWM6DTL                           000001BC
+PWM7CON                           000001C3
+PWM7DTL                           000001C2
+PWMCON1                           000001B7
+PWMCON2                           000001BF
+RSR                               00000180
+SSIBUF                            000001E6
+SSICON0                           000001E3
+SSICON1                           000001E4
+SSISR0                            000001E7
+SSISR1                            000001E8
+STATUS                            00000183
+STK00                             00000000
+STK01                             00000000
+STK02                             00000000
+STK03                             00000000
+STK04                             00000000
+STK05                             00000000
+STK06                             00000000
+TBRDH                             00000186
+TBRDL                             00000187
+TC0C                              000001C1
+TC0CON                            000001C0
+TC1CON                            000001B0
+TC1PRDL                           000001B1
+TC1PRDTH                          000001B5
+TC2CON                            000001B8
+TC2PRDL                           000001B9
+TC2PRDTH                          000001BD
+TC3CH                             000001CA
+TC3CL                             000001C9
+TC3CON                            000001C8
+TPRE                              000001AD
+VREFCAL                           000001AC
+WDTCON                            000001AF
+_00109_DS_                        00000005
+_00112_DS_                        0000000B
+_00115_DS_                        00000011
+_00118_DS_                        00000017
+_00121_DS_                        0000001D
+_00126_DS_                        00000034
+_00133_DS_                        00000002
+_00135_DS_                        00000009
+_00142_DS_                        00000007
+_00145_DS_                        00000002
+_00147_DS_                        00000010
+_ADATH                            00000000
+_ADATHbits                        00000000
+_ADATL                            00000000
+_ADATLbits                        00000000
+_ADCON0                           00000000
+_ADCON0bits                       00000000
+_ADCON1                           00000000
+_ADCON1bits                       00000000
+_CMPCON0                          00000000
+_CMPCON0bits                      00000000
+_CMPCON1                          00000000
+_CMPCON1bits                      00000000
+_CPUCON                           00000000
+_CPUCONbits                       00000000
+_DACON                            00000000
+_DACONbits                        00000000
+_DelayMs                          00000000
+_E2PCON                           00000000
+_E2PCONbits                       00000000
+_E2PDATH                          00000000
+_E2PDATHbits                      00000000
+_E2PDATL                          00000000
+_E2PDATLbits                      00000000
+_EXINTCON                         00000000
+_EXINTCONbits                     00000000
+_I2CADDR                          00000000
+_I2CADDRbits                      00000000
+_IAR                              00000000
+_IARbits                          00000000
+_IHRCCAL                          00000000
+_IHRCCALbits                      00000000
+_INTE0                            00000000
+_INTE0bits                        00000000
+_INTE1                            00000000
+_INTE1bits                        00000000
+_INTF0                            00000000
+_INTF0bits                        00000000
+_INTF1                            00000000
+_INTF1bits                        00000000
+_LEDCON                           00000000
+_LEDCONbits                       00000000
+_LEDDT                            00000000
+_LEDDTbits                        00000000
+_LEDRAM0                          00000000
+_LEDRAM0bits                      00000000
+_LEDRAM1                          00000000
+_LEDRAM1bits                      00000000
+_LEDRAM2                          00000000
+_LEDRAM2bits                      00000000
+_LEDRAM3                          00000000
+_LEDRAM3bits                      00000000
+_LEDRAM4                          00000000
+_LEDRAM4bits                      00000000
+_LEDRAM5                          00000000
+_LEDRAM5bits                      00000000
+_LEDRAM6                          00000000
+_LEDRAM6bits                      00000000
+_LEDRAM7                          00000000
+_LEDRAM7bits                      00000000
+_P5AE                             00000000
+_P5AEbits                         00000000
+_P5CON                            00000000
+_P5CONbits                        00000000
+_P5IWE                            00000000
+_P5IWEbits                        00000000
+_P5PD                             00000000
+_P5PDbits                         00000000
+_P5PH                             00000000
+_P5PHbits                         00000000
+_P6AE                             00000000
+_P6AEbits                         00000000
+_P6CON                            00000000
+_P6CONbits                        00000000
+_P6IWE                            00000000
+_P6IWEbits                        00000000
+_P6PD                             00000000
+_P6PDbits                         00000000
+_P6PH                             00000000
+_P6PHbits                         00000000
+_P7AE                             00000000
+_P7AEbits                         00000000
+_P7CON                            00000000
+_P7CONbits                        00000000
+_P7IWE                            00000000
+_P7IWEbits                        00000000
+_P7PD                             00000000
+_P7PDbits                         00000000
+_P7PH                             00000000
+_P7PHbits                         00000000
+_PCH                              00000000
+_PCHbits                          00000000
+_PCL                              00000000
+_PCLbits                          00000000
+_PORT5                            00000000
+_PORT5bits                        00000000
+_PORT6                            00000000
+_PORT6bits                        00000000
+_PORT7                            00000000
+_PORT7bits                        00000000
+_PWM1DTL                          00000000
+_PWM1DTLbits                      00000000
+_PWM21DTH                         00000000
+_PWM21DTHbits                     00000000
+_PWM2DTL                          00000000
+_PWM2DTLbits                      00000000
+_PWM3DTL                          00000000
+_PWM3DTLbits                      00000000
+_PWM4DTL                          00000000
+_PWM4DTLbits                      00000000
+_PWM54DTH                         00000000
+_PWM54DTHbits                     00000000
+_PWM5DTL                          00000000
+_PWM5DTLbits                      00000000
+_PWM6DTL                          00000000
+_PWM6DTLbits                      00000000
+_PWM7CON                          00000000
+_PWM7CONbits                      00000000
+_PWM7DTL                          00000000
+_PWM7DTLbits                      00000000
+_PWMCON1                          00000000
+_PWMCON1bits                      00000000
+_PWMCON2                          00000000
+_PWMCON2bits                      00000000
+_RSR                              00000000
+_RSRbits                          00000000
+_Read_DeviceID                    00000000
+_SPI_Init                         00000000
+_SSIBUF                           00000000
+_SSIBUFbits                       00000000
+_SSICON0                          00000000
+_SSICON0bits                      00000000
+_SSICON1                          00000000
+_SSICON1bits                      00000000
+_SSISR0                           00000000
+_SSISR0bits                       00000000
+_SSISR1                           00000000
+_SSISR1bits                       00000000
+_STATUS                           00000000
+_STATUSbits                       00000000
+_TBRDH                            00000000
+_TBRDHbits                        00000000
+_TBRDL                            00000000
+_TBRDLbits                        00000000
+_TC0C                             00000000
+_TC0CON                           00000000
+_TC0CONbits                       00000000
+_TC0Cbits                         00000000
+_TC1CON                           00000000
+_TC1CONbits                       00000000
+_TC1PRDL                          00000000
+_TC1PRDLbits                      00000000
+_TC1PRDTH                         00000000
+_TC1PRDTHbits                     00000000
+_TC2CON                           00000000
+_TC2CONbits                       00000000
+_TC2PRDL                          00000000
+_TC2PRDLbits                      00000000
+_TC2PRDTH                         00000000
+_TC2PRDTHbits                     00000000
+_TC3CH                            00000000
+_TC3CHbits                        00000000
+_TC3CL                            00000000
+_TC3CLbits                        00000000
+_TC3CON                           00000000
+_TC3CONbits                       00000000
+_TPRE                             00000000
+_TPREbits                         00000000
+_VREFCAL                          00000000
+_VREFCALbits                      00000000
+_WDTCON                           00000000
+_WDTCONbits                       00000000
+__xc8m6600                        00000001
+_delayUs                          00000000
+_file_clrRam                      00000000
+_file_init                        00000000
+_flag_key                         00000000
+_flag_mode                        00000000
+r0x1000                           00000001
+r0x1001                           00000002
+r0x1002                           00000003
+r0x1003                           00000004
+r0x1004                           00000005
+r0x1005                           00000000
+
+
+Errors   :       0
+Warnings :       0 reported,       0 suppressed
+Messages :       0 reported,       0 suppressed
+

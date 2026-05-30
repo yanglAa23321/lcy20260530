@@ -1,0 +1,261 @@
+sllink-0.13.6 alpha
+Map File - Created 8-15-2024  10:30:09
+ 
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                  STARTUP    UNKNOWN   00000000    program   0x000002
+     S_XC8E8611_E2__delay    UNKNOWN   0x000001    program   0x00000e
+                   .org_8    UNKNOWN   0x000008    program   0x00001e
+      S_XC8E8611_E2__main    UNKNOWN   0x000017    program   0x000068
+S_FILE_24C02__file_i2c_write8bit    UNKNOWN   0x00004b    program   0x000042
+S_FILE_24C02__file_i2c_read8bit    UNKNOWN   0x00006c    program   0x00003a
+S_XC8E8611_E2__File_UART_TX    UNKNOWN   0x000089    program   0x000036
+S_FILE_24C02__file_write24C02    UNKNOWN   0x0000a4    program   0x00002c
+S_FILE_24C02__i2c_Wait_ack    UNKNOWN   0x0000ba    program   0x00002a
+    S_FILE_24C02__delayMs    UNKNOWN   0x0000cf    program   0x000022
+S_FILE_24C02__file_read24C02    UNKNOWN   0x0000e0    program   0x000020
+S_FILE_24C02__file_i2c_readByte    UNKNOWN   0x0000f0    program   0x000020
+ S_XC8E8611_E2__file_init    UNKNOWN   0x000100    program   0x000020
+  S_FILE_24C02__i2c_start    UNKNOWN   0x000110    program   0x00001a
+S_FILE_24C02__file_i2c_writeByte    UNKNOWN   0x00011d    program   0x000018
+   S_FILE_24C02__i2c_stop    UNKNOWN   0x000129    program   0x000018
+S_FILE_24C02__file_delayUs    UNKNOWN   0x000135    program   0x000016
+S_XC8E8611_E2__file_ClrRam    UNKNOWN   0x000140    program   0x000016
+    S_FILE_24C02__delayUs    UNKNOWN   0x00014b    program   0x000014
+      S_FILE_24C02__mnack    UNKNOWN   0x000155    program   0x000012
+    S_FILE_24C02__i2c_ack    UNKNOWN   0x00015e    program   0x000012
+     UD_abs_XC8E8611_E2_0    romdata   00000000       data   0x000001
+     UD_abs_XC8E8611_E2_1    romdata   0x000001       data   0x000001
+         UDL_FILE_24C02_0    romdata   0x000002       data   0x000008
+          UD_FILE_24C02_0    romdata   0x00000a       data   0x000001
+          UD_FILE_24C02_1    romdata   0x00000b       data   0x000001
+          UD_FILE_24C02_2    romdata   0x00000c       data   0x000001
+          UD_FILE_24C02_3    romdata   0x00000d       data   0x000001
+          UD_FILE_24C02_4    romdata   0x00000e       data   0x000001
+          UD_FILE_24C02_5    romdata   0x00000f       data   0x000001
+          UD_FILE_24C02_6    romdata   0x000010       data   0x000001
+         UD_XC8E8611_E2_0    romdata   0x000011       data   0x000001
+         UD_XC8E8611_E2_1    romdata   0x000012       data   0x000001
+         UD_XC8E8611_E2_2    romdata   0x000013       data   0x000001
+         UD_XC8E8611_E2_3    romdata   0x000014       data   0x000001
+         UD_XC8E8611_E2_4    romdata   0x000015       data   0x000001
+         UD_XC8E8611_E2_5    romdata   0x000016       data   0x000001
+                sharebank    romdata   0x000020       data   0x000007
+      UD_abs_xc8p8610_180    romdata   0x000180       data   0x000001
+      UD_abs_xc8p8610_181    romdata   0x000181       data   0x000001
+      UD_abs_xc8p8610_182    romdata   0x000182       data   0x000001
+      UD_abs_xc8p8610_183    romdata   0x000183       data   0x000001
+      UD_abs_xc8p8610_184    romdata   0x000184       data   0x000001
+      UD_abs_xc8p8610_185    romdata   0x000185       data   0x000001
+      UD_abs_xc8p8610_186    romdata   0x000186       data   0x000001
+      UD_abs_xc8p8610_187    romdata   0x000187       data   0x000001
+      UD_abs_xc8p8610_188    romdata   0x000188       data   0x000001
+      UD_abs_xc8p8610_189    romdata   0x000189       data   0x000001
+      UD_abs_xc8p8610_18b    romdata   0x00018b       data   0x000001
+      UD_abs_xc8p8610_18e    romdata   0x00018e       data   0x000001
+      UD_abs_xc8p8610_191    romdata   0x000191       data   0x000001
+      UD_abs_xc8p8610_194    romdata   0x000194       data   0x000001
+      UD_abs_xc8p8610_19a    romdata   0x00019a       data   0x000001
+      UD_abs_xc8p8610_19d    romdata   0x00019d       data   0x000001
+      UD_abs_xc8p8610_1a1    romdata   0x0001a1       data   0x000001
+      UD_abs_xc8p8610_1a4    romdata   0x0001a4       data   0x000001
+      UD_abs_xc8p8610_1a5    romdata   0x0001a5       data   0x000001
+      UD_abs_xc8p8610_1a6    romdata   0x0001a6       data   0x000001
+      UD_abs_xc8p8610_1a7    romdata   0x0001a7       data   0x000001
+      UD_abs_xc8p8610_1af    romdata   0x0001af       data   0x000001
+      UD_abs_xc8p8610_1b0    romdata   0x0001b0       data   0x000001
+      UD_abs_xc8p8610_1b1    romdata   0x0001b1       data   0x000001
+      UD_abs_xc8p8610_1b2    romdata   0x0001b2       data   0x000001
+      UD_abs_xc8p8610_1b3    romdata   0x0001b3       data   0x000001
+      UD_abs_xc8p8610_1b4    romdata   0x0001b4       data   0x000001
+      UD_abs_xc8p8610_1b5    romdata   0x0001b5       data   0x000001
+      UD_abs_xc8p8610_1b6    romdata   0x0001b6       data   0x000001
+      UD_abs_xc8p8610_1be    romdata   0x0001be       data   0x000001
+      UD_abs_xc8p8610_1bf    romdata   0x0001bf       data   0x000001
+      UD_abs_xc8p8610_1c6    romdata   0x0001c6       data   0x000001
+      UD_abs_xc8p8610_1d6    romdata   0x0001d6       data   0x000001
+      UD_abs_xc8p8610_1da    romdata   0x0001da       data   0x000001
+      UD_abs_xc8p8610_1ff    romdata   0x0001ff       data   0x000001
+ 
+                              Program Memory Usage
+                               Start         End
+                           ---------   ---------
+                            0x0000e0    0x0000ef
+                            0x0000a4    0x0000b9
+                            0x0000f0    0x0000ff
+                            0x00011d    0x000128
+                            0x00006c    0x000088
+                            0x00004b    0x00006b
+                            0x000155    0x00015d
+                            0x00015e    0x000166
+                            0x0000ba    0x0000ce
+                            0x000129    0x000134
+                            0x000110    0x00011c
+                            0x0000cf    0x0000df
+                            0x00014b    0x000154
+                            0x000135    0x00013f
+                            00000000    00000000
+                            0x000017    0x00004a
+                            0x000001    0x000007
+                            0x000089    0x0000a3
+                            0x000100    0x00010f
+                            0x000140    0x00014a
+                            0x000008    0x000016
+ 
+                            359 program addresses used
+ 
+                              Symbols
+                     Name    Address   Location    Storage File
+                ---------  ---------  ---------  --------- ---------
+              _reg_AckCnt   0x00000a       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+            _i2c_dataTemp   0x00000b       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                 _i2c_cnt   0x00000c       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                   _r_add   0x00000d       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                _w24_data   0x00000e       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  _data24   0x00000f       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+              _flag_mode8   0x000010       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100C   0x000002       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100D   0x000003       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100E   0x000004       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100F   0x000005       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x1010   0x000006       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x1009   0x000007       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100A   0x000008       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                  r0x100B   0x000009       data     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+          _file_read24C02   0x0000e0    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+         _file_write24C02   0x0000a4    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+       _file_i2c_readByte   0x0000f0    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+      _file_i2c_writeByte   0x00011d    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+       _file_i2c_read8bit   0x00006c    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00171_DS_   0x000071    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00166_DS_   0x00007a    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00169_DS_   0x000086    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00170_DS_   0x000087    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+      _file_i2c_write8bit   0x00004b    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00160_DS_   0x000052    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00157_DS_   0x00005e    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00158_DS_   0x00005f    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                   _mnack   0x000155    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                 _i2c_ack   0x00015e    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+            _i2c_Wait_ack   0x0000ba    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00140_DS_   0x0000c1    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00142_DS_   0x0000cb    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00143_DS_   0x0000ce    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                _i2c_stop   0x000129    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _i2c_start   0x000110    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                 _delayMs   0x0000cf    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00123_DS_   0x0000d1    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00120_DS_   0x0000d6    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00125_DS_   0x0000df    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                 _delayUs   0x00014b    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00111_DS_   0x00014d    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+               _00113_DS_   0x000154    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+            _file_delayUs   0x000135    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\FILE_24C02.asm
+                    STK06   0x000020       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK05   0x000021       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK04   0x000022       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK03   0x000023       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK02   0x000024       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK01   0x000025       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    STK00   0x000026       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _reg_temp1   0x000011       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _reg_temp2   0x000012       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _reg_temp3   0x000013       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+           _R_UART_TX_BUF   0x000014       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+           _R_UART_TX_CNT   0x000015       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+         _R_UART_TX_DELAY   0x000016       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                  _A_BUFF   00000000       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                 _R3_BUFF   0x000001       data     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    _main   0x000017    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _00136_DS_   0x000019    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _00131_DS_   0x000048    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                   _delay   0x000001    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+          File_Delay_26us   0x000001    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+             Delay_26us_1   0x000004    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+            _File_UART_TX   0x000089    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                    Start   0x00008e    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+_S_XC8E8611_E2__File_UART_TX_000007   0x000090    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+_S_XC8E8611_E2__File_UART_TX_000008   0x000091    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+              Uart_TxData   0x000093    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                   Send_1   0x000096    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                   Send_0   0x000099    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                 Send_Dly   0x00009b    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                     Stop   0x00009e    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _file_init   0x000100    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+             _file_ClrRam   0x000140    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _00113_DS_   0x000142    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _00111_DS_   0x000149    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                 _int_isr   0x000167    program     extern F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+               _00106_DS_   0x000012    program     static F:\3、程序包\2、demo编写\9、改看门狗\GPIO+E2\XC8E8611_Dmeo\XC8E8611_EEPROM_c\obj\XC8E8611_E2.asm
+                 _RSRbits   0x000180       data     extern xc8p8610.asm
+                     _RSR   0x000180       data     extern xc8p8610.asm
+                 _PCHbits   0x000181       data     extern xc8p8610.asm
+                     _PCH   0x000181       data     extern xc8p8610.asm
+                 _PCLbits   0x000182       data     extern xc8p8610.asm
+                     _PCL   0x000182       data     extern xc8p8610.asm
+              _STATUSbits   0x000183       data     extern xc8p8610.asm
+                  _STATUS   0x000183       data     extern xc8p8610.asm
+              _TC0CONbits   0x000184       data     extern xc8p8610.asm
+                  _TC0CON   0x000184       data     extern xc8p8610.asm
+                _TC0Cbits   0x000185       data     extern xc8p8610.asm
+                    _TC0C   0x000185       data     extern xc8p8610.asm
+               _TBRDHbits   0x000186       data     extern xc8p8610.asm
+                   _TBRDH   0x000186       data     extern xc8p8610.asm
+               _TBRDLbits   0x000187       data     extern xc8p8610.asm
+                   _TBRDL   0x000187       data     extern xc8p8610.asm
+              _CPUCONbits   0x000188       data     extern xc8p8610.asm
+                  _CPUCON   0x000188       data     extern xc8p8610.asm
+             _IHRCCALbits   0x000189       data     extern xc8p8610.asm
+                 _IHRCCAL   0x000189       data     extern xc8p8610.asm
+               _PORT6bits   0x00018b       data     extern xc8p8610.asm
+                   _PORT6   0x00018b       data     extern xc8p8610.asm
+               _P6CONbits   0x00018e       data     extern xc8p8610.asm
+                   _P6CON   0x00018e       data     extern xc8p8610.asm
+                _P6PHbits   0x000191       data     extern xc8p8610.asm
+                    _P6PH   0x000191       data     extern xc8p8610.asm
+                _P6PDbits   0x000194       data     extern xc8p8610.asm
+                    _P6PD   0x000194       data     extern xc8p8610.asm
+              _P6HSWDbits   0x00019a       data     extern xc8p8610.asm
+                  _P6HSWD   0x00019a       data     extern xc8p8610.asm
+               _P6IWEbits   0x00019d       data     extern xc8p8610.asm
+                   _P6IWE   0x00019d       data     extern xc8p8610.asm
+               _P6ADEbits   0x0001a1       data     extern xc8p8610.asm
+                   _P6ADE   0x0001a1       data     extern xc8p8610.asm
+               _ADATLbits   0x0001a4       data     extern xc8p8610.asm
+                   _ADATL   0x0001a4       data     extern xc8p8610.asm
+                _ADISbits   0x0001a5       data     extern xc8p8610.asm
+                    _ADIS   0x0001a5       data     extern xc8p8610.asm
+              _ADCON0bits   0x0001a6       data     extern xc8p8610.asm
+                  _ADCON0   0x0001a6       data     extern xc8p8610.asm
+              _ADCON1bits   0x0001a7       data     extern xc8p8610.asm
+                  _ADCON1   0x0001a7       data     extern xc8p8610.asm
+              _WDTCONbits   0x0001af       data     extern xc8p8610.asm
+                  _WDTCON   0x0001af       data     extern xc8p8610.asm
+              _TC1CONbits   0x0001b0       data     extern xc8p8610.asm
+                  _TC1CON   0x0001b0       data     extern xc8p8610.asm
+             _TC1PRDLbits   0x0001b1       data     extern xc8p8610.asm
+                 _TC1PRDL   0x0001b1       data     extern xc8p8610.asm
+             _PWM1DTLbits   0x0001b2       data     extern xc8p8610.asm
+                 _PWM1DTL   0x0001b2       data     extern xc8p8610.asm
+             _PWM2DTLbits   0x0001b3       data     extern xc8p8610.asm
+                 _PWM2DTL   0x0001b3       data     extern xc8p8610.asm
+             _PWM3DTLbits   0x0001b4       data     extern xc8p8610.asm
+                 _PWM3DTL   0x0001b4       data     extern xc8p8610.asm
+            _TC1PRDTHbits   0x0001b5       data     extern xc8p8610.asm
+                _TC1PRDTH   0x0001b5       data     extern xc8p8610.asm
+            _PWM23DTHbits   0x0001b6       data     extern xc8p8610.asm
+                _PWM23DTH   0x0001b6       data     extern xc8p8610.asm
+               _WDTCHbits   0x0001be       data     extern xc8p8610.asm
+                   _WDTCH   0x0001be       data     extern xc8p8610.asm
+               _WDTCLbits   0x0001bf       data     extern xc8p8610.asm
+                   _WDTCL   0x0001bf       data     extern xc8p8610.asm
+               _PWMISbits   0x0001c6       data     extern xc8p8610.asm
+                   _PWMIS   0x0001c6       data     extern xc8p8610.asm
+                _INTEbits   0x0001d6       data     extern xc8p8610.asm
+                    _INTE   0x0001d6       data     extern xc8p8610.asm
+                _INTFbits   0x0001da       data     extern xc8p8610.asm
+                    _INTF   0x0001da       data     extern xc8p8610.asm
+                 _IARbits   0x0001ff       data     extern xc8p8610.asm
+                     _IAR   0x0001ff       data     extern xc8p8610.asm
+ 

@@ -1,0 +1,1312 @@
+sllink-0.13.6 alpha
+Listing File Generated: 4-3-2026  12:57:20
+ 
+ 
+Address  Value    Disassembly              Source
+-------  -----    -----------              ------
+                                           ;--------------------------------------------------------
+                                           ; File Created by SLCC : free open source ANSI-C Compiler
+                                           ; Version 3.6.0 #Sep 28 2025 (MSVC)
+                                           ;--------------------------------------------------------
+                                           ; SL port for the RISC core
+                                           ;--------------------------------------------------------
+                                           ;	.file	"D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C"
+                                           	list	p=XC8M6600
+                                           	radix dec
+                                           	include "XC8M6600.inc"
+                                                   LIST                                                                  
+                                           ; XC8M6600.INC  Standard Header File, Version 1.00
+                                                   NOLIST                                                                
+                                           ;--------------------------------------------------------
+                                           ; external declarations
+                                           ;--------------------------------------------------------
+                                           	extern	_file_project_init
+                                           	extern	_file_PWM
+                                           	extern	_file_Timer
+                                           	extern	_file_scanKey
+                                           	extern	_file_keyDeal
+                                           	extern	_file_SLEEP
+                                           	extern	_file_CAP
+                                           	extern	_file_CAP_lvbo
+                                           	extern	_file_UART
+                                           	extern	_file_UART_DATE
+                                           	extern	_file_UART_TXD
+                                           	extern	_file_adcSet
+                                           	extern	_file_adc_start
+                                           	extern	_file_INT
+                                           	extern	_file_IDLEWake_slep
+                                           	extern	_file_CMP
+                                           	extern	_file_LED
+                                           	extern	_file_RTC
+                                           	extern	_file_LCD
+                                           	extern	_file_display
+                                           	extern	_file_led_out
+                                           	extern	_EEPROM_WRITE_BYTE
+                                           	extern	_EEPROM_READ_BYTE
+                                           	extern	_file_clr_allseg
+                                           	extern	_delayMs
+                                           	extern	_RSRbits
+                                           	extern	_PCHbits
+                                           	extern	_PCLbits
+                                           	extern	_STATUSbits
+                                           	extern	_TBRDHbits
+                                           	extern	_TBRDLbits
+                                           	extern	_CPUCONbits
+                                           	extern	_IHRCCALbits
+                                           	extern	_PORT5bits
+                                           	extern	_PORT6bits
+                                           	extern	_PORT7bits
+                                           	extern	_P5CONbits
+                                           	extern	_P6CONbits
+                                           	extern	_P7CONbits
+                                           	extern	_P5PHbits
+                                           	extern	_P6PHbits
+                                           	extern	_P7PHbits
+                                           	extern	_P5PDbits
+                                           	extern	_P6PDbits
+                                           	extern	_P7PDbits
+                                           	extern	_P5IWEbits
+                                           	extern	_P6IWEbits
+                                           	extern	_P7IWEbits
+                                           	extern	_P5AEbits
+                                           	extern	_P6AEbits
+                                           	extern	_P7AEbits
+                                           	extern	_ADATHbits
+                                           	extern	_ADATLbits
+                                           	extern	_DACONbits
+                                           	extern	_ADCON0bits
+                                           	extern	_ADCON1bits
+                                           	extern	_VREFCALbits
+                                           	extern	_TPREbits
+                                           	extern	_EXINTCONbits
+                                           	extern	_WDTCONbits
+                                           	extern	_TC1CONbits
+                                           	extern	_TC1PRDLbits
+                                           	extern	_PWM1DTLbits
+                                           	extern	_PWM2DTLbits
+                                           	extern	_PWM3DTLbits
+                                           	extern	_TC1PRDTHbits
+                                           	extern	_PWM21DTHbits
+                                           	extern	_PWMCON1bits
+                                           	extern	_TC2CONbits
+                                           	extern	_TC2PRDLbits
+                                           	extern	_PWM4DTLbits
+                                           	extern	_PWM5DTLbits
+                                           	extern	_PWM6DTLbits
+                                           	extern	_TC2PRDTHbits
+                                           	extern	_PWM54DTHbits
+                                           	extern	_PWMCON2bits
+                                           	extern	_TC0CONbits
+                                           	extern	_TC0Cbits
+                                           	extern	_PWM7DTLbits
+                                           	extern	_PWM7CONbits
+                                           	extern	_TC3CONbits
+                                           	extern	_TC3CLbits
+                                           	extern	_TC3CHbits
+                                           	extern	_INTE0bits
+                                           	extern	_INTE1bits
+                                           	extern	_INTF0bits
+                                           	extern	_INTF1bits
+                                           	extern	_E2PCONbits
+                                           	extern	_E2PDATLbits
+                                           	extern	_E2PDATHbits
+                                           	extern	_SSICON0bits
+                                           	extern	_SSICON1bits
+                                           	extern	_I2CADDRbits
+                                           	extern	_SSIBUFbits
+                                           	extern	_SSISR0bits
+                                           	extern	_SSISR1bits
+                                           	extern	_CMPCON0bits
+                                           	extern	_CMPCON1bits
+                                           	extern	_LEDRAM0bits
+                                           	extern	_LEDRAM1bits
+                                           	extern	_LEDRAM2bits
+                                           	extern	_LEDRAM3bits
+                                           	extern	_LEDRAM4bits
+                                           	extern	_LEDRAM5bits
+                                           	extern	_LEDRAM6bits
+                                           	extern	_LEDRAM7bits
+                                           	extern	_LEDCONbits
+                                           	extern	_LEDDTbits
+                                           	extern	_IARbits
+                                           	extern	_E2PDAT_READH
+                                           	extern	_E2PDAT_READL
+                                           	extern	_flag_mode
+                                           	extern	_flag_key
+                                           	extern	_RSR
+                                           	extern	_PCH
+                                           	extern	_PCL
+                                           	extern	_STATUS
+                                           	extern	_TBRDH
+                                           	extern	_TBRDL
+                                           	extern	_CPUCON
+                                           	extern	_IHRCCAL
+                                           	extern	_PORT5
+                                           	extern	_PORT6
+                                           	extern	_PORT7
+                                           	extern	_P5CON
+                                           	extern	_P6CON
+                                           	extern	_P7CON
+                                           	extern	_P5PH
+                                           	extern	_P6PH
+                                           	extern	_P7PH
+                                           	extern	_P5PD
+                                           	extern	_P6PD
+                                           	extern	_P7PD
+                                           	extern	_P5IWE
+                                           	extern	_P6IWE
+                                           	extern	_P7IWE
+                                           	extern	_P5AE
+                                           	extern	_P6AE
+                                           	extern	_P7AE
+                                           	extern	_ADATH
+                                           	extern	_ADATL
+                                           	extern	_DACON
+                                           	extern	_ADCON0
+                                           	extern	_ADCON1
+                                           	extern	_VREFCAL
+                                           	extern	_TPRE
+                                           	extern	_EXINTCON
+                                           	extern	_WDTCON
+                                           	extern	_TC1CON
+                                           	extern	_TC1PRDL
+                                           	extern	_PWM1DTL
+                                           	extern	_PWM2DTL
+                                           	extern	_PWM3DTL
+                                           	extern	_TC1PRDTH
+                                           	extern	_PWM21DTH
+                                           	extern	_PWMCON1
+                                           	extern	_TC2CON
+                                           	extern	_TC2PRDL
+                                           	extern	_PWM4DTL
+                                           	extern	_PWM5DTL
+                                           	extern	_PWM6DTL
+                                           	extern	_TC2PRDTH
+                                           	extern	_PWM54DTH
+                                           	extern	_PWMCON2
+                                           	extern	_TC0CON
+                                           	extern	_TC0C
+                                           	extern	_PWM7DTL
+                                           	extern	_PWM7CON
+                                           	extern	_TC3CON
+                                           	extern	_TC3CL
+                                           	extern	_TC3CH
+                                           	extern	_INTE0
+                                           	extern	_INTE1
+                                           	extern	_INTF0
+                                           	extern	_INTF1
+                                           	extern	_E2PCON
+                                           	extern	_E2PDATL
+                                           	extern	_E2PDATH
+                                           	extern	_SSICON0
+                                           	extern	_SSICON1
+                                           	extern	_I2CADDR
+                                           	extern	_SSIBUF
+                                           	extern	_SSISR0
+                                           	extern	_SSISR1
+                                           	extern	_CMPCON0
+                                           	extern	_CMPCON1
+                                           	extern	_LEDRAM0
+                                           	extern	_LEDRAM1
+                                           	extern	_LEDRAM2
+                                           	extern	_LEDRAM3
+                                           	extern	_LEDRAM4
+                                           	extern	_LEDRAM5
+                                           	extern	_LEDRAM6
+                                           	extern	_LEDRAM7
+                                           	extern	_LEDCON
+                                           	extern	_LEDDT
+                                           	extern	_IAR
+                                           ;--------------------------------------------------------
+                                           ; global declarations
+                                           ;--------------------------------------------------------
+                                           	global	_file_init
+                                           	global	_file_clrRam
+                                           	global	_int_isr
+                                           	global	_main
+                                           	global	_E2PDAT
+                                           
+                                           	global STK06
+                                           	global STK05
+                                           	global STK04
+                                           	global STK03
+                                           	global STK02
+                                           	global STK01
+                                           	global STK00
+                                           
+                                           sharebank udata_ovr 0x0020
+                                           STK06	res 1
+                                           STK05	res 1
+                                           STK04	res 1
+                                           STK03	res 1
+                                           STK02	res 1
+                                           STK01	res 1
+                                           STK00	res 1
+                                           
+                                           ;--------------------------------------------------------
+                                           ; global definitions
+                                           ;--------------------------------------------------------
+                                           UD_XC8M6600_MAIN_0	udata
+                                           _E2PDAT	res	2
+                                           
+                                           ;--------------------------------------------------------
+                                           ; absolute symbol definitions
+                                           ;--------------------------------------------------------
+                                           ;--------------------------------------------------------
+                                           ; compiler-defined variables
+                                           ;--------------------------------------------------------
+                                           UDL_XC8M6600_MAIN_0	udata
+                                           r0x1009	res	1
+                                           r0x1005	res	1
+                                           r0x1006	res	1
+                                           r0x1008	res	1
+                                           ;--------------------------------------------------------
+                                           ; initialized data
+                                           ;--------------------------------------------------------
+                                           
+                                           ;@Allocation info for local variables in function 'int_isr'
+                                           ;@int_isr file_clrRam               Allocated to registers ;size:2
+                                           ;@int_isr file_init                 Allocated to registers ;size:2
+                                           ;@int_isr file_project_init         Allocated to registers ;size:2
+                                           ;@int_isr file_PWM                  Allocated to registers ;size:2
+                                           ;@int_isr file_Timer                Allocated to registers ;size:2
+                                           ;@int_isr file_scanKey              Allocated to registers ;size:2
+                                           ;@int_isr file_keyDeal              Allocated to registers ;size:2
+                                           ;@int_isr file_SLEEP                Allocated to registers ;size:2
+                                           ;@int_isr file_CAP                  Allocated to registers ;size:2
+                                           ;@int_isr file_CAP_lvbo             Allocated to registers ;size:2
+                                           ;@int_isr file_UART                 Allocated to registers ;size:2
+                                           ;@int_isr file_UART_DATE            Allocated to registers ;size:2
+                                           ;@int_isr file_UART_TXD             Allocated to registers ;size:2
+                                           ;@int_isr file_adcSet               Allocated to registers ;size:2
+                                           ;@int_isr file_adc_start            Allocated to registers ;size:2
+                                           ;@int_isr file_INT                  Allocated to registers ;size:2
+                                           ;@int_isr file_IDLEWake_slep        Allocated to registers ;size:2
+                                           ;@int_isr file_CMP                  Allocated to registers ;size:2
+                                           ;@int_isr file_LED                  Allocated to registers ;size:2
+                                           ;@int_isr file_RTC                  Allocated to registers ;size:2
+                                           ;@int_isr file_LCD                  Allocated to registers ;size:2
+                                           ;@int_isr file_display              Allocated to registers ;size:2
+                                           ;@int_isr file_led_out              Allocated to registers ;size:2
+                                           ;@int_isr EEPROM_WRITE_BYTE         Allocated to registers ;size:2
+                                           ;@int_isr EEPROM_READ_BYTE          Allocated to registers ;size:2
+                                           ;@int_isr file_clr_allseg           Allocated to registers ;size:2
+                                           ;@int_isr delayMs                   Allocated to registers ;size:2
+                                           ;@int_isr int_isr                   Allocated to registers ;size:2
+                                           ;@int_isr RSRbits                   Allocated to registers ;size:1
+                                           ;@int_isr PCHbits                   Allocated to registers ;size:1
+                                           ;@int_isr PCLbits                   Allocated to registers ;size:1
+                                           ;@int_isr STATUSbits                Allocated to registers ;size:1
+                                           ;@int_isr TBRDHbits                 Allocated to registers ;size:1
+                                           ;@int_isr TBRDLbits                 Allocated to registers ;size:1
+                                           ;@int_isr CPUCONbits                Allocated to registers ;size:1
+                                           ;@int_isr IHRCCALbits               Allocated to registers ;size:1
+                                           ;@int_isr PORT5bits                 Allocated to registers ;size:1
+                                           ;@int_isr PORT6bits                 Allocated to registers ;size:1
+                                           ;@int_isr PORT7bits                 Allocated to registers ;size:1
+                                           ;@int_isr P5CONbits                 Allocated to registers ;size:1
+                                           ;@int_isr P6CONbits                 Allocated to registers ;size:1
+                                           ;@int_isr P7CONbits                 Allocated to registers ;size:1
+                                           ;@int_isr P5PHbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6PHbits                  Allocated to registers ;size:1
+                                           ;@int_isr P7PHbits                  Allocated to registers ;size:1
+                                           ;@int_isr P5PDbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6PDbits                  Allocated to registers ;size:1
+                                           ;@int_isr P7PDbits                  Allocated to registers ;size:1
+                                           ;@int_isr P5IWEbits                 Allocated to registers ;size:1
+                                           ;@int_isr P6IWEbits                 Allocated to registers ;size:1
+                                           ;@int_isr P7IWEbits                 Allocated to registers ;size:1
+                                           ;@int_isr P5AEbits                  Allocated to registers ;size:1
+                                           ;@int_isr P6AEbits                  Allocated to registers ;size:1
+                                           ;@int_isr P7AEbits                  Allocated to registers ;size:1
+                                           ;@int_isr ADATHbits                 Allocated to registers ;size:1
+                                           ;@int_isr ADATLbits                 Allocated to registers ;size:1
+                                           ;@int_isr DACONbits                 Allocated to registers ;size:1
+                                           ;@int_isr ADCON0bits                Allocated to registers ;size:1
+                                           ;@int_isr ADCON1bits                Allocated to registers ;size:1
+                                           ;@int_isr VREFCALbits               Allocated to registers ;size:1
+                                           ;@int_isr TPREbits                  Allocated to registers ;size:1
+                                           ;@int_isr EXINTCONbits              Allocated to registers ;size:1
+                                           ;@int_isr WDTCONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC1CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM1DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM2DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM3DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWM21DTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWMCON1bits               Allocated to registers ;size:1
+                                           ;@int_isr TC2CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM4DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM5DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM6DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWM54DTHbits              Allocated to registers ;size:1
+                                           ;@int_isr PWMCON2bits               Allocated to registers ;size:1
+                                           ;@int_isr TC0CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC0Cbits                  Allocated to registers ;size:1
+                                           ;@int_isr PWM7DTLbits               Allocated to registers ;size:1
+                                           ;@int_isr PWM7CONbits               Allocated to registers ;size:1
+                                           ;@int_isr TC3CONbits                Allocated to registers ;size:1
+                                           ;@int_isr TC3CLbits                 Allocated to registers ;size:1
+                                           ;@int_isr TC3CHbits                 Allocated to registers ;size:1
+                                           ;@int_isr INTE0bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTE1bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTF0bits                 Allocated to registers ;size:1
+                                           ;@int_isr INTF1bits                 Allocated to registers ;size:1
+                                           ;@int_isr E2PCONbits                Allocated to registers ;size:1
+                                           ;@int_isr E2PDATLbits               Allocated to registers ;size:1
+                                           ;@int_isr E2PDATHbits               Allocated to registers ;size:1
+                                           ;@int_isr SSICON0bits               Allocated to registers ;size:1
+                                           ;@int_isr SSICON1bits               Allocated to registers ;size:1
+                                           ;@int_isr I2CADDRbits               Allocated to registers ;size:1
+                                           ;@int_isr SSIBUFbits                Allocated to registers ;size:1
+                                           ;@int_isr SSISR0bits                Allocated to registers ;size:1
+                                           ;@int_isr SSISR1bits                Allocated to registers ;size:1
+                                           ;@int_isr CMPCON0bits               Allocated to registers ;size:1
+                                           ;@int_isr CMPCON1bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM0bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM1bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM2bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM3bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM4bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM5bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM6bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM7bits               Allocated to registers ;size:1
+                                           ;@int_isr LEDCONbits                Allocated to registers ;size:1
+                                           ;@int_isr LEDDTbits                 Allocated to registers ;size:1
+                                           ;@int_isr IARbits                   Allocated to registers ;size:1
+                                           ;@int_isr E2PDAT_READH              Allocated to registers ;size:1
+                                           ;@int_isr E2PDAT_READL              Allocated to registers ;size:1
+                                           ;@int_isr flag_mode                 Allocated to registers ;size:1
+                                           ;@int_isr flag_key                  Allocated to registers ;size:1
+                                           ;@int_isr E2PDAT                    Allocated to registers ;size:2
+                                           ;@int_isr RSR                       Allocated to registers ;size:1
+                                           ;@int_isr PCH                       Allocated to registers ;size:1
+                                           ;@int_isr PCL                       Allocated to registers ;size:1
+                                           ;@int_isr STATUS                    Allocated to registers ;size:1
+                                           ;@int_isr TBRDH                     Allocated to registers ;size:1
+                                           ;@int_isr TBRDL                     Allocated to registers ;size:1
+                                           ;@int_isr CPUCON                    Allocated to registers ;size:1
+                                           ;@int_isr IHRCCAL                   Allocated to registers ;size:1
+                                           ;@int_isr PORT5                     Allocated to registers ;size:1
+                                           ;@int_isr PORT6                     Allocated to registers ;size:1
+                                           ;@int_isr PORT7                     Allocated to registers ;size:1
+                                           ;@int_isr P5CON                     Allocated to registers ;size:1
+                                           ;@int_isr P6CON                     Allocated to registers ;size:1
+                                           ;@int_isr P7CON                     Allocated to registers ;size:1
+                                           ;@int_isr P5PH                      Allocated to registers ;size:1
+                                           ;@int_isr P6PH                      Allocated to registers ;size:1
+                                           ;@int_isr P7PH                      Allocated to registers ;size:1
+                                           ;@int_isr P5PD                      Allocated to registers ;size:1
+                                           ;@int_isr P6PD                      Allocated to registers ;size:1
+                                           ;@int_isr P7PD                      Allocated to registers ;size:1
+                                           ;@int_isr P5IWE                     Allocated to registers ;size:1
+                                           ;@int_isr P6IWE                     Allocated to registers ;size:1
+                                           ;@int_isr P7IWE                     Allocated to registers ;size:1
+                                           ;@int_isr P5AE                      Allocated to registers ;size:1
+                                           ;@int_isr P6AE                      Allocated to registers ;size:1
+                                           ;@int_isr P7AE                      Allocated to registers ;size:1
+                                           ;@int_isr ADATH                     Allocated to registers ;size:1
+                                           ;@int_isr ADATL                     Allocated to registers ;size:1
+                                           ;@int_isr DACON                     Allocated to registers ;size:1
+                                           ;@int_isr ADCON0                    Allocated to registers ;size:1
+                                           ;@int_isr ADCON1                    Allocated to registers ;size:1
+                                           ;@int_isr VREFCAL                   Allocated to registers ;size:1
+                                           ;@int_isr TPRE                      Allocated to registers ;size:1
+                                           ;@int_isr EXINTCON                  Allocated to registers ;size:1
+                                           ;@int_isr WDTCON                    Allocated to registers ;size:1
+                                           ;@int_isr TC1CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM1DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM2DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM3DTL                   Allocated to registers ;size:1
+                                           ;@int_isr TC1PRDTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWM21DTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWMCON1                   Allocated to registers ;size:1
+                                           ;@int_isr TC2CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM4DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM5DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM6DTL                   Allocated to registers ;size:1
+                                           ;@int_isr TC2PRDTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWM54DTH                  Allocated to registers ;size:1
+                                           ;@int_isr PWMCON2                   Allocated to registers ;size:1
+                                           ;@int_isr TC0CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC0C                      Allocated to registers ;size:1
+                                           ;@int_isr PWM7DTL                   Allocated to registers ;size:1
+                                           ;@int_isr PWM7CON                   Allocated to registers ;size:1
+                                           ;@int_isr TC3CON                    Allocated to registers ;size:1
+                                           ;@int_isr TC3CL                     Allocated to registers ;size:1
+                                           ;@int_isr TC3CH                     Allocated to registers ;size:1
+                                           ;@int_isr INTE0                     Allocated to registers ;size:1
+                                           ;@int_isr INTE1                     Allocated to registers ;size:1
+                                           ;@int_isr INTF0                     Allocated to registers ;size:1
+                                           ;@int_isr INTF1                     Allocated to registers ;size:1
+                                           ;@int_isr E2PCON                    Allocated to registers ;size:1
+                                           ;@int_isr E2PDATL                   Allocated to registers ;size:1
+                                           ;@int_isr E2PDATH                   Allocated to registers ;size:1
+                                           ;@int_isr SSICON0                   Allocated to registers ;size:1
+                                           ;@int_isr SSICON1                   Allocated to registers ;size:1
+                                           ;@int_isr I2CADDR                   Allocated to registers ;size:1
+                                           ;@int_isr SSIBUF                    Allocated to registers ;size:1
+                                           ;@int_isr SSISR0                    Allocated to registers ;size:1
+                                           ;@int_isr SSISR1                    Allocated to registers ;size:1
+                                           ;@int_isr CMPCON0                   Allocated to registers ;size:1
+                                           ;@int_isr CMPCON1                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM0                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM1                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM2                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM3                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM4                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM5                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM6                   Allocated to registers ;size:1
+                                           ;@int_isr LEDRAM7                   Allocated to registers ;size:1
+                                           ;@int_isr LEDCON                    Allocated to registers ;size:1
+                                           ;@int_isr LEDDT                     Allocated to registers ;size:1
+                                           ;@int_isr IAR                       Allocated to registers ;size:1
+                                           ;@end Allocation info for local variables in function 'int_isr';
+                                           
+                                           ;--------------------------------------------------------
+                                           ; overlayable items in internal ram 
+                                           ;--------------------------------------------------------
+                                           ;	udata_ovr
+                                           ;--------------------------------------------------------
+                                           ; reset vector 
+                                           ;--------------------------------------------------------
+                                           STARTUP	code 0x0000
+addr:000000   inc:a01d                          jmp	0x1d                 	jmp	_main
+                                           ;--------------------------------------------------------
+                                           ; interrupt and initialization code
+                                           ;--------------------------------------------------------
+                                           c_interrupt	code	0x0003
+                                           __sdcc_interrupt:
+                                           ;***
+                                           ;  pBlock Stats: dbName = I
+                                           ;***
+                                           ;2 compiler assigned registers:
+                                           ;   r0x1009
+                                           ;   r0x100A
+                                           ;; Starting pCode block
+                                           _int_isr:	;Function start
+                                           ; 0 exit points
+                                           ;	.line	27; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	__asm__("org 0x08");	//ÖÐ¶ÏÈë¿ÚµØÖ·
+                                           	org	0x08
+                                           ;	.line	29; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	if(TC0IF)				//bit0:TC0IFÇå0
+addr:000008   inc:71db                          jbts	0x1db, 0            	JBTS	_INTF1bits,0
+addr:000009   inc:a01c                          jmp	0x1c                 	JMP	END_OF_INTERRUPT
+                                           ;	.line	31; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	INTF1 = 0xfe;
+addr:00000a   inc:c0fe                          mov	a, @0xfe             	MOV	A,@0xfe
+addr:00000b   inc:03db                          mov	0x1db, a             	MOV	_INTF1,A
+                                           ;	.line	32; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	TC0C += 6;
+addr:00000c   inc:c006                          mov	a, @0x6              	MOV	A,@0x06
+addr:00000d   inc:1fc1                          add	0x1c1, a             	ADD	_TC0C,A
+                                           ;	.line	33; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	bit_time_1ms = 1;
+addr:00000e   inc:540f                          bts	0xf, 0x2             	BTS	_flag_mode,2
+                                           ;	.line	34; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	PORT7_0 = !PORT7_0;
+addr:00000f   inc:0600                          clr	0                    	CLR	r0x1009
+addr:000010   inc:618c                          jbtc	0x18c, 0            	JBTC	_PORT7bits,0
+addr:000011   inc:2a00                          inc	0                    	INC	r0x1009
+addr:000012   inc:2000                          mov	a, 0                 	MOV	A,r0x1009
+addr:000013   inc:c000                          mov	a, @0                	MOV	A,@0x00
+addr:000014   inc:6583                          jbtc	0x183, 0x2          	JBTC	STATUS,2
+addr:000015   inc:c001                          mov	a, @0x1              	MOV	A,@0x01
+addr:000016   inc:0200                          mov	0, a                 	MOV	r0x1009,A
+                                           ;;1	MOV	r0x100A,A
+                                           ;;99	MOV	A,r0x100A
+addr:000017   inc:3000                          rca	0                    	RCA	r0x1009
+addr:000018   inc:7183                          jbts	0x183, 0            	JBTS	STATUS,0
+addr:000019   inc:418c                          btc	0x18c, 0             	BTC	_PORT7bits,0
+addr:00001a   inc:6183                          jbtc	0x183, 0            	JBTC	STATUS,0
+addr:00001b   inc:518c                          bts	0x18c, 0             	BTS	_PORT7bits,0
+                                           ;	.line	36; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	}
+                                           END_OF_INTERRUPT:
+addr:00001c   inc:0083                          reti                     	RETI	
+                                           
+                                           ;--------------------------------------------------------
+                                           ; code
+                                           ;--------------------------------------------------------
+                                           code_XC8M6600_MAIN	code
+                                           ;***
+                                           ;  pBlock Stats: dbName = M
+                                           ;***
+                                           ;has an exit
+                                           ;functions called:
+                                           ;   _file_clrRam
+                                           ;   _file_init
+                                           ;   _EEPROM_WRITE_BYTE
+                                           ;   _EEPROM_READ_BYTE
+                                           ;   _file_clrRam
+                                           ;   _file_init
+                                           ;   _EEPROM_WRITE_BYTE
+                                           ;   _EEPROM_READ_BYTE
+                                           ;6 compiler assigned registers:
+                                           ;   STK01
+                                           ;   STK00
+                                           ;   r0x1005
+                                           ;   r0x1006
+                                           ;   r0x1007
+                                           ;   r0x1008
+                                           ;; Starting pCode block
+                                           S_XC8M6600_MAIN__main	code
+                                           _main:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	84; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	file_clrRam();			//ÇåRAM
+addr:00001d   inc:808b                          call	0x8b                	CALL	_file_clrRam
+                                           ;	.line	85; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	file_init();			//io¼Ä´æÆ÷³õÊ¼»¯
+addr:00001e   inc:8044                          call	0x44                	CALL	_file_init
+                                           ;	.line	86; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	EI();					//´ò¿ª×ÜÖÐ¶Ï
+addr:00001f   inc:0080                          ei                       	ei	
+                                           _00126_DS_:
+                                           ;	.line	89; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	CWDT();	
+addr:000020   inc:0004                          cwdt                     	CWDT	
+                                           ;	.line	90; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	if(!bit_W_en)		//Ð´Ò»´Î
+addr:000021   inc:600f                          jbtc	0xf, 0              	JBTC	_flag_mode,0
+addr:000022   inc:a040                          jmp	0x40                 	JMP	_00124_DS_
+                                           ;	.line	92; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	EEPROM_WRITE_BYTE(0xa5,0x5a,0x00);//0x00µØÖ·Ð´Èë0xa55a
+addr:000023   inc:c000                          mov	a, @0                	MOV	A,@0x00
+addr:000024   inc:0225                          mov	0x25, a              	MOV	STK01,A
+addr:000025   inc:c05a                          mov	a, @0x5a             	MOV	A,@0x5a
+addr:000026   inc:0226                          mov	0x26, a              	MOV	STK00,A
+addr:000027   inc:c0a5                          mov	a, @0xa5             	MOV	A,@0xa5
+addr:000028   inc:8064                          call	0x64                	CALL	_EEPROM_WRITE_BYTE
+                                           ;	.line	93; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	NOP();
+addr:000029   inc:0000                          nop                      	nop	
+                                           ;	.line	94; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	NOP();
+addr:00002a   inc:0000                          nop                      	nop	
+                                           ;	.line	95; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	NOP();
+addr:00002b   inc:0000                          nop                      	nop	
+                                           ;	.line	96; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	EEPROM_READ_BYTE(0x00);//¶Á0x00µØÖ·Êý¾Ý£¬´æÈëE2PDAT_READH/L
+addr:00002c   inc:c000                          mov	a, @0                	MOV	A,@0x00
+addr:00002d   inc:807f                          call	0x7f                	CALL	_EEPROM_READ_BYTE
+                                           ;	.line	97; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	E2PDAT = E2PDAT_READH<<8;
+addr:00002e   inc:2009                          mov	a, 0x9               	MOV	A,_E2PDAT_READH
+addr:00002f   inc:0208                          mov	0x8, a               	MOV	(_E2PDAT + 1),A
+addr:000030   inc:0201                          mov	0x1, a               	MOV	r0x1005,A
+addr:000031   inc:0602                          clr	0x2                  	CLR	r0x1006
+                                           ;;103	MOV	A,r0x1005
+addr:000032   inc:0607                          clr	0x7                  	CLR	_E2PDAT
+                                           ;	.line	98; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	E2PDAT += E2PDAT_READL;
+addr:000033   inc:200a                          mov	a, 0xa               	MOV	A,_E2PDAT_READL
+addr:000034   inc:0201                          mov	0x1, a               	MOV	r0x1005,A
+addr:000035   inc:0602                          clr	0x2                  	CLR	r0x1006
+                                           ;;102	MOV	A,r0x1005
+                                           ;;100	MOV	r0x1007,A
+addr:000036   inc:c000                          mov	a, @0                	MOV	A,@0x00
+addr:000037   inc:0203                          mov	0x3, a               	MOV	r0x1008,A
+                                           ;;101	MOV	A,r0x1007
+addr:000038   inc:2001                          mov	a, 0x1               	MOV	A,r0x1005
+addr:000039   inc:1e07                          add	0x7, a               	ADD	_E2PDAT,A
+addr:00003a   inc:2003                          mov	a, 0x3               	MOV	A,r0x1008
+addr:00003b   inc:2003                          mov	a, 0x3               	MOV	A,r0x1008
+addr:00003c   inc:6183                          jbtc	0x183, 0            	JBTC	STATUS,0
+addr:00003d   inc:3c03                          ija	0x3                  	IJA	r0x1008
+addr:00003e   inc:1e08                          add	0x8, a               	ADD	(_E2PDAT + 1),A
+                                           ;	.line	99; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	bit_W_en = 1;
+addr:00003f   inc:500f                          bts	0xf, 0               	BTS	_flag_mode,0
+                                           _00124_DS_:
+                                           ;	.line	101; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	NOP();
+addr:000040   inc:0000                          nop                      	nop	
+                                           ;	.line	102; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	NOP();
+addr:000041   inc:0000                          nop                      	nop	
+addr:000042   inc:a020                          jmp	0x20                 	JMP	_00126_DS_
+                                           ;	.line	104; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	}
+addr:000043   inc:0082                          ret                      	RET	
+                                           ; exit point of _main
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_XC8M6600_MAIN__file_init	code
+                                           _file_init:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	51; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	DI();
+addr:000044   inc:0081                          di                       	di	
+                                           ;	.line	52; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	WDTCON = 0;				//close WDT
+addr:000045   inc:07af                          clr	0x1af                	CLR	_WDTCON
+                                           ;	.line	53; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	MTP_POWER = 1;
+addr:000046   inc:5b86                          bts	0x186, 0x5           	BTS	_TBRDHbits,5
+                                           ;	.line	54; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	VDD_POWER = 1;
+addr:000047   inc:5986                          bts	0x186, 0x4           	BTS	_TBRDHbits,4
+                                           ;	.line	55; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	TC0C = 6;				//(256-TC0C) * 1/Fcpu * TC0·ÖÆµ
+addr:000048   inc:c006                          mov	a, @0x6              	MOV	A,@0x06
+addr:000049   inc:03c1                          mov	0x1c1, a             	MOV	_TC0C,A
+                                           ;	.line	56; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	TC0CON = 0x8b;			//bit5=0,P62ÎªÊä³ö¿Ú
+addr:00004a   inc:c08b                          mov	a, @0x8b             	MOV	A,@0x8b
+addr:00004b   inc:03c0                          mov	0x1c0, a             	MOV	_TC0CON,A
+                                           ;	.line	58; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	PORT5 = 0x00;			//P5¿ÚÊä³öµÍ
+addr:00004c   inc:078a                          clr	0x18a                	CLR	_PORT5
+                                           ;	.line	59; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	PORT6 = 0x00;			//P6
+addr:00004d   inc:078b                          clr	0x18b                	CLR	_PORT6
+                                           ;	.line	60; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	PORT7 = 0x00;			//P7
+addr:00004e   inc:078c                          clr	0x18c                	CLR	_PORT7
+                                           ;	.line	62; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P5CON = 0x00;			//P5¿ÚÉèÎªÊä³ö 0:out 1:in
+addr:00004f   inc:078d                          clr	0x18d                	CLR	_P5CON
+                                           ;	.line	63; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P6CON = 0x00;			//P6
+addr:000050   inc:078e                          clr	0x18e                	CLR	_P6CON
+                                           ;	.line	64; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P7CON = 0x00;			//P7
+addr:000051   inc:078f                          clr	0x18f                	CLR	_P7CON
+                                           ;	.line	66; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P5PH = 0xff;			//P5ÉÏÀ­ 0:enadle 
+addr:000052   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:000053   inc:0390                          mov	0x190, a             	MOV	_P5PH,A
+                                           ;	.line	67; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P6PH = 0xff;			//P6
+addr:000054   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:000055   inc:0391                          mov	0x191, a             	MOV	_P6PH,A
+                                           ;	.line	68; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P7PH = 0xff;			//P7
+addr:000056   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:000057   inc:0392                          mov	0x192, a             	MOV	_P7PH,A
+                                           ;	.line	70; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P5PD = 0xff;			//P5ÏÂÀ­ 0:enadle
+addr:000058   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:000059   inc:0393                          mov	0x193, a             	MOV	_P5PD,A
+                                           ;	.line	71; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P6PD = 0xff;			//P6
+addr:00005a   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00005b   inc:0394                          mov	0x194, a             	MOV	_P6PD,A
+                                           ;	.line	72; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	P7PD = 0xff;			//P7
+addr:00005c   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00005d   inc:0395                          mov	0x195, a             	MOV	_P7PD,A
+                                           ;	.line	74; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	INTE1 = 0x01;			//bit0:TC0ÖÐ¶Ï
+addr:00005e   inc:c001                          mov	a, @0x1              	MOV	A,@0x01
+addr:00005f   inc:03d7                          mov	0x1d7, a             	MOV	_INTE1,A
+                                           ;	.line	75; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	INTE0 = 0x0;			//
+addr:000060   inc:07d6                          clr	0x1d6                	CLR	_INTE0
+                                           ;	.line	76; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	INTF1 = 0;
+addr:000061   inc:07db                          clr	0x1db                	CLR	_INTF1
+                                           ;	.line	77; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	INTF0 = 0;
+addr:000062   inc:07da                          clr	0x1da                	CLR	_INTF0
+                                           ;	.line	78; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	}
+addr:000063   inc:0082                          ret                      	RET	
+                                           ; exit point of _file_init
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_XC8M6600_MAIN__file_clrRam	code
+                                           _file_clrRam:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	42; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	for(RSR = 0x00;RSR < 0xFF;RSR++)	//ÇåÁã BANK0 RAM 
+addr:00008b   inc:0780                          clr	0x180                	CLR	_RSR
+                                           _00114_DS_:
+addr:00008c   inc:c0ff                          mov	a, @0xff             	MOV	A,@0xff
+addr:00008d   inc:0980                          sub	a, 0x180             	SUB	A,_RSR
+addr:00008e   inc:6183                          jbtc	0x183, 0            	JBTC	STATUS,0
+addr:00008f   inc:a093                          jmp	0x93                 	JMP	_00112_DS_
+                                           ;	.line	43; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	{IAR = 0;}
+addr:000090   inc:07ff                          clr	0x1ff                	CLR	_IAR
+                                           ;	.line	42; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	for(RSR = 0x00;RSR < 0xFF;RSR++)	//ÇåÁã BANK0 RAM 
+addr:000091   inc:2b80                          inc	0x180                	INC	_RSR
+addr:000092   inc:a08c                          jmp	0x8c                 	JMP	_00114_DS_
+                                           _00112_DS_:
+                                           ;	.line	44; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	IAR = 0;
+addr:000093   inc:07ff                          clr	0x1ff                	CLR	_IAR
+                                           ;	.line	45; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\XC8M6600_MAIN.C	}
+addr:000094   inc:0082                          ret                      	RET	
+                                           ; exit point of _file_clrRam
+                                           
+                                           
+                                           ;	code size estimation:
+                                           ;	   94+    0 =    94 instructions (  188 byte)
+                                           
+                                           	end
+                                           ;--------------------------------------------------------
+                                           ; File Created by SLCC : free open source ANSI-C Compiler
+                                           ; Version 3.6.0 #Sep 28 2025 (MSVC)
+                                           ;--------------------------------------------------------
+                                           ; SL port for the RISC core
+                                           ;--------------------------------------------------------
+                                           ;	.file	"D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C"
+                                           	list	p=XC8M6600
+                                           	radix dec
+                                           	include "XC8M6600.inc"
+                                                   LIST                                                                  
+                                           ; XC8M6600.INC  Standard Header File, Version 1.00
+                                                   NOLIST                                                                
+                                           ;--------------------------------------------------------
+                                           ; external declarations
+                                           ;--------------------------------------------------------
+                                           	extern	_file_clrRam
+                                           	extern	_file_init
+                                           	extern	_file_project_init
+                                           	extern	_file_PWM
+                                           	extern	_file_Timer
+                                           	extern	_file_scanKey
+                                           	extern	_file_keyDeal
+                                           	extern	_file_SLEEP
+                                           	extern	_file_CAP
+                                           	extern	_file_CAP_lvbo
+                                           	extern	_file_UART
+                                           	extern	_file_UART_DATE
+                                           	extern	_file_UART_TXD
+                                           	extern	_file_adcSet
+                                           	extern	_file_adc_start
+                                           	extern	_file_INT
+                                           	extern	_file_IDLEWake_slep
+                                           	extern	_file_CMP
+                                           	extern	_file_LED
+                                           	extern	_file_RTC
+                                           	extern	_file_LCD
+                                           	extern	_file_display
+                                           	extern	_file_led_out
+                                           	extern	_file_clr_allseg
+                                           	extern	_delayMs
+                                           	extern	_RSRbits
+                                           	extern	_PCHbits
+                                           	extern	_PCLbits
+                                           	extern	_STATUSbits
+                                           	extern	_TBRDHbits
+                                           	extern	_TBRDLbits
+                                           	extern	_CPUCONbits
+                                           	extern	_IHRCCALbits
+                                           	extern	_PORT5bits
+                                           	extern	_PORT6bits
+                                           	extern	_PORT7bits
+                                           	extern	_P5CONbits
+                                           	extern	_P6CONbits
+                                           	extern	_P7CONbits
+                                           	extern	_P5PHbits
+                                           	extern	_P6PHbits
+                                           	extern	_P7PHbits
+                                           	extern	_P5PDbits
+                                           	extern	_P6PDbits
+                                           	extern	_P7PDbits
+                                           	extern	_P5IWEbits
+                                           	extern	_P6IWEbits
+                                           	extern	_P7IWEbits
+                                           	extern	_P5AEbits
+                                           	extern	_P6AEbits
+                                           	extern	_P7AEbits
+                                           	extern	_ADATHbits
+                                           	extern	_ADATLbits
+                                           	extern	_DACONbits
+                                           	extern	_ADCON0bits
+                                           	extern	_ADCON1bits
+                                           	extern	_VREFCALbits
+                                           	extern	_TPREbits
+                                           	extern	_EXINTCONbits
+                                           	extern	_WDTCONbits
+                                           	extern	_TC1CONbits
+                                           	extern	_TC1PRDLbits
+                                           	extern	_PWM1DTLbits
+                                           	extern	_PWM2DTLbits
+                                           	extern	_PWM3DTLbits
+                                           	extern	_TC1PRDTHbits
+                                           	extern	_PWM21DTHbits
+                                           	extern	_PWMCON1bits
+                                           	extern	_TC2CONbits
+                                           	extern	_TC2PRDLbits
+                                           	extern	_PWM4DTLbits
+                                           	extern	_PWM5DTLbits
+                                           	extern	_PWM6DTLbits
+                                           	extern	_TC2PRDTHbits
+                                           	extern	_PWM54DTHbits
+                                           	extern	_PWMCON2bits
+                                           	extern	_TC0CONbits
+                                           	extern	_TC0Cbits
+                                           	extern	_PWM7DTLbits
+                                           	extern	_PWM7CONbits
+                                           	extern	_TC3CONbits
+                                           	extern	_TC3CLbits
+                                           	extern	_TC3CHbits
+                                           	extern	_INTE0bits
+                                           	extern	_INTE1bits
+                                           	extern	_INTF0bits
+                                           	extern	_INTF1bits
+                                           	extern	_E2PCONbits
+                                           	extern	_E2PDATLbits
+                                           	extern	_E2PDATHbits
+                                           	extern	_SSICON0bits
+                                           	extern	_SSICON1bits
+                                           	extern	_I2CADDRbits
+                                           	extern	_SSIBUFbits
+                                           	extern	_SSISR0bits
+                                           	extern	_SSISR1bits
+                                           	extern	_CMPCON0bits
+                                           	extern	_CMPCON1bits
+                                           	extern	_LEDRAM0bits
+                                           	extern	_LEDRAM1bits
+                                           	extern	_LEDRAM2bits
+                                           	extern	_LEDRAM3bits
+                                           	extern	_LEDRAM4bits
+                                           	extern	_LEDRAM5bits
+                                           	extern	_LEDRAM6bits
+                                           	extern	_LEDRAM7bits
+                                           	extern	_LEDCONbits
+                                           	extern	_LEDDTbits
+                                           	extern	_IARbits
+                                           	extern	_RSR
+                                           	extern	_PCH
+                                           	extern	_PCL
+                                           	extern	_STATUS
+                                           	extern	_TBRDH
+                                           	extern	_TBRDL
+                                           	extern	_CPUCON
+                                           	extern	_IHRCCAL
+                                           	extern	_PORT5
+                                           	extern	_PORT6
+                                           	extern	_PORT7
+                                           	extern	_P5CON
+                                           	extern	_P6CON
+                                           	extern	_P7CON
+                                           	extern	_P5PH
+                                           	extern	_P6PH
+                                           	extern	_P7PH
+                                           	extern	_P5PD
+                                           	extern	_P6PD
+                                           	extern	_P7PD
+                                           	extern	_P5IWE
+                                           	extern	_P6IWE
+                                           	extern	_P7IWE
+                                           	extern	_P5AE
+                                           	extern	_P6AE
+                                           	extern	_P7AE
+                                           	extern	_ADATH
+                                           	extern	_ADATL
+                                           	extern	_DACON
+                                           	extern	_ADCON0
+                                           	extern	_ADCON1
+                                           	extern	_VREFCAL
+                                           	extern	_TPRE
+                                           	extern	_EXINTCON
+                                           	extern	_WDTCON
+                                           	extern	_TC1CON
+                                           	extern	_TC1PRDL
+                                           	extern	_PWM1DTL
+                                           	extern	_PWM2DTL
+                                           	extern	_PWM3DTL
+                                           	extern	_TC1PRDTH
+                                           	extern	_PWM21DTH
+                                           	extern	_PWMCON1
+                                           	extern	_TC2CON
+                                           	extern	_TC2PRDL
+                                           	extern	_PWM4DTL
+                                           	extern	_PWM5DTL
+                                           	extern	_PWM6DTL
+                                           	extern	_TC2PRDTH
+                                           	extern	_PWM54DTH
+                                           	extern	_PWMCON2
+                                           	extern	_TC0CON
+                                           	extern	_TC0C
+                                           	extern	_PWM7DTL
+                                           	extern	_PWM7CON
+                                           	extern	_TC3CON
+                                           	extern	_TC3CL
+                                           	extern	_TC3CH
+                                           	extern	_INTE0
+                                           	extern	_INTE1
+                                           	extern	_INTF0
+                                           	extern	_INTF1
+                                           	extern	_E2PCON
+                                           	extern	_E2PDATL
+                                           	extern	_E2PDATH
+                                           	extern	_SSICON0
+                                           	extern	_SSICON1
+                                           	extern	_I2CADDR
+                                           	extern	_SSIBUF
+                                           	extern	_SSISR0
+                                           	extern	_SSISR1
+                                           	extern	_CMPCON0
+                                           	extern	_CMPCON1
+                                           	extern	_LEDRAM0
+                                           	extern	_LEDRAM1
+                                           	extern	_LEDRAM2
+                                           	extern	_LEDRAM3
+                                           	extern	_LEDRAM4
+                                           	extern	_LEDRAM5
+                                           	extern	_LEDRAM6
+                                           	extern	_LEDRAM7
+                                           	extern	_LEDCON
+                                           	extern	_LEDDT
+                                           	extern	_IAR
+                                           
+                                           	extern STK06
+                                           	extern STK05
+                                           	extern STK04
+                                           	extern STK03
+                                           	extern STK02
+                                           	extern STK01
+                                           	extern STK00
+                                           ;--------------------------------------------------------
+                                           ; global declarations
+                                           ;--------------------------------------------------------
+                                           	global	_EEPROM_READ_BYTE
+                                           	global	_EEPROM_WRITE_BYTE
+                                           	global	_E2PDAT_READH
+                                           	global	_E2PDAT_READL
+                                           	global	_reg_EEPDATH
+                                           	global	_reg_EEPDATL
+                                           	global	_reg_EEPADR
+                                           	global	_reg_delay_count
+                                           	global	_flag_mode
+                                           	global	_flag_key
+                                           
+                                           ;--------------------------------------------------------
+                                           ; global definitions
+                                           ;--------------------------------------------------------
+                                           UD_FILE_EEPROM_0	udata
+                                           _E2PDAT_READH	res	1
+                                           
+                                           UD_FILE_EEPROM_1	udata
+                                           _E2PDAT_READL	res	1
+                                           
+                                           UD_FILE_EEPROM_2	udata
+                                           _reg_EEPDATH	res	1
+                                           
+                                           UD_FILE_EEPROM_3	udata
+                                           _reg_EEPDATL	res	1
+                                           
+                                           UD_FILE_EEPROM_4	udata
+                                           _reg_EEPADR	res	1
+                                           
+                                           UD_FILE_EEPROM_5	udata
+                                           _reg_delay_count	res	1
+                                           
+                                           UD_FILE_EEPROM_6	udata
+                                           _flag_mode	res	1
+                                           
+                                           UD_FILE_EEPROM_7	udata
+                                           _flag_key	res	1
+                                           
+                                           ;--------------------------------------------------------
+                                           ; absolute symbol definitions
+                                           ;--------------------------------------------------------
+                                           ;--------------------------------------------------------
+                                           ; compiler-defined variables
+                                           ;--------------------------------------------------------
+                                           UDL_FILE_EEPROM_0	udata
+                                           r0x1001	res	1
+                                           r0x1002	res	1
+                                           r0x1003	res	1
+                                           ;--------------------------------------------------------
+                                           ; initialized data
+                                           ;--------------------------------------------------------
+                                           
+                                           ;@Allocation info for local variables in function 'EEPROM_WRITE_BYTE'
+                                           ;@EEPROM_WRITE_BYTE file_clrRam               Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_init                 Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_project_init         Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_PWM                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_Timer                Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_scanKey              Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_keyDeal              Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_SLEEP                Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_CAP                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_CAP_lvbo             Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_UART                 Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_UART_DATE            Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_UART_TXD             Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_adcSet               Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_adc_start            Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_INT                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_IDLEWake_slep        Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_CMP                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_LED                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_RTC                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_LCD                  Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_display              Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_led_out              Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE EEPROM_READ_BYTE          Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE file_clr_allseg           Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE delayMs                   Allocated to registers ;size:2
+                                           ;@EEPROM_WRITE_BYTE RSRbits                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PCHbits                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PCLbits                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE STATUSbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TBRDHbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TBRDLbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CPUCONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE IHRCCALbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT5bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT6bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT7bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5CONbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6CONbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7CONbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5PHbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6PHbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7PHbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5PDbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6PDbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7PDbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5IWEbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6IWEbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7IWEbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5AEbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6AEbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7AEbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADATHbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADATLbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE DACONbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADCON0bits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADCON1bits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE VREFCALbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TPREbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE EXINTCONbits              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE WDTCONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1CONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1PRDLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM1DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM2DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM3DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1PRDTHbits              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM21DTHbits              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWMCON1bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2CONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2PRDLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM4DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM5DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM6DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2PRDTHbits              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM54DTHbits              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWMCON2bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC0CONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC0Cbits                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM7DTLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM7CONbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CLbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CHbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTE0bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTE1bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTF0bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTF1bits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PCONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDATLbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDATHbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSICON0bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSICON1bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE I2CADDRbits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSIBUFbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSISR0bits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSISR1bits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CMPCON0bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CMPCON1bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM0bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM1bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM2bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM3bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM4bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM5bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM6bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM7bits               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDCONbits                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDDTbits                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE IARbits                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDAT_READH              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDAT_READL              Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPDATH               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPDATL               Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPADR                Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_delay_count           Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE flag_mode                 Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE flag_key                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPADR                Allocated to registers r0x1003 ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPDATL               Allocated to registers r0x1002 ;size:1
+                                           ;@EEPROM_WRITE_BYTE reg_EEPDATH               Allocated to registers r0x1001 ;size:1
+                                           ;@EEPROM_WRITE_BYTE RSR                       Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PCH                       Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PCL                       Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE STATUS                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TBRDH                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TBRDL                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CPUCON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE IHRCCAL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT5                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT6                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PORT7                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5CON                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6CON                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7CON                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5PH                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6PH                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7PH                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5PD                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6PD                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7PD                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5IWE                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6IWE                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7IWE                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P5AE                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P6AE                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE P7AE                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADATH                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADATL                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE DACON                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADCON0                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE ADCON1                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE VREFCAL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TPRE                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE EXINTCON                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE WDTCON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1CON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1PRDL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM1DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM2DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM3DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC1PRDTH                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM21DTH                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWMCON1                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2CON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2PRDL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM4DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM5DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM6DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC2PRDTH                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM54DTH                  Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWMCON2                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC0CON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC0C                      Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM7DTL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE PWM7CON                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CL                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE TC3CH                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTE0                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTE1                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTF0                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE INTF1                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PCON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDATL                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE E2PDATH                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSICON0                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSICON1                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE I2CADDR                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSIBUF                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSISR0                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE SSISR1                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CMPCON0                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE CMPCON1                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM0                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM1                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM2                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM3                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM4                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM5                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM6                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDRAM7                   Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDCON                    Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE LEDDT                     Allocated to registers ;size:1
+                                           ;@EEPROM_WRITE_BYTE IAR                       Allocated to registers ;size:1
+                                           ;@end Allocation info for local variables in function 'EEPROM_WRITE_BYTE';
+                                           ;@Allocation info for local variables in function 'EEPROM_READ_BYTE'
+                                           ;@EEPROM_READ_BYTE reg_EEPADR                Allocated to registers ;size:1
+                                           ;@end Allocation info for local variables in function 'EEPROM_READ_BYTE';
+                                           
+                                           ;--------------------------------------------------------
+                                           ; overlayable items in internal ram 
+                                           ;--------------------------------------------------------
+                                           ;	udata_ovr
+                                           ;--------------------------------------------------------
+                                           ; code
+                                           ;--------------------------------------------------------
+                                           code_FILE_EEPROM	code
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;; Starting pCode block
+                                           S_FILE_EEPROM__EEPROM_READ_BYTE	code
+                                           _EEPROM_READ_BYTE:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	39; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	void EEPROM_READ_BYTE(unsigned char reg_EEPADR)
+addr:00007f   inc:0387                          mov	0x187, a             	MOV	_TBRDL,A
+                                           ;	.line	42; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PRDEN = 1;				//¶ÁÊ¹ÄÜ
+addr:000080   inc:53e0                          bts	0x1e0, 0x1           	BTS	_E2PCONbits,1
+                                           ;	.line	43; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000081   inc:0000                          nop                      	nop	
+                                           ;	.line	44; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000082   inc:0000                          nop                      	nop	
+                                           ;	.line	45; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000083   inc:0000                          nop                      	nop	
+                                           ;	.line	46; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000084   inc:0000                          nop                      	nop	
+                                           ;	.line	47; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000085   inc:0000                          nop                      	nop	
+                                           ;	.line	48; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	NOP();
+addr:000086   inc:0000                          nop                      	nop	
+                                           ;	.line	52; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	__endasm;
+addr:000087   inc:f609                          tbrd	0x9                 	TBRD	_E2PDAT_READH
+addr:000088   inc:020a                          mov	0xa, a               	MOV	_E2PDAT_READL,a
+                                           	
+                                           ;	.line	53; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PRDEN = 0;
+addr:000089   inc:43e0                          btc	0x1e0, 0x1           	BTC	_E2PCONbits,1
+                                           ;	.line	54; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	}
+addr:00008a   inc:0082                          ret                      	RET	
+                                           ; exit point of _EEPROM_READ_BYTE
+                                           
+                                           ;***
+                                           ;  pBlock Stats: dbName = C
+                                           ;***
+                                           ;has an exit
+                                           ;5 compiler assigned registers:
+                                           ;   r0x1001
+                                           ;   STK00
+                                           ;   r0x1002
+                                           ;   STK01
+                                           ;   r0x1003
+                                           ;; Starting pCode block
+                                           S_FILE_EEPROM__EEPROM_WRITE_BYTE	code
+                                           _EEPROM_WRITE_BYTE:	;Function start
+                                           ; 2 exit points
+                                           ;	.line	16; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	void EEPROM_WRITE_BYTE(unsigned char reg_EEPDATH,unsigned char reg_EEPDATL,unsigned char reg_EEPADR)
+addr:000064   inc:0204                          mov	0x4, a               	MOV	r0x1001,A
+addr:000065   inc:2026                          mov	a, 0x26              	MOV	A,STK00
+addr:000066   inc:0205                          mov	0x5, a               	MOV	r0x1002,A
+addr:000067   inc:2025                          mov	a, 0x25              	MOV	A,STK01
+addr:000068   inc:0206                          mov	0x6, a               	MOV	r0x1003,A
+                                           ;	.line	18; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PCON = 0x90;				//bit<7:4>:1001½âËøEEPROMÐ´²Ù×÷
+addr:000069   inc:c090                          mov	a, @0x90             	MOV	A,@0x90
+addr:00006a   inc:03e0                          mov	0x1e0, a             	MOV	_E2PCON,A
+                                           ;	.line	20; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	TBRDL = reg_EEPADR;			//Ð´µØÖ·
+addr:00006b   inc:2006                          mov	a, 0x6               	MOV	A,r0x1003
+addr:00006c   inc:0387                          mov	0x187, a             	MOV	_TBRDL,A
+                                           ;	.line	21; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PDATL	= reg_EEPDATL;		//Ð´Êý¾Ý
+addr:00006d   inc:2005                          mov	a, 0x5               	MOV	A,r0x1002
+addr:00006e   inc:03e1                          mov	0x1e1, a             	MOV	_E2PDATL,A
+                                           ;	.line	22; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PDATH = reg_EEPDATH;
+addr:00006f   inc:2004                          mov	a, 0x4               	MOV	A,r0x1001
+addr:000070   inc:03e2                          mov	0x1e2, a             	MOV	_E2PDATH,A
+                                           ;	.line	23; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	E2PWREN = 1;				//Ð´Ê¹ÄÜ
+addr:000071   inc:51e0                          bts	0x1e0, 0             	BTS	_E2PCONbits,0
+                                           _00107_DS_:
+                                           ;	.line	24; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	while(E2PWREN)				//·ÀÖ¹Ð´³¬Ê±
+addr:000072   inc:71e0                          jbts	0x1e0, 0            	JBTS	_E2PCONbits,0
+addr:000073   inc:a07d                          jmp	0x7d                 	JMP	_00109_DS_
+                                           ;	.line	26; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	if(reg_delay_count++ >= 50) 
+addr:000074   inc:200e                          mov	a, 0xe               	MOV	A,_reg_delay_count
+addr:000075   inc:0204                          mov	0x4, a               	MOV	r0x1001,A
+addr:000076   inc:2a0e                          inc	0xe                  	INC	_reg_delay_count
+addr:000077   inc:c032                          mov	a, @0x32             	MOV	A,@0x32
+addr:000078   inc:0804                          sub	a, 0x4               	SUB	A,r0x1001
+addr:000079   inc:7183                          jbts	0x183, 0            	JBTS	STATUS,0
+addr:00007a   inc:a072                          jmp	0x72                 	JMP	_00107_DS_
+                                           ;	.line	28; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	reg_delay_count = 0;
+addr:00007b   inc:060e                          clr	0xe                  	CLR	_reg_delay_count
+                                           ;	.line	29; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	PORT7_1 = 1;
+addr:00007c   inc:538c                          bts	0x18c, 0x1           	BTS	_PORT7bits,1
+                                           _00109_DS_:
+                                           ;	.line	33; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	reg_delay_count = 0;
+addr:00007d   inc:060e                          clr	0xe                  	CLR	_reg_delay_count
+                                           ;	.line	35; D:\Îù½ÜÎ¢\XC8M6600_DEMO-V1.0\XC8M6600_DEMO\XC8M6600_DEMO-C\4_XC8M6600_EEPROM\FILE_EEPROM.C	}
+addr:00007e   inc:0082                          ret                      	RET	
+                                           ; exit point of _EEPROM_WRITE_BYTE
+                                           
+                                           
+                                           ;	code size estimation:
+                                           ;	   31+    0 =    31 instructions (   62 byte)
+                                           
+                                           	end
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : X-------XXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXX----------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Used: 142 Words

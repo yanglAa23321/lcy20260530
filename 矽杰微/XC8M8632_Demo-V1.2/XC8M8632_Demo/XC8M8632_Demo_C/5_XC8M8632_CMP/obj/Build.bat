@@ -1,0 +1,1 @@
+"C:\XJIDE\XJ_C_IDE_V1.8.2.250313\bin\slvo.exe" F:\3¡¢³ÌÐò°ü\2¡¢demo±àÐ´\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\5_XC8M8632_CMP\XC8M8632-CMP.cof >F:\3¡¢³ÌÐò°ü\2¡¢demo±àÐ´\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo_C\5_XC8M8632_CMP\XC8M8632-CMP.cofv 2>&1

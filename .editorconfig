@@ -1,0 +1,5 @@
+root = true
+
+[*.{c,C,h,H}]
+charset = gbk
+

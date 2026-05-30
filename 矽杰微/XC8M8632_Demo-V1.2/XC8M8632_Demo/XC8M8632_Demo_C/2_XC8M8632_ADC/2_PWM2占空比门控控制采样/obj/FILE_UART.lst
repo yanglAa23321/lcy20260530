@@ -1,0 +1,645 @@
+slasm-0.13.6 beta               F:\3、程序包\2、demo编写\GPIO+AD\XC8M8632_Demo\XC8M8632_Demo\XC8M8632_Demo_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\obj\FILE_UART.asm3-27-2025  10:34:38          PAGE  1
+
+
+               00001 ;--------------------------------------------------------
+               00002 ; File Created by SLCC : free open source ANSI-C Compiler
+               00003 ; Version 3.6.0 #Feb  6 2025 (MSVC)
+               00004 ;--------------------------------------------------------
+               00005 ; SL port for the RISC core
+               00006 ;--------------------------------------------------------
+               00007 ;       .file   "F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\FILE_UART.C"
+               00008         list    p=XC8M8632
+               00009         radix dec
+               00010         include "XC8M8632.inc"
+               00001         LIST                                                                  
+               00002 ; XC8M8632.INC  Standard Header File, Version 1.00
+               00122         LIST
+               00011 ;--------------------------------------------------------
+               00012 ; external declarations
+               00013 ;--------------------------------------------------------
+               00014         extern  _file_clrRam
+               00015         extern  _file_init
+               00016         extern  _file_adcSet
+               00017         extern  _file_adc_start
+               00018         extern  _file_PWM
+               00019         extern  _RSRbits
+               00020         extern  _PCHbits
+               00021         extern  _PCLbits
+               00022         extern  _STATUSbits
+               00023         extern  _TC0CONbits
+               00024         extern  _TC0Cbits
+               00025         extern  _TBRDHbits
+               00026         extern  _TBRDLbits
+               00027         extern  _CPUCONbits
+               00028         extern  _IHRCCALbits
+               00029         extern  _PORT5bits
+               00030         extern  _PORT6bits
+               00031         extern  _P5CONbits
+               00032         extern  _P6CONbits
+               00033         extern  _P5PHbits
+               00034         extern  _P6PHbits
+               00035         extern  _P5PDbits
+               00036         extern  _P6PDbits
+               00037         extern  _P5IWEbits
+               00038         extern  _P6IWEbits
+               00039         extern  _P5AEbits
+               00040         extern  _P6AEbits
+               00041         extern  _ADATHbits
+               00042         extern  _ADATLbits
+               00043         extern  _ADCON0bits
+               00044         extern  _ADCON1bits
+               00045         extern  _TPREbits
+               00046         extern  _EXINTCONbits
+               00047         extern  _WDTCONbits
+               00048         extern  _TC1CONbits
+               00049         extern  _TC1PRDLbits
+               00050         extern  _PWM1DTLbits
+               00051         extern  _PWM2DTLbits
+               00052         extern  _PWM3DTLbits
+               00053         extern  _TC1PRDTHbits
+               00054         extern  _PWM21DTHbits
+               00055         extern  _PWMCON1bits
+               00056         extern  _TC2CONbits
+               00057         extern  _TC2PRDLbits
+               00058         extern  _PWM4DTLbits
+               00059         extern  _PWM5DTLbits
+               00060         extern  _PWM6DTLbits
+               00061         extern  _TC2PRDTHbits
+               00062         extern  _PWM54DTHbits
+               00063         extern  _PWMCON2bits
+               00064         extern  _LEDRAM0bits
+               00065         extern  _LEDRAM1bits
+               00066         extern  _LEDRAM2bits
+               00067         extern  _LEDRAM3bits
+               00068         extern  _LEDRAM4bits
+               00069         extern  _LEDRAM5bits
+               00070         extern  _LEDCONbits
+               00071         extern  _LEDDTbits
+               00072         extern  _CMPCON0bits
+               00073         extern  _CMPCON1bits
+               00074         extern  _E2PCONbits
+               00075         extern  _E2PDATLbits
+               00076         extern  _E2PDATHbits
+               00077         extern  _INTE0bits
+               00078         extern  _INTE1bits
+               00079         extern  _INTF0bits
+               00080         extern  _INTF1bits
+               00081         extern  _IARbits
+               00082         extern  _reg_Rxdat
+               00083         extern  _flag_mode
+               00084         extern  _flag_key
+               00085         extern  _RSR
+               00086         extern  _PCH
+               00087         extern  _PCL
+               00088         extern  _STATUS
+               00089         extern  _TC0CON
+               00090         extern  _TC0C
+               00091         extern  _TBRDH
+               00092         extern  _TBRDL
+               00093         extern  _CPUCON
+               00094         extern  _IHRCCAL
+               00095         extern  _PORT5
+               00096         extern  _PORT6
+               00097         extern  _P5CON
+               00098         extern  _P6CON
+               00099         extern  _P5PH
+               00100         extern  _P6PH
+               00101         extern  _P5PD
+               00102         extern  _P6PD
+               00103         extern  _P5IWE
+               00104         extern  _P6IWE
+               00105         extern  _P5AE
+               00106         extern  _P6AE
+               00107         extern  _ADATH
+               00108         extern  _ADATL
+               00109         extern  _ADCON0
+               00110         extern  _ADCON1
+               00111         extern  _TPRE
+               00112         extern  _EXINTCON
+               00113         extern  _WDTCON
+               00114         extern  _TC1CON
+               00115         extern  _TC1PRDL
+               00116         extern  _PWM1DTL
+               00117         extern  _PWM2DTL
+               00118         extern  _PWM3DTL
+               00119         extern  _TC1PRDTH
+               00120         extern  _PWM21DTH
+               00121         extern  _PWMCON1
+               00122         extern  _TC2CON
+               00123         extern  _TC2PRDL
+               00124         extern  _PWM4DTL
+               00125         extern  _PWM5DTL
+               00126         extern  _PWM6DTL
+               00127         extern  _TC2PRDTH
+               00128         extern  _PWM54DTH
+               00129         extern  _PWMCON2
+               00130         extern  _LEDRAM0
+               00131         extern  _LEDRAM1
+               00132         extern  _LEDRAM2
+               00133         extern  _LEDRAM3
+               00134         extern  _LEDRAM4
+               00135         extern  _LEDRAM5
+               00136         extern  _LEDCON
+               00137         extern  _LEDDT
+               00138         extern  _CMPCON0
+               00139         extern  _CMPCON1
+               00140         extern  _E2PCON
+               00141         extern  _E2PDATL
+               00142         extern  _E2PDATH
+               00143         extern  _INTE0
+               00144         extern  _INTE1
+               00145         extern  _INTF0
+               00146         extern  _INTF1
+               00147         extern  _IAR
+               00148 
+               00149         extern STK06
+               00150         extern STK05
+               00151         extern STK04
+               00152         extern STK03
+               00153         extern STK02
+               00154         extern STK01
+               00155         extern STK00
+               00156 ;--------------------------------------------------------
+               00157 ; global declarations
+               00158 ;--------------------------------------------------------
+               00159         global  _delay
+               00160         global  _File_UART_TX
+               00161         global  _R_UART_TX_BUF
+               00162         global  _R_UART_TX_CNT
+               00163         global  _R_UART_TX_DELAY
+               00164 
+               00165 ;--------------------------------------------------------
+               00166 ; global definitions
+               00167 ;--------------------------------------------------------
+               00168 UD_FILE_UART_0  udata
+               00169 _R_UART_TX_BUF  res     1
+               00170 
+               00171 UD_FILE_UART_1  udata
+               00172 _R_UART_TX_CNT  res     1
+               00173 
+               00174 UD_FILE_UART_2  udata
+               00175 _R_UART_TX_DELAY        res     1
+               00176 
+               00177 ;--------------------------------------------------------
+               00178 ; absolute symbol definitions
+               00179 ;--------------------------------------------------------
+               00180 ;--------------------------------------------------------
+               00181 ; compiler-defined variables
+               00182 ;--------------------------------------------------------
+               00183 ;--------------------------------------------------------
+               00184 ; initialized data
+               00185 ;--------------------------------------------------------
+               00186 
+               00187 ;@Allocation info for local variables in function 'File_UART_TX'
+               00188 ;@File_UART_TX file_clrRam               Allocated to registers ;size:2
+               00189 ;@File_UART_TX file_init                 Allocated to registers ;size:2
+               00190 ;@File_UART_TX file_adcSet               Allocated to registers ;size:2
+               00191 ;@File_UART_TX file_adc_start            Allocated to registers ;size:2
+               00192 ;@File_UART_TX delay                     Allocated to registers ;size:2
+               00193 ;@File_UART_TX file_PWM                  Allocated to registers ;size:2
+               00194 ;@File_UART_TX RSRbits                   Allocated to registers ;size:1
+               00195 ;@File_UART_TX PCHbits                   Allocated to registers ;size:1
+               00196 ;@File_UART_TX PCLbits                   Allocated to registers ;size:1
+               00197 ;@File_UART_TX STATUSbits                Allocated to registers ;size:1
+               00198 ;@File_UART_TX TC0CONbits                Allocated to registers ;size:1
+               00199 ;@File_UART_TX TC0Cbits                  Allocated to registers ;size:1
+               00200 ;@File_UART_TX TBRDHbits                 Allocated to registers ;size:1
+               00201 ;@File_UART_TX TBRDLbits                 Allocated to registers ;size:1
+               00202 ;@File_UART_TX CPUCONbits                Allocated to registers ;size:1
+               00203 ;@File_UART_TX IHRCCALbits               Allocated to registers ;size:1
+               00204 ;@File_UART_TX PORT5bits                 Allocated to registers ;size:1
+               00205 ;@File_UART_TX PORT6bits                 Allocated to registers ;size:1
+               00206 ;@File_UART_TX P5CONbits                 Allocated to registers ;size:1
+               00207 ;@File_UART_TX P6CONbits                 Allocated to registers ;size:1
+               00208 ;@File_UART_TX P5PHbits                  Allocated to registers ;size:1
+               00209 ;@File_UART_TX P6PHbits                  Allocated to registers ;size:1
+               00210 ;@File_UART_TX P5PDbits                  Allocated to registers ;size:1
+               00211 ;@File_UART_TX P6PDbits                  Allocated to registers ;size:1
+               00212 ;@File_UART_TX P5IWEbits                 Allocated to registers ;size:1
+               00213 ;@File_UART_TX P6IWEbits                 Allocated to registers ;size:1
+               00214 ;@File_UART_TX P5AEbits                  Allocated to registers ;size:1
+               00215 ;@File_UART_TX P6AEbits                  Allocated to registers ;size:1
+               00216 ;@File_UART_TX ADATHbits                 Allocated to registers ;size:1
+               00217 ;@File_UART_TX ADATLbits                 Allocated to registers ;size:1
+               00218 ;@File_UART_TX ADCON0bits                Allocated to registers ;size:1
+               00219 ;@File_UART_TX ADCON1bits                Allocated to registers ;size:1
+               00220 ;@File_UART_TX TPREbits                  Allocated to registers ;size:1
+               00221 ;@File_UART_TX EXINTCONbits              Allocated to registers ;size:1
+               00222 ;@File_UART_TX WDTCONbits                Allocated to registers ;size:1
+               00223 ;@File_UART_TX TC1CONbits                Allocated to registers ;size:1
+               00224 ;@File_UART_TX TC1PRDLbits               Allocated to registers ;size:1
+               00225 ;@File_UART_TX PWM1DTLbits               Allocated to registers ;size:1
+               00226 ;@File_UART_TX PWM2DTLbits               Allocated to registers ;size:1
+               00227 ;@File_UART_TX PWM3DTLbits               Allocated to registers ;size:1
+               00228 ;@File_UART_TX TC1PRDTHbits              Allocated to registers ;size:1
+               00229 ;@File_UART_TX PWM21DTHbits              Allocated to registers ;size:1
+               00230 ;@File_UART_TX PWMCON1bits               Allocated to registers ;size:1
+               00231 ;@File_UART_TX TC2CONbits                Allocated to registers ;size:1
+               00232 ;@File_UART_TX TC2PRDLbits               Allocated to registers ;size:1
+               00233 ;@File_UART_TX PWM4DTLbits               Allocated to registers ;size:1
+               00234 ;@File_UART_TX PWM5DTLbits               Allocated to registers ;size:1
+               00235 ;@File_UART_TX PWM6DTLbits               Allocated to registers ;size:1
+               00236 ;@File_UART_TX TC2PRDTHbits              Allocated to registers ;size:1
+               00237 ;@File_UART_TX PWM54DTHbits              Allocated to registers ;size:1
+               00238 ;@File_UART_TX PWMCON2bits               Allocated to registers ;size:1
+               00239 ;@File_UART_TX LEDRAM0bits               Allocated to registers ;size:1
+               00240 ;@File_UART_TX LEDRAM1bits               Allocated to registers ;size:1
+               00241 ;@File_UART_TX LEDRAM2bits               Allocated to registers ;size:1
+               00242 ;@File_UART_TX LEDRAM3bits               Allocated to registers ;size:1
+               00243 ;@File_UART_TX LEDRAM4bits               Allocated to registers ;size:1
+               00244 ;@File_UART_TX LEDRAM5bits               Allocated to registers ;size:1
+               00245 ;@File_UART_TX LEDCONbits                Allocated to registers ;size:1
+               00246 ;@File_UART_TX LEDDTbits                 Allocated to registers ;size:1
+               00247 ;@File_UART_TX CMPCON0bits               Allocated to registers ;size:1
+               00248 ;@File_UART_TX CMPCON1bits               Allocated to registers ;size:1
+               00249 ;@File_UART_TX E2PCONbits                Allocated to registers ;size:1
+               00250 ;@File_UART_TX E2PDATLbits               Allocated to registers ;size:1
+               00251 ;@File_UART_TX E2PDATHbits               Allocated to registers ;size:1
+               00252 ;@File_UART_TX INTE0bits                 Allocated to registers ;size:1
+               00253 ;@File_UART_TX INTE1bits                 Allocated to registers ;size:1
+               00254 ;@File_UART_TX INTF0bits                 Allocated to registers ;size:1
+               00255 ;@File_UART_TX INTF1bits                 Allocated to registers ;size:1
+               00256 ;@File_UART_TX IARbits                   Allocated to registers ;size:1
+               00257 ;@File_UART_TX reg_Rxdat                 Allocated to registers ;size:1
+               00258 ;@File_UART_TX flag_mode                 Allocated to registers ;size:1
+               00259 ;@File_UART_TX flag_key                  Allocated to registers ;size:1
+               00260 ;@File_UART_TX R_UART_TX_BUF             Allocated to registers ;size:1
+               00261 ;@File_UART_TX R_UART_TX_CNT             Allocated to registers ;size:1
+               00262 ;@File_UART_TX R_UART_TX_DELAY           Allocated to registers ;size:1
+               00263 ;@File_UART_TX RSR                       Allocated to registers ;size:1
+               00264 ;@File_UART_TX PCH                       Allocated to registers ;size:1
+               00265 ;@File_UART_TX PCL                       Allocated to registers ;size:1
+               00266 ;@File_UART_TX STATUS                    Allocated to registers ;size:1
+               00267 ;@File_UART_TX TC0CON                    Allocated to registers ;size:1
+               00268 ;@File_UART_TX TC0C                      Allocated to registers ;size:1
+               00269 ;@File_UART_TX TBRDH                     Allocated to registers ;size:1
+               00270 ;@File_UART_TX TBRDL                     Allocated to registers ;size:1
+               00271 ;@File_UART_TX CPUCON                    Allocated to registers ;size:1
+               00272 ;@File_UART_TX IHRCCAL                   Allocated to registers ;size:1
+               00273 ;@File_UART_TX PORT5                     Allocated to registers ;size:1
+               00274 ;@File_UART_TX PORT6                     Allocated to registers ;size:1
+               00275 ;@File_UART_TX P5CON                     Allocated to registers ;size:1
+               00276 ;@File_UART_TX P6CON                     Allocated to registers ;size:1
+               00277 ;@File_UART_TX P5PH                      Allocated to registers ;size:1
+               00278 ;@File_UART_TX P6PH                      Allocated to registers ;size:1
+               00279 ;@File_UART_TX P5PD                      Allocated to registers ;size:1
+               00280 ;@File_UART_TX P6PD                      Allocated to registers ;size:1
+               00281 ;@File_UART_TX P5IWE                     Allocated to registers ;size:1
+               00282 ;@File_UART_TX P6IWE                     Allocated to registers ;size:1
+               00283 ;@File_UART_TX P5AE                      Allocated to registers ;size:1
+               00284 ;@File_UART_TX P6AE                      Allocated to registers ;size:1
+               00285 ;@File_UART_TX ADATH                     Allocated to registers ;size:1
+               00286 ;@File_UART_TX ADATL                     Allocated to registers ;size:1
+               00287 ;@File_UART_TX ADCON0                    Allocated to registers ;size:1
+               00288 ;@File_UART_TX ADCON1                    Allocated to registers ;size:1
+               00289 ;@File_UART_TX TPRE                      Allocated to registers ;size:1
+               00290 ;@File_UART_TX EXINTCON                  Allocated to registers ;size:1
+               00291 ;@File_UART_TX WDTCON                    Allocated to registers ;size:1
+               00292 ;@File_UART_TX TC1CON                    Allocated to registers ;size:1
+               00293 ;@File_UART_TX TC1PRDL                   Allocated to registers ;size:1
+               00294 ;@File_UART_TX PWM1DTL                   Allocated to registers ;size:1
+               00295 ;@File_UART_TX PWM2DTL                   Allocated to registers ;size:1
+               00296 ;@File_UART_TX PWM3DTL                   Allocated to registers ;size:1
+               00297 ;@File_UART_TX TC1PRDTH                  Allocated to registers ;size:1
+               00298 ;@File_UART_TX PWM21DTH                  Allocated to registers ;size:1
+               00299 ;@File_UART_TX PWMCON1                   Allocated to registers ;size:1
+               00300 ;@File_UART_TX TC2CON                    Allocated to registers ;size:1
+               00301 ;@File_UART_TX TC2PRDL                   Allocated to registers ;size:1
+               00302 ;@File_UART_TX PWM4DTL                   Allocated to registers ;size:1
+               00303 ;@File_UART_TX PWM5DTL                   Allocated to registers ;size:1
+               00304 ;@File_UART_TX PWM6DTL                   Allocated to registers ;size:1
+               00305 ;@File_UART_TX TC2PRDTH                  Allocated to registers ;size:1
+               00306 ;@File_UART_TX PWM54DTH                  Allocated to registers ;size:1
+               00307 ;@File_UART_TX PWMCON2                   Allocated to registers ;size:1
+               00308 ;@File_UART_TX LEDRAM0                   Allocated to registers ;size:1
+               00309 ;@File_UART_TX LEDRAM1                   Allocated to registers ;size:1
+               00310 ;@File_UART_TX LEDRAM2                   Allocated to registers ;size:1
+               00311 ;@File_UART_TX LEDRAM3                   Allocated to registers ;size:1
+               00312 ;@File_UART_TX LEDRAM4                   Allocated to registers ;size:1
+               00313 ;@File_UART_TX LEDRAM5                   Allocated to registers ;size:1
+               00314 ;@File_UART_TX LEDCON                    Allocated to registers ;size:1
+               00315 ;@File_UART_TX LEDDT                     Allocated to registers ;size:1
+               00316 ;@File_UART_TX CMPCON0                   Allocated to registers ;size:1
+               00317 ;@File_UART_TX CMPCON1                   Allocated to registers ;size:1
+               00318 ;@File_UART_TX E2PCON                    Allocated to registers ;size:1
+               00319 ;@File_UART_TX E2PDATL                   Allocated to registers ;size:1
+               00320 ;@File_UART_TX E2PDATH                   Allocated to registers ;size:1
+               00321 ;@File_UART_TX INTE0                     Allocated to registers ;size:1
+               00322 ;@File_UART_TX INTE1                     Allocated to registers ;size:1
+               00323 ;@File_UART_TX INTF0                     Allocated to registers ;size:1
+               00324 ;@File_UART_TX INTF1                     Allocated to registers ;size:1
+               00325 ;@File_UART_TX IAR                       Allocated to registers ;size:1
+               00326 ;@end Allocation info for local variables in function 'File_UART_TX';
+               00327 
+               00328 ;--------------------------------------------------------
+               00329 ; overlayable items in internal ram 
+               00330 ;--------------------------------------------------------
+               00331 ;       udata_ovr
+               00332 ;--------------------------------------------------------
+               00333 ; code
+               00334 ;--------------------------------------------------------
+               00335 code_FILE_UART  code
+               00336 ;***
+               00337 ;  pBlock Stats: dbName = C
+               00338 ;***
+               00339 ;has an exit
+               00340 ;; Starting pCode block
+               00341 S_FILE_UART__delay      code
+0000           00342 _delay: ;Function start
+               00343 ; 2 exit points
+               00344 ;       .line   73; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\FILE_UART.C    __endasm;
+               00345         ;
+0000           00346 File_Delay_26us:
+0000 C01A      00347         mov     a,@26
+0001 0200      00348         mov     _R_UART_TX_DELAY,a
+0002 A000      00349         jmp     Delay_26us_1
+0003           00350 Delay_26us_1:
+0003 2E00      00351         dj      _R_UART_TX_DELAY
+0004 A000      00352         jmp     Delay_26us_1
+0005 0082      00353         ret
+               00354 ;       .line   74; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\FILE_UART.C    }
+0006 0082      00355         RET     
+               00356 ; exit point of _delay
+               00357 
+               00358 ;***
+               00359 ;  pBlock Stats: dbName = C
+               00360 ;***
+               00361 ;has an exit
+               00362 ;; Starting pCode block
+               00363 S_FILE_UART__File_UART_TX       code
+0000           00364 _File_UART_TX:  ;Function start
+               00365 ; 2 exit points
+               00366 ;       .line   55; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\FILE_UART.C    __endasm;
+               00367         ;
+0000 0000      00368         nop
+0001 4F8E      00369         btc     P6CON,7
+0002 0200      00370         mov     _R_UART_TX_BUF,a
+0003 C008      00371         mov     a,@8
+0004 0200      00372         mov     _R_UART_TX_CNT,a
+0005           00373 Start:
+0005 4F8B      00374         btc     PORT6,7
+0006 0000      00375         nop
+0007 A000      00376         jmp     $+1
+0008 A000      00377         jmp     $+1
+0009 8000      00378         call    File_Delay_26us
+000A           00379 Uart_TxData:
+000A 3200      00380         rcr     _R_UART_TX_BUF
+000B 7183      00381         jbts    STATUS,0
+000C A000      00382         jmp     Send_0
+000D           00383 Send_1:
+000D 0000      00384         nop
+000E 5F8B      00385         bts     PORT6,7
+000F A000      00386         jmp     Send_Dly
+0010           00387 Send_0:
+0010 4F8B      00388         btc     PORT6,7
+0011 A000      00389         jmp     Send_Dly
+0012           00390 Send_Dly:
+0012 8000      00391         call    File_Delay_26us
+0013 2E00      00392         dj      _R_UART_TX_CNT
+0014 A000      00393         jmp     Uart_TxData
+0015           00394 Stop:
+0015 5F8B      00395         bts     PORT6,7
+0016 8000      00396         call    File_Delay_26us
+0017 8000      00397         call    File_Delay_26us
+0018 0000      00398         nop
+0019 0082      00399         ret
+               00400         
+               00401 ;       .line   56; F:\3、程序包\2、DEMO编写\GPIO+AD\XC8M8632_DEMO\XC8M8632_DEMO\XC8M8632_DEMO_C\2_XC8M8632_ADC\2_PWM2占空比门控控制采样\FILE_UART.C    }
+001A 0082      00402         RET     
+               00403 ; exit point of _File_UART_TX
+               00404 
+               00405 
+               00406 ;       code size estimation:
+               00407 ;           2+    0 =     2 instructions (    4 byte)
+               00408 
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ADATH                             000001A3
+ADATL                             000001A4
+ADCON0                            000001A6
+ADCON1                            000001A7
+CMPCON0                           000001C8
+CMPCON1                           000001C9
+CPUCON                            00000188
+Delay_26us_1                      00000003
+E2PCON                            000001CA
+E2PDATH                           000001CC
+E2PDATL                           000001CB
+EXINTCON                          000001AE
+File_Delay_26us                   00000000
+IAR                               000001FF
+IHRCCAL                           00000189
+INTE0                             000001D6
+INTE1                             000001D7
+INTF0                             000001DA
+INTF1                             000001DB
+LEDCON                            000001C6
+LEDDT                             000001C7
+LEDRAM0                           000001C0
+LEDRAM1                           000001C1
+LEDRAM2                           000001C2
+LEDRAM3                           000001C3
+LEDRAM4                           000001C4
+LEDRAM5                           000001C5
+P5AE                              000001A0
+P5CON                             0000018D
+P5IWE                             0000019C
+P5PD                              00000193
+P5PH                              00000190
+P6AE                              000001A1
+P6CON                             0000018E
+P6IWE                             0000019D
+P6PD                              00000194
+P6PH                              00000191
+PCH                               00000181
+PCL                               00000182
+PORT5                             0000018A
+PORT6                             0000018B
+PWM1DTL                           000001B2
+PWM21DTH                          000001B6
+PWM2DTL                           000001B3
+PWM3DTL                           000001B4
+PWM4DTL                           000001BA
+PWM54DTH                          000001BE
+PWM5DTL                           000001BB
+PWM6DTL                           000001BC
+PWMCON1                           000001B7
+PWMCON2                           000001BF
+RSR                               00000180
+STATUS                            00000183
+STK00                             00000000
+STK01                             00000000
+STK02                             00000000
+STK03                             00000000
+STK04                             00000000
+STK05                             00000000
+STK06                             00000000
+Send_0                            00000010
+Send_1                            0000000D
+Send_Dly                          00000012
+Start                             00000005
+Stop                              00000015
+TBRDH                             00000186
+TBRDL                             00000187
+TC0C                              00000185
+TC0CON                            00000184
+TC1CON                            000001B0
+TC1PRDL                           000001B1
+TC1PRDTH                          000001B5
+TC2CON                            000001B8
+TC2PRDL                           000001B9
+TC2PRDTH                          000001BD
+TPRE                              000001AD
+Uart_TxData                       0000000A
+WDTCON                            000001AF
+_ADATH                            00000000
+_ADATHbits                        00000000
+_ADATL                            00000000
+_ADATLbits                        00000000
+_ADCON0                           00000000
+_ADCON0bits                       00000000
+_ADCON1                           00000000
+_ADCON1bits                       00000000
+_CMPCON0                          00000000
+_CMPCON0bits                      00000000
+_CMPCON1                          00000000
+_CMPCON1bits                      00000000
+_CPUCON                           00000000
+_CPUCONbits                       00000000
+_E2PCON                           00000000
+_E2PCONbits                       00000000
+_E2PDATH                          00000000
+_E2PDATHbits                      00000000
+_E2PDATL                          00000000
+_E2PDATLbits                      00000000
+_EXINTCON                         00000000
+_EXINTCONbits                     00000000
+_File_UART_TX                     00000000
+_IAR                              00000000
+_IARbits                          00000000
+_IHRCCAL                          00000000
+_IHRCCALbits                      00000000
+_INTE0                            00000000
+_INTE0bits                        00000000
+_INTE1                            00000000
+_INTE1bits                        00000000
+_INTF0                            00000000
+_INTF0bits                        00000000
+_INTF1                            00000000
+_INTF1bits                        00000000
+_LEDCON                           00000000
+_LEDCONbits                       00000000
+_LEDDT                            00000000
+_LEDDTbits                        00000000
+_LEDRAM0                          00000000
+_LEDRAM0bits                      00000000
+_LEDRAM1                          00000000
+_LEDRAM1bits                      00000000
+_LEDRAM2                          00000000
+_LEDRAM2bits                      00000000
+_LEDRAM3                          00000000
+_LEDRAM3bits                      00000000
+_LEDRAM4                          00000000
+_LEDRAM4bits                      00000000
+_LEDRAM5                          00000000
+_LEDRAM5bits                      00000000
+_P5AE                             00000000
+_P5AEbits                         00000000
+_P5CON                            00000000
+_P5CONbits                        00000000
+_P5IWE                            00000000
+_P5IWEbits                        00000000
+_P5PD                             00000000
+_P5PDbits                         00000000
+_P5PH                             00000000
+_P5PHbits                         00000000
+_P6AE                             00000000
+_P6AEbits                         00000000
+_P6CON                            00000000
+_P6CONbits                        00000000
+_P6IWE                            00000000
+_P6IWEbits                        00000000
+_P6PD                             00000000
+_P6PDbits                         00000000
+_P6PH                             00000000
+_P6PHbits                         00000000
+_PCH                              00000000
+_PCHbits                          00000000
+_PCL                              00000000
+_PCLbits                          00000000
+_PORT5                            00000000
+_PORT5bits                        00000000
+_PORT6                            00000000
+_PORT6bits                        00000000
+_PWM1DTL                          00000000
+_PWM1DTLbits                      00000000
+_PWM21DTH                         00000000
+_PWM21DTHbits                     00000000
+_PWM2DTL                          00000000
+_PWM2DTLbits                      00000000
+_PWM3DTL                          00000000
+_PWM3DTLbits                      00000000
+_PWM4DTL                          00000000
+_PWM4DTLbits                      00000000
+_PWM54DTH                         00000000
+_PWM54DTHbits                     00000000
+_PWM5DTL                          00000000
+_PWM5DTLbits                      00000000
+_PWM6DTL                          00000000
+_PWM6DTLbits                      00000000
+_PWMCON1                          00000000
+_PWMCON1bits                      00000000
+_PWMCON2                          00000000
+_PWMCON2bits                      00000000
+_RSR                              00000000
+_RSRbits                          00000000
+_R_UART_TX_BUF                    00000000
+_R_UART_TX_CNT                    00000000
+_R_UART_TX_DELAY                  00000000
+_STATUS                           00000000
+_STATUSbits                       00000000
+_S_FILE_UART__File_UART_TX_000007  00000007
+_S_FILE_UART__File_UART_TX_000008  00000008
+_TBRDH                            00000000
+_TBRDHbits                        00000000
+_TBRDL                            00000000
+_TBRDLbits                        00000000
+_TC0C                             00000000
+_TC0CON                           00000000
+_TC0CONbits                       00000000
+_TC0Cbits                         00000000
+_TC1CON                           00000000
+_TC1CONbits                       00000000
+_TC1PRDL                          00000000
+_TC1PRDLbits                      00000000
+_TC1PRDTH                         00000000
+_TC1PRDTHbits                     00000000
+_TC2CON                           00000000
+_TC2CONbits                       00000000
+_TC2PRDL                          00000000
+_TC2PRDLbits                      00000000
+_TC2PRDTH                         00000000
+_TC2PRDTHbits                     00000000
+_TPRE                             00000000
+_TPREbits                         00000000
+_WDTCON                           00000000
+_WDTCONbits                       00000000
+__xc8m8632                        00000001
+_delay                            00000000
+_file_PWM                         00000000
+_file_adcSet                      00000000
+_file_adc_start                   00000000
+_file_clrRam                      00000000
+_file_init                        00000000
+_flag_key                         00000000
+_flag_mode                        00000000
+_reg_Rxdat                        00000000
+
+
+Errors   :       0
+Warnings :       0 reported,       0 suppressed
+Messages :       0 reported,       0 suppressed
+

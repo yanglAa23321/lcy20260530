@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Project>
+	<Name>XC8M8632-PWM</Name>
+	<Path>D:\矽杰微\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM</Path>
+	<Chip>XC8M8632</Chip>
+	<FilterIndex>2</FilterIndex>
+	<Previous_Instruction_Set>0</Previous_Instruction_Set>
+	<FileList>
+		<File>D:\矽杰微\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\file_pwm.c</File>
+	</FileList>
+	<H_FileList>
+		<H_File>D:\矽杰微\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\XJ_Define.h</H_File>
+	</H_FileList>
+	<List_FileList>
+		<List_File>D:\矽杰微\XC8M8632_Demo-V1.2\XC8M8632_Demo\XC8M8632_Demo_C\1_XC8M8632_PWM\1_PWMandIPWM\XC8M8632-PWM.lst</List_File>
+	</List_FileList>
+	<Options>
+		<OPTIONVALUE0>FFFF</OPTIONVALUE0>
+		<OPTIONVALUE1>E67F</OPTIONVALUE1>
+		<OPTIONVALUE2>F9FF</OPTIONVALUE2>
+		<OPTIONVALUE3>6FFF</OPTIONVALUE3>
+		<OPTIONVALUE4>FFEF</OPTIONVALUE4>
+		<OPTIONVALUE5>FFFF</OPTIONVALUE5>
+		<OPTIONVALUE6>3FFC</OPTIONVALUE6>
+		<OPTIONVALUE7>FFFF</OPTIONVALUE7>
+	</Options>
+</Project>
